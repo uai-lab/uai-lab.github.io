@@ -1,6 +1,6 @@
 # Contributing to the U&AI Lab website
 
-Thanks for helping keep the site up to date. You don't need to know how to code. Almost every change is a small edit to one file, `data/content.js`.
+Thanks for helping keep the site up to date. You don't need to know how to code. Almost every change is a small edit to one file in the `data/` folder: `home.js` for the home page, `research.js` for Research Projects, `people.js`, `news.js`, `outputs.js`, `resources.js`, `about.js` or `join.js`.
 
 ## Getting access
 
@@ -18,12 +18,12 @@ Before your first commit, keep your personal email private:
 
 ## Option 1: edit in the browser (easiest)
 
-1. Open [`data/content.js`](data/content.js) on GitHub and click the pencil icon.
+1. Open the [`data`](data) folder on GitHub, click the file for the page you want to change, then click the pencil icon.
 2. Make your change. Keep the punctuation: text in `"double quotes"`, items separated by commas.
 3. Click **Commit changes…** and choose **Create a new branch and start a pull request**.
 4. Describe the change and open the pull request. A maintainer reviews and merges it, and the site updates within a few minutes.
 
-To add a photo, open the `assets/img` folder on GitHub, choose **Add file → Upload files**, then point to it from `content.js` (for example `photo: "assets/img/jane-doe.jpg"`).
+To add a photo, open the `assets/img` folder on GitHub, choose **Add file → Upload files**, then point to it from the right file in `data/` (for example `photo: "assets/img/jane-doe.jpg"`).
 
 ## Option 2: edit on your computer
 
@@ -49,6 +49,6 @@ Open http://localhost:8000, check your pages, then commit, push your branch, and
 - No personal phone numbers, home addresses, student numbers, or internal or grant documents.
 - Write `alt` text for every meaningful image.
 - No tracking, analytics, or third-party embeds without asking a maintainer.
-- Update `lastUpdated` in `data/content.js` when you change content.
+- Update `lastUpdated` in `data/home.js` when you change content.
 
 The full rules for humans and AI agents are in [AGENTS.md](AGENTS.md).

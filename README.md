@@ -9,19 +9,20 @@ It is a static, accessible site with no build step, hosted for free on GitHub Pa
 
 ## Editing content
 
-**All content lives in one file: `data/content.js`.** You never need to touch the HTML. It holds:
+**All content lives in the `data/` folder, with one file per part of the site.** You never need to touch the HTML. Open the file for the page you want to change:
 
-| Section | What it controls |
+| File | What it controls |
 |---|---|
-| `site` | Lab name, tagline, faculty and university, general email, land acknowledgement, license, last-updated date |
-| `about` | Mission, history timeline, lab-life photos, funders, affiliations |
-| `themes` | Research themes |
-| `projects` | Project portfolio (each gets its own page with a citation) |
-| `people` | Current members, collaborators, and alumni, with bios |
-| `outputs` | Publications and other outputs (filterable) |
-| `news` | News and events (future-dated events appear as upcoming) |
-| `resources` | Tools, data, teaching materials, community partners, media coverage |
-| `join` | Ways to join and open positions (past deadlines hide themselves) |
+| [`data/home.js`](data/home.js) | Home page headline and intro, plus site-wide details: lab name, faculty and university, general email, land acknowledgement, license, footer, last-updated date |
+| [`data/research.js`](data/research.js) | Research Projects page: intro, research themes, and every project (each gets its own page with a citation) |
+| [`data/people.js`](data/people.js) | People page: current members, collaborators, and alumni, with bios |
+| [`data/news.js`](data/news.js) | News and events (future-dated events appear as upcoming) |
+| [`data/outputs.js`](data/outputs.js) | Publications and other outputs (filterable) |
+| [`data/resources.js`](data/resources.js) | Tools, data, teaching materials, community partners, media coverage |
+| [`data/about.js`](data/about.js) | About page: mission, history timeline, lab-life photos, funders, affiliations |
+| [`data/join.js`](data/join.js) | Join us page: ways to join and open positions (past deadlines hide themselves) |
+
+Each file starts with editing tips. If one file has a typo, only that part of the site goes blank; the rest keeps working.
 
 Fields left empty (`""` or `[]`) are hidden on the site until you fill them in: the lab email, the land acknowledgement, the content license, project years, and some publication venues.
 
@@ -68,7 +69,7 @@ When you add content, write alt text for images and provide transcripts or capti
 index.html, about.html, research.html, project.html, people.html, person.html,
 outputs.html, news.html, resources.html, join.html, contact.html,
 accessibility.html, search.html, 404.html
-data/content.js        all content
+data/*.js              all content, one file per section (home, research, people, news, ...)
 assets/css/style.css   design
 assets/js/site.js      builds pages from the content file
 assets/js/art.js       generates placeholder artwork
@@ -78,4 +79,4 @@ assets/fonts/          Fraunces and Public Sans fonts (SIL OFL)
 
 ## Copyright
 
-© U&AI Lab. All rights reserved unless a license is stated in `data/content.js`. The Fraunces and Public Sans fonts are licensed separately under the SIL Open Font License (`assets/fonts/Fraunces-OFL.txt`, `assets/fonts/PublicSans-OFL.txt`).
+© U&AI Lab. All rights reserved unless a license is stated in `data/home.js`. The Fraunces and Public Sans fonts are licensed separately under the SIL Open Font License (`assets/fonts/Fraunces-OFL.txt`, `assets/fonts/PublicSans-OFL.txt`).

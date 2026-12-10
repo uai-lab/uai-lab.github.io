@@ -1,0 +1,148 @@
+/*
+  RESEARCH PROJECTS (research.html and each project page)
+  The page intro, the research themes, and every project. Each project gets its own page
+  (project.html?id=...). Featured projects also appear under "Current work" on the home page.
+
+  Editing tips
+  - Keep the punctuation exactly as it is: each entry is wrapped in { }, lists in [ ],
+    text in "double quotes", and items are separated by commas. One missing comma or quote
+    hides this section on the site. If text needs quotation marks, use curly ones: “like this”.
+  - Empty text ("") or empty lists ([]) are simply hidden on the site. Fill them in when you can.
+  - "id" values are short labels used in links: lowercase letters and hyphens, no spaces, never repeated.
+  - To add a project image, put it in assets/img/ and set image: "assets/img/filename.jpg".
+*/
+
+window.LAB = window.LAB || {};
+
+LAB.researchIntro = "Our research follows AI through its software, its data, and its hardware, and turns what we find into tools, games, and workshops for the public.";
+
+LAB.themes = [
+  {
+    id: "software",
+    title: "AI software and assistants",
+    summary: "How AI assistants are designed around hierarchical models of labour, such as maids and personal assistants, and what that design teaches their users about gender and service.",
+    disciplines: []
+  },
+  {
+    id: "data",
+    title: "Big data and facial recognition",
+    summary: "How facial recognition systems trained on data that lacks racial diversity can produce discrimination, and how institutions use AI to collect and act on citizen data.",
+    disciplines: []
+  },
+  {
+    id: "hardware",
+    title: "AI hardware and the environment",
+    summary: "The natural resources, unsustainable computing practices, and unethical labour behind AI hardware, and the planned obsolescence and obfuscation that hide them from users.",
+    disciplines: []
+  },
+  {
+    id: "literacy",
+    title: "AI literacy and public engagement",
+    summary: "Workshops, games, and open resources that build critical AI literacy among students, educators, policymakers, and the general public.",
+    disciplines: []
+  }
+];
+
+/* status is "ongoing", "completed", or "development". featured: true shows the project first on the home page. */
+LAB.projects = [
+  {
+    id: "hands-in-the-stack",
+    title: "Hands in the Stack",
+    themes: ["hardware", "literacy"],
+    status: "ongoing",
+    years: "",
+    featured: true,
+    summary: "An immersive VR game about the environmental and labour costs of AI hardware.",
+    description: [
+      "Drawing on the lab’s research into the natural resources, unsustainable computing practices, and unethical labour behind AI hardware, Hands in the Stack responds to the design ideologies of planned obsolescence and obfuscation that keep these costs out of view.",
+      "The game was built in three stages: a visual storyboard translating research into narrative, an HTML proof of concept for play testing, and an immersive VR game built in Unity. Lab members first assessed how well the research translated into story, and 25 participants then evaluated the proof of concept through an anonymous survey on time spent in the game, narrative clarity, and knowledge gained. A final version is in progress."
+    ],
+    team: ["lai-tze-fan"],
+    partners: [],
+    funding: [],
+    image: ""
+  },
+  {
+    id: "prrism",
+    title: "PRRISM",
+    themes: ["data"],
+    status: "development",
+    years: "",
+    featured: true,
+    summary: "A bilingual research tool that gathers ethical benchmarks and frameworks for AI used by governments and institutions.",
+    description: [
+      "PRRISM is a bilingual (English and French), retrieval-augmented generation (RAG) research tool. It synthesizes ethical benchmarks and frameworks for AI systems used in institutional and government contexts, including predictive policing, border and immigration screening, and surveillance infrastructure, with facial recognition technology as its flagship case.",
+      "Resources are tagged so that people searching in different vocabularies find the same material: “responsible AI” in academia, “trustworthy AI” in industry, “human rights-based AI” in policy, and “surveillance accountability” in community advocacy. The tool is designed so that policymakers and the communities most affected by institutional AI share the same evidence base.",
+      "Its design follows a 2026 lab experiment comparing a manually built RAG system with an agentic AI-built chatbot interface; the manual system produced more precise results."
+    ],
+    team: ["lai-tze-fan"],
+    partners: [],
+    funding: [],
+    image: ""
+  },
+  {
+    id: "ai-image-literacy",
+    title: "Youth AI literacy toolkit",
+    themes: ["literacy"],
+    status: "development",
+    years: "",
+    featured: false,
+    summary: "A free, bilingual toolkit that teaches young people to read AI-synthesized images critically.",
+    description: [
+      "This interactive, bilingual (English and French) toolkit will be free and open-access online, with an optional printable format. It teaches critical interpretation of images, including their source, context, provenance, and representation, rather than detection techniques that new AI models quickly outpace.",
+      "The toolkit has five parts: an orientation pack, case studies of good, bad, and ambiguous uses, an investigative toolbox adapting STEM auditing techniques for young people, reflection prompts, and a facilitator’s guide, all accompanied by short instructional videos. It is developed and tested through workshops with students."
+    ],
+    team: ["lai-tze-fan"],
+    partners: [],
+    funding: [],
+    image: ""
+  },
+  {
+    id: "responsible-frt",
+    title: "Interdisciplinary Approaches toward Responsible Facial Recognition AI",
+    themes: ["data"],
+    status: "completed",
+    years: "",
+    featured: false,
+    summary: "Research on racial bias in facial recognition technology, combining technical auditing with critical discourse analysis.",
+    description: [
+      "This project paired a decade-long review of facial recognition auditing research, including NIST’s Facial Recognition Vendor Test, with critical discourse analysis of how facial recognition companies describe their systems, and semiotic analysis of how images of faces are labelled as data.",
+      "The team developed a reusable critical discourse analysis template for examining how facial recognition companies represent their own ethical data practices. Dr. Fan tested it with engineers and practitioners at the 2025 IEEE Technology & Ethics symposium and has since used it in ethics workshops at Communitech for co-op students."
+    ],
+    team: ["lai-tze-fan", "jin-sol-kim", "amanda-yu"],
+    partners: [],
+    funding: [],
+    image: ""
+  },
+  {
+    id: "ai-assistants",
+    title: "Gendered design of AI assistants",
+    themes: ["software", "literacy"],
+    status: "completed",
+    years: "",
+    featured: false,
+    summary: "How AI assistants are designed after hierarchical models of labour, and how to teach critical AI literacy in response.",
+    description: [
+      "This project identified how AI assistants and their APIs are designed to complete tasks modelled on hierarchical labour, such as maids and personal assistants, and examined reports of users forming romantic, dependent, or verbally abusive relationships with them.",
+      "In 2024, the lab ran workshops on creative and critical prompt engineering with 250 students at Sunnyside Middle School in Kitchener, Ontario. The workshops led to a public art exhibition of students’ work and a publication on the research-creation process, co-written with a classroom teacher."
+    ],
+    team: ["lai-tze-fan"],
+    partners: ["Sunnyside Middle School, Kitchener"],
+    funding: [],
+    image: ""
+  },
+  {
+    id: "unseen-hands",
+    title: "Unseen Hands",
+    themes: ["software"],
+    status: "ongoing",
+    years: "",
+    featured: false,
+    summary: "A SSHRC-funded book tracing a century of gendered technology design, from typewriters to AI assistants.",
+    description: [],
+    team: ["lai-tze-fan"],
+    partners: [],
+    funding: ["SSHRC"],
+    image: ""
+  }
+];

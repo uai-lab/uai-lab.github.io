@@ -8,8 +8,8 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 
 ## Where things go
 
-- **Content changes go in `data/content.js` only.** Text, people, projects, outputs, news, resources and openings all live there. Do not hard-code content into HTML or JS.
-- `assets/js/site.js` builds every page from that file. Change it only for real layout or behaviour changes.
+- **Content changes go in the `data/` files only**, one file per section: `home.js` (home page and site-wide settings), `research.js`, `people.js`, `news.js`, `outputs.js`, `resources.js`, `about.js`, `join.js`. Each sets one part of `window.LAB`. Do not hard-code content into HTML or JS.
+- `assets/js/site.js` builds every page from those files. Change it only for real layout or behaviour changes.
 - `assets/css/style.css` holds the design. Keep the existing design tokens and colour contrast.
 - The `.html` files are near-identical shells. They differ only in `data-page` and `<title>`. If you change one shell (for example the `<head>`), change all of them the same way.
 - Images go in `assets/img/`, with lowercase, hyphenated file names.
@@ -20,7 +20,7 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 2. **No secrets.** Never commit API keys, tokens, passwords, or `.env` files. This repo is public.
 3. **No tracking.** No analytics, cookies, trackers, tracking pixels, or third-party scripts, fonts, or CDNs. The site promises this on every page.
 4. **Content-Security-Policy.** Every `.html` file has a CSP `<meta>` tag that only allows the site's own files. Do not weaken it, and do not add inline `<script>` blocks or `on…=` event handlers. If an outside resource is truly needed, ask a maintainer first and update the policy in every `.html` file.
-5. **Escape all content.** In `site.js`, wrap every value from `content.js` or the URL in `esc()` before inserting it into HTML.
+5. **Escape all content.** In `site.js`, wrap every value from the `data/` files or the URL in `esc()` before inserting it into HTML.
 6. **Accessibility (WCAG 2.1 AA).** Keep one `h1` per page, semantic landmarks, visible focus and keyboard operation. Every meaningful image needs `alt` text; decorative images use `alt=""`. Keep contrast at AA in light and dark mode. Respect reduced motion.
 7. **Relative links only.** Use relative paths (`assets/...`, `people.html`) so the site works locally and on GitHub Pages.
 8. **Keep it static.** Don't add a build system, framework, or dependencies without a maintainer's approval.
@@ -29,8 +29,9 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 
 - Preview locally with `python3 -m http.server 8000` and check every page you touched, plus the search page.
 - Open the browser console and confirm there are no errors or CSP violations.
-- Confirm `data/content.js` still loads: one missing comma breaks the whole site.
-- Update `site.lastUpdated` in `data/content.js` when you change content.
+- Confirm the `data/` file you edited still loads: one missing comma blanks that section, and the console shows an error naming it.
+- Update `lastUpdated` in `data/home.js` when you change content.
+- If you add a new file to `data/`, add its `<script>` tag to every `.html` file, before `assets/js/site.js`.
 - Keep each pull request focused on one change and explain it in plain language. Collaborators are not all programmers.
 
 ## Git

@@ -1,12 +1,31 @@
 /* U&AI Lab site script.
-   Builds the header, footer, and every page from data/content.js.
+   Builds the header, footer, and every page from the content files in data/
+   (home.js, about.js, research.js, people.js, outputs.js, news.js, resources.js, join.js).
    You shouldn't need to edit this file to change content. */
 (function () {
   "use strict";
 
-  const D = window.LAB;
+  const D = window.LAB || (window.LAB = {});
   const main = document.getElementById("main");
-  if (!D || !main) return;
+  if (!main) return;
+
+  /* If a content file is missing or has a typo, show that section as empty instead of breaking every page. */
+  const missing = [];
+  const need = (key, empty) => { if (D[key] == null) { D[key] = empty; missing.push(key); } };
+  need("site", { name: "U&AI Lab" });
+  need("about", {});
+  need("researchIntro", "");
+  need("themes", []);
+  need("projects", []);
+  need("people", []);
+  need("outputs", []);
+  need("news", []);
+  need("resources", {});
+  need("join", { paths: [], openings: [] });
+  if (missing.length) console.error("U&AI Lab: content missing for " + missing.join(", ") + ". Check the matching file in data/ for a typo.");
+  D.site.name = D.site.name || "U&AI Lab";
+  D.join.paths = D.join.paths || [];
+  D.join.openings = D.join.openings || [];
   const S = D.site;
   const page = document.body.dataset.page || "home";
 
@@ -191,7 +210,7 @@
   };
 
   pages.research = () => {
-    setTitle("Research");
+    setTitle("Research Projects");
     const themeRows = D.themes.map((t) => {
       const count = D.projects.filter((p) => list(p.themes).includes(t.id)).length;
       return `<li id="theme-${esc(t.id)}">
@@ -208,7 +227,7 @@
       </form>
       <p class="result-count" id="project-count" role="status" aria-live="polite"></p>
       <ul class="grid g3" id="project-list"></ul>`;
-    return head("Research", D.researchIntro) + wide("themes", "Themes", `<ul class="rows">${themeRows}</ul>`) + wide("projects", "Projects", filters);
+    return head("Research Projects", D.researchIntro) + wide("themes", "Themes", `<ul class="rows">${themeRows}</ul>`) + wide("projects", "Projects", filters);
   };
 
   const initResearch = () => {
@@ -266,7 +285,7 @@
     const alumni = D.people.filter((p) => p.status === "alumni");
     const slug = (g) => "g-" + g.toLowerCase().replace(/[^a-z]+/g, "-");
     return head("People", "The researchers, students, and collaborators of the U&AI Lab, past and present.") +
-      `<section class="wrap wide-sec" aria-labelledby="current-members"><h2 id="current-members">Current members</h2>
+      `<section class="wrap wide-sec" aria-labelledby="current-members"><h2 id="current-members" class="visually-hidden">Current members</h2>
         ${groups.map(([g, ps]) => `<section aria-labelledby="${slug(g)}"><h3 id="${slug(g)}" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">${esc(g)}</h3><ul class="grid g4">${ps.map(personCard).join("")}</ul></section>`).join("")}
       </section>` +
       (collaborators.length ? wide("collaborators", "Collaborators", `<ul class="rows">${collaborators.map((p) => `<li><p class="k">${esc(p.years || "Collaborator")}</p><div><h3 class="t">${hasBio(p) ? `<a href="${personHref(p)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p class="sub">${esc(p.title)}</p></div></li>`).join("")}</ul>`) : "") +
@@ -440,12 +459,12 @@
   /* ---------- header with menu panel ---------- */
 
   const MENU = [
-    ["Research", [["research.html", "Themes and projects"], ["outputs.html", "Outputs"], ["resources.html", "Resources"]]],
-    ["People", [["people.html", "Current members"], ["people.html#collaborators", "Collaborators"], ["people.html#alumni", "Alumni"]].filter(([h]) => h !== "people.html#collaborators" || D.people.some((p) => p.group === "Collaborators" && p.status !== "alumni"))],
+    ["Research", [["research.html", "Research Projects"], ["outputs.html", "Outputs"], ["resources.html", "Resources"]]],
+    ["People", [["people.html", "People"], ["people.html#collaborators", "Collaborators"], ["people.html#alumni", "Alumni"]].filter(([h]) => h !== "people.html#collaborators" || D.people.some((p) => p.group === "Collaborators" && p.status !== "alumni"))],
     ["Take part", [["news.html", "News and events"], ["join.html", "Join us"]]],
     ["The lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];
-  const QUICK = [["research.html", "Research", "research"], ["people.html", "People", "people"], ["news.html", "News and events", "news"], ["outputs.html", "Outputs", "outputs"], ["join.html", "Join us", "join"], ["about.html", "About", "about"]];
+  const QUICK = [["research.html", "Research Projects", "research"], ["people.html", "People", "people"], ["news.html", "News and events", "news"], ["outputs.html", "Outputs", "outputs"], ["join.html", "Join us", "join"], ["about.html", "About", "about"]];
   const navKey = { project: "research", person: "people" }[page] || page;
   const nameParts = S.name.split(" ");
   const logoLast = nameParts.length > 1 ? nameParts.pop() : "";
