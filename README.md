@@ -33,7 +33,7 @@ Put images in `assets/img/` and refer to them by path, for example `photo: "asse
 
 Until you add photos, projects, news, and people show generated abstract artwork. Add a photo by setting `image` (projects) or `photo` (people).
 
-The Archivo font is stored in `assets/fonts/` under the SIL Open Font License.
+The site uses two self-hosted fonts, both under the SIL Open Font License: **Fraunces** for headings and **Public Sans** for text. They are stored in `assets/fonts/`.
 
 ## Previewing locally
 
@@ -73,9 +73,9 @@ assets/css/style.css   design
 assets/js/site.js      builds pages from the content file
 assets/js/art.js       generates placeholder artwork
 assets/img/            images and favicon
-assets/fonts/          Archivo font (SIL OFL)
+assets/fonts/          Fraunces and Public Sans fonts (SIL OFL)
 ```
 
 ## Copyright
 
-© U&AI Lab. All rights reserved unless a license is stated in `data/content.js`. The Archivo font is licensed separately under the SIL Open Font License (`assets/fonts/Archivo-OFL.txt`).
+© U&AI Lab. All rights reserved unless a license is stated in `data/content.js`. The Fraunces and Public Sans fonts are licensed separately under the SIL Open Font License (`assets/fonts/Fraunces-OFL.txt`, `assets/fonts/PublicSans-OFL.txt`).

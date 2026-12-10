@@ -13,6 +13,8 @@
   /* ---------- helpers ---------- */
 
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  /* Escapes text, then turns *word* into italics (used for the homepage tagline). */
+  const emph = (v) => esc(v).replace(/\*([^*]+)\*/g, "<em>$1</em>");
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x !== "" && x != null) : v ? [v] : []);
   const paras = (v) => list(v).map((t) => `<p>${esc(t)}</p>`).join("");
   const param = (k) => new URLSearchParams(location.search).get(k);
@@ -138,7 +140,7 @@
     const more = D.projects.filter((p) => !ongoing.includes(p)).slice(0, 4);
     return `
     <section class="wrap intro" aria-labelledby="intro-title">
-      <h1 id="intro-title"><span class="visually-hidden">${esc(S.name)}. </span>${esc(S.tagline)}</h1>
+      <h1 id="intro-title"><span class="visually-hidden">${esc(S.name)}. </span>${emph(S.tagline)}</h1>
       <p>${esc(S.intro)}</p>
     </section>
     ${ongoing.length ? `<section class="wrap sec" aria-labelledby="s-ongoing">

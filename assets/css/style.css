@@ -1,12 +1,34 @@
 /* U&AI Lab site styles.
-   Black and white, large grotesque type, image-led card grids; colour lives only in the images.
-   Black on white throughout meets WCAG 2.1 AA contrast. */
+   Black and white, Fraunces (soft serif) headings over Public Sans text, image-led card grids;
+   colour lives only in the images. Black on white throughout meets WCAG 2.1 AA contrast.
+   Fonts are self-hosted (SIL Open Font License): see assets/fonts/. */
 
 @font-face {
-  font-family: "Archivo";
-  src: url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin-normal.woff2") format("woff2");
   font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("../fonts/public-sans-latin-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("../fonts/public-sans-latin-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -15,7 +37,8 @@
   --paper: #fff;
   --grey: #595959;
   --pale: #f2f2f2;
-  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
   --pad: clamp(1rem, 2.6vw, 2rem);
 }
 
@@ -224,3 +247,19 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 .search-big input { font-size: 1.3rem; min-height: 3.5rem; }
 
 .quick a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+
+/* ---------- display type: Fraunces for headings, logo and big links ---------- */
+.logo, .menu-grid li a, .intro h1, .sec-title, .card .t, .soon .t, .ft .big, .page-head h1,
+.split > div > h3, .wide-sec > h2, .rows .t, .year-group > h2, .person .initials,
+.timeline .year, .big-link {
+  font-family: var(--display);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.logo { font-weight: 600; letter-spacing: -0.015em; }
+.logo span { font-weight: 400; }
+.intro h1 { font-weight: 400; line-height: 1.02; max-width: 18ch; }
+.intro h1 em, .page-head h1 em { font-style: italic; }
+.page-head h1, .sec-title, .wide-sec > h2, .soon .t { line-height: 1.02; }
+.card .t, .rows .t { line-height: 1.15; }

@@ -8,6 +8,7 @@
   - Empty text ("") or empty lists ([]) are simply hidden on the site. Fill them in when you can.
   - Dates can be "YYYY-MM-DD" (2027-01-21), "YYYY-MM" (2025-09), or just "YYYY" (2025).
     Only events with a full date in the future appear as upcoming.
+  - In the tagline, wrap a word in *asterisks* to show it in italics.
   - "id" values are short labels used in links: lowercase letters and hyphens, no spaces, never repeated.
   - To add a photo, put the image in assets/img/ and set photo: "assets/img/filename.jpg"
     (for people) or image: "assets/img/filename.jpg" (for projects).
@@ -16,15 +17,15 @@
 window.LAB = {
   site: {
     name: "U&AI Lab",
-    tagline: "We study the unseen social implications of AI, and build new ways to communicate them.",
-    intro: "The U&AI Lab (pronounced “you and AI”) is a research lab at the University of Waterloo. We combine methods from the Arts, Engineering, and Math to identify bias and harm in AI software, data, and hardware, and we turn that research into games, workshops, and tools that help people make informed decisions about AI.",
+    tagline: "The social side of AI, made *visible*.",
+    intro: "The U&AI Lab (pronounced “you and AI”) at the University of Waterloo uncovers the bias and harm built into AI software, data, and hardware, and turns that research into games, workshops, and tools.",
     disciplines: ["Media studies", "Science and technology studies", "Critical AI studies", "Interactive storytelling", "Critical design", "Research-creation"],
     faculty: "Faculty of Arts",
     university: "University of Waterloo",
     universityUrl: "https://uwaterloo.ca",
     email: "",
     landAcknowledgement: "",
-    lastUpdated: "2026-11-15",
+    lastUpdated: "2026-12-10",
     copyrightHolder: "U&AI Lab",
     contentLicense: { name: "", url: "" },
     accessNote: "",
