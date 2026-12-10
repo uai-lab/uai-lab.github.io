@@ -1,0 +1,81 @@
+# U&AI Lab website
+
+The website of the U&AI Lab at the University of Waterloo: **https://uai-lab.github.io/**
+
+It is a static, accessible site with no build step, hosted for free on GitHub Pages. Every change merged into `main` goes live within a minute or two.
+
+- Want to help edit the site? See [CONTRIBUTING.md](CONTRIBUTING.md).
+- Using an AI coding agent (Claude Code, Copilot, Cursor, etc.)? It should follow [AGENTS.md](AGENTS.md).
+
+## Editing content
+
+**All content lives in one file: `data/content.js`.** You never need to touch the HTML. It holds:
+
+| Section | What it controls |
+|---|---|
+| `site` | Lab name, tagline, faculty and university, general email, land acknowledgement, license, last-updated date |
+| `about` | Mission, history timeline, lab-life photos, funders, affiliations |
+| `themes` | Research themes |
+| `projects` | Project portfolio (each gets its own page with a citation) |
+| `people` | Current members, collaborators, and alumni, with bios |
+| `outputs` | Publications and other outputs (filterable) |
+| `news` | News and events (future-dated events appear as upcoming) |
+| `resources` | Tools, data, teaching materials, community partners, media coverage |
+| `join` | Ways to join and open positions (past deadlines hide themselves) |
+
+Fields left empty (`""` or `[]`) are hidden on the site until you fill them in: the lab email, the land acknowledgement, the content license, project years, and some publication venues.
+
+Dates can be written as `"2026-11-15"`, `"2026-11"`, or `"2026"`.
+
+### Photos and images
+
+Put images in `assets/img/` and refer to them by path, for example `photo: "assets/img/jane-doe.jpg"`. Keep images reasonably small (under ~500 KB; 1600 px wide is plenty). Gallery images need an `alt` description of what the photo shows.
+
+Until you add photos, projects, news, and people show generated abstract artwork. Add a photo by setting `image` (projects) or `photo` (people).
+
+The Archivo font is stored in `assets/fonts/` under the SIL Open Font License.
+
+## Previewing locally
+
+Open `index.html` in a browser, or run a local server from this folder:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then go to http://localhost:8000.
+
+## Hosting
+
+- Hosted by GitHub Pages from the `main` branch, root folder (`Settings → Pages`).
+- `.nojekyll` tells GitHub to serve the files as-is.
+- The site uses no cookies, tracking, analytics, or third-party scripts. A Content-Security-Policy tag in each page only allows the site's own files to load. If you ever need an outside resource (for example an embedded video), the policy in every `.html` file must be updated.
+
+## Accessibility
+
+- Semantic landmarks, a skip link, and one `h1` per page
+- Visible keyboard focus and a keyboard-operable menu (Esc closes it)
+- Colours meet WCAG 2.1 AA contrast in both light and dark modes
+- Respects reduced-motion settings
+- Filter and search results are announced to screen readers
+- Readable at 200%+ zoom and on small screens
+
+When you add content, write alt text for images and provide transcripts or captions for audio and video.
+
+## Files
+
+```
+index.html, about.html, research.html, project.html, people.html, person.html,
+outputs.html, news.html, resources.html, join.html, contact.html,
+accessibility.html, search.html, 404.html
+data/content.js        all content
+assets/css/style.css   design
+assets/js/site.js      builds pages from the content file
+assets/js/art.js       generates placeholder artwork
+assets/img/            images and favicon
+assets/fonts/          Archivo font (SIL OFL)
+```
+
+## Copyright
+
+© U&AI Lab. All rights reserved unless a license is stated in `data/content.js`. The Archivo font is licensed separately under the SIL Open Font License (`assets/fonts/Archivo-OFL.txt`).
