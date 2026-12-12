@@ -193,7 +193,7 @@
       <div class="img">${art(plain(n.title))}</div>
       <p class="when">${dateRange(n)}${n.time ? `, ${esc(n.time)}` : ""}</p>
       <h3 class="t">${emph(n.title)}</h3>
-      ${isUpcoming(n) ? `${n.location ? `<p class="sub">${esc(n.location)}</p>` : ""}${n.body ? `<p class="desc">${rich(n.body)}</p>` : ""}` : `<p class="sub">${esc(plain(n.body))}</p>`}
+      ${isUpcoming(n) ? `${n.location ? `<p class="sub">${esc(n.location)}</p>` : ""}${n.body ? `<p class="desc">${rich(n.body)}</p>` : ""}` : `<p class="sub">${esc(unlink(n.body))}</p>`}
     ${href ? "</a>" : "</div>"}</li>`;
   };
 
@@ -231,7 +231,7 @@
       <p class="k">${esc(o.label || OUTPUT_TYPES[o.type] || o.type)}</p>
       <div>
         <p class="cite-line">${list(o.authors).length ? `${authorsHtml(o.authors)}${o.year ? ` (${esc(o.year)})` : ""}. ` : ""}${outputTitle(o)}${o.venue ? ` ${rich(o.venue)}${stop(o.venue)}` : ""}</p>
-        ${o.url || projs.length ? `<p class="sub">${o.url ? `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(plain(o.title))}</span></a>` : ""}${o.url && projs.length ? " &nbsp; " : ""}${projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : ""}</p>` : ""}
+        ${o.url || projs.length ? `<p class="sub">${o.url ? `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(unlink(o.title))}</span></a>` : ""}${o.url && projs.length ? " &nbsp; " : ""}${projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : ""}</p>` : ""}
       </div>
     </li>`;
   };
