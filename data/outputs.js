@@ -48,7 +48,7 @@ LAB.outputAuthors = [
   { name: "Caroline Huang", label: "Huang, Caroline" },
   { name: "Michael Iantorno", label: "Iantorno, Michael" },
   { name: "Jin Sol Kim", label: "Kim, Jin Sol" },
-  { name: "Cecilia A.W. Martin", label: "Martin, Cecilia" },
+  { name: "Cecilia A.W. Martin", label: "Martin, Cecilia A.W." },
   { name: "Haotian Mo", label: "Mo, Haotian" },
   { name: "Chloe Nguyen", label: "Nguyen, Chloe" },
   { name: "Paula Nuñez de Villavicencio", label: "Nuñez de Villavicencio, Paula" },

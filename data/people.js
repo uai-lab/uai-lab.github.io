@@ -36,7 +36,7 @@ LAB.people = [
   },
   {
     id: "jin-sol-kim", name: "Dr. Jin Sol Kim", pronouns: "", status: "current",
-    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow and Lab Manager", years: "",
+    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow and Lab Manager", years: "2023–present",
     bio: [
       "Jin Sol Kim is a Postdoctoral Fellow and the Lab Manager of the U&AI Lab, where she leads the Lab’s research on responsible facial recognition AI. She studies the discourse and rhetoric of racial profiling in the design and dataset labelling of facial recognition systems.",
       "Her PhD in English Language and Literature at the University of Waterloo (2025) examined normative whiteness in digital photography. She is a member of the Faculty of Arts AI Taskforce."
@@ -58,61 +58,71 @@ LAB.people = [
   {
     id: "ambreesh-parthasarathy", name: "Ambreesh Parthasarathy", pronouns: "", status: "current",
     group: "Master’s Students", title: "Master’s Student, Electrical and Computer Engineering", years: "2025–present",
-    bio: "Ambreesh Parthasarathy is a Master’s student in Electrical and Computer Engineering at the University of Waterloo and began a Master’s thesis in the U&AI Lab in 2025.",
+    bio: [
+      "Ambreesh Parthasarathy is a Master’s student in Electrical and Computer Engineering at the University of Waterloo. Before coming to Waterloo, he was a Post-Baccalaureate Fellow at the Centre for Responsible AI (CeRAI) at IIT Madras, where he co-authored papers with the Vidhi Centre for Legal Policy on participatory approaches to AI development and governance.",
+      "His research also examines how well large language models design reward functions for resource allocation across languages. He holds an undergraduate degree in Computer Science, with a minor in Sociology, from the Shiv Nadar Institute of Eminence."
+    ],
     caseStudy: "",
-    interests: [], links: [], photo: ""
+    interests: ["Responsible AI", "Participatory AI governance", "Large language models", "AI for social good"], links: [], photo: ""
   },
   {
     id: "caroline-huang", name: "Caroline Huang", pronouns: "", status: "current",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2024–present",
     bio: [
-      "Caroline Huang is an Undergraduate Research Assistant in the U&AI Lab. Caroline co-developed *Hands in the Stack*, the Lab’s VR game about AI’s hardware supply chain, and contributed to PRRISM, the Lab’s research tool for AI policy.",
-      "In 2026, Caroline demonstrated *Hands in the Stack* and co-presented research on PRRISM at the Society for Social Studies of Science (4S) in Toronto."
+      "Caroline Huang is a Computer Science student at the University of Waterloo and a 2023 Schulich Leader Scholar. Her interests include how to build less biased AI and what fairness in AI should look like. Before university, she was the 2021 national champion of Sanofi Biogenius Canada, and she has served as a Plan International Canada Youth Ambassador.",
+      "In the Lab, she co-developed the VR game *Hands in the Stack* and contributed to PRRISM, presenting both at the Society for Social Studies of Science (4S) in 2026."
     ],
     caseStudy: "",
-    interests: ["Virtual reality", "AI hardware and supply chains", "Research tools for AI policy"], links: [], photo: ""
+    interests: ["Fairness in AI", "AI ethics", "Virtual reality", "Science communication"], links: [], photo: ""
   },
   {
     id: "alisha-anat", name: "Alisha Anat", pronouns: "", status: "current",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2026–present",
     bio: [
-      "Alisha Anat is an Undergraduate Research Assistant in the U&AI Lab who co-develops PRRISM, a retrieval-augmented generation (RAG) tool that synthesizes research and policy on facial recognition systems.",
-      "In 2026, Alisha co-presented “From RAGs to Informational Riches” at the Society for Social Studies of Science (4S) in Toronto."
+      "Alisha Anat is an engineering student at the University of Waterloo and has worked as a co-op undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab in Electrical and Computer Engineering.",
+      "In the Lab, Alisha co-develops PRRISM, a retrieval-augmented generation (RAG) tool that synthesizes research and policy on facial recognition systems, and co-presented the project at the Society for Social Studies of Science (4S) in 2026."
     ],
     caseStudy: "",
-    interests: ["Retrieval-augmented generation", "AI policy", "Facial recognition"], links: [], photo: ""
+    interests: ["Applied machine learning", "Retrieval-augmented generation", "AI policy"], links: [], photo: ""
   },
   {
     id: "haotian-mo", name: "Haotian Mo", pronouns: "", status: "current",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2025–present",
     bio: "Haotian Mo is an Undergraduate Research Assistant in the U&AI Lab. Haotian co-developed *Hands in the Stack*, the Lab’s VR game about AI’s hardware supply chain, and demonstrated it at the Society for Social Studies of Science (4S) in Toronto in 2026.",
     caseStudy: "",
     interests: ["Virtual reality", "Game development", "AI hardware and supply chains"], links: [], photo: ""
   },
   {
     id: "deacon-sham", name: "Deacon Sham", pronouns: "", status: "current",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "",
-    bio: "Deacon Sham is an Undergraduate Research Assistant in the U&AI Lab. In 2026, Deacon co-presented “From RAGs to Informational Riches,” on using a context-based large language model to inform policymaking for facial recognition systems, at the Society for Social Studies of Science (4S) in Toronto.",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2026–present",
+    bio: [
+      "Deacon Sham is an Electrical Engineering student at the University of Waterloo. Deacon is a member of the electrical and firmware team of Midnight Sun, Waterloo’s solar car team, and has worked as an undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab.",
+      "In the Lab, Deacon co-presented research on using a context-based large language model to inform policymaking for facial recognition systems at the Society for Social Studies of Science (4S) in 2026."
+    ],
     caseStudy: "",
-    interests: ["Large language models", "AI policy", "Facial recognition"], links: [], photo: ""
+    interests: ["Embedded systems and hardware", "Large language models", "AI policy"], links: [], photo: ""
   },
 
   /* Past members, listed in this order on the page */
   {
     id: "karmvir-padda", name: "Dr. Karmvir Padda", pronouns: "", status: "alumni",
-    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow", years: "2025–2026",
-    now: "",
-    bio: "As a Postdoctoral Fellow in the U&AI Lab, Karmvir Padda studied platform governance and gendered misinformation at the Digital Policy Hub of the Centre for International Governance Innovation (CIGI).",
+    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow, CIGI Digital Policy Hub", years: "2025–2026",
+    now: "SSHRC Canada Postdoctoral Research Award Fellow, Sociology, University of Toronto",
+    bio: [
+      "Karmvir Padda is a computational social scientist who studies online harms, the digital manosphere, misogyny, and violent extremism. She is a SSHRC Canada Postdoctoral Research Award Fellow in Sociology at the University of Toronto.",
+      "With Dr. Fan, she was a Digital Policy Hub Postdoctoral Fellow at the Centre for International Governance Innovation (CIGI), funded by Mitacs Accelerate, where she worked on online harms, AI, platform governance, and digital policy. She holds a PhD in Sociology and Legal Studies from the University of Waterloo (2025), with a dissertation on misogyny and extremism across forums, podcasts, and manifestos.",
+      "She is also a Senior Fellow at the Canadian Institute for Far-Right Studies, a Senior Researcher with the SIGNAL Network, and co-lead of Catalyst at the Christchurch Call Foundation."
+    ],
     caseStudy: "",
-    interests: ["Platform governance", "Gendered misinformation", "Digital policy"], links: [], photo: ""
+    interests: ["Online harms", "Misogyny and the manosphere", "Violent extremism", "Platform governance", "AI and content moderation", "Computational social science"], links: [], photo: ""
   },
   {
     id: "michael-iantorno", name: "Dr. Michael Iantorno", pronouns: "", status: "alumni",
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow", years: "2025–2026",
     now: "Assistant Professor, Creative and Cultural Industries, University College Dublin",
     bio: [
-      "Michael Iantorno studies videogame history, games industry labour, and intellectual property law. As a Postdoctoral Fellow in the U&AI Lab, he researched economically sustainable game studios in Canada through the Longplay project.",
-      "His work also looks at how worker co-operatives, unions, game jams, and incubators shape game development."
+      "Michael Iantorno studies videogame history, games industry labour, and intellectual property law, including how worker co-operatives, unions, game jams, and incubators shape game development. He is an Assistant Professor in Creative and Cultural Industries at University College Dublin.",
+      "As a Postdoctoral Fellow in the U&AI Lab, he researched economically sustainable game studios in Canada through the Longplay project. He is an alumnus of Concordia University’s Communication Studies program."
     ],
     caseStudy: "",
     interests: ["Game studies", "Games industry labour", "Intellectual property", "Videogame history"], links: [], photo: ""
@@ -132,45 +142,48 @@ LAB.people = [
     id: "cynthia-zhang", name: "Cynthia Zhang", pronouns: "", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2025–2026",
     now: "",
-    bio: "",
-    caseStudy: "",
-    interests: [], links: [], photo: ""
+    bio: "Cynthia Zhang is a Computer Engineering student at the University of Waterloo, with minors in Cognitive Science and Psychology. She worked with the Lab on the TRuST Network’s research as a research assistant.",
+    caseStudy: "Case Study 4",
+    interests: ["Computer engineering", "Cognitive science", "Trust in technology"], links: [], photo: ""
   },
   {
     id: "chloe-nguyen", name: "Chloe Nguyen", pronouns: "", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2024–2025",
     now: "",
-    bio: "Chloe Nguyen contributed to the U&AI Lab’s research on responsible facial recognition AI. At IEEE ETHICS 2025, Chloe presented “Out of Sight, Out of Mind,” on the problems of training AI with facial images collected by de facto consent, and co-authored a paper on technosolutionism in synthetic face data companies.",
+    bio: [
+      "Chloe Nguyen is a Systems Design Engineering student at the University of Waterloo and a Loran Scholar. She is a project lead for the student design team Reality Labs.",
+      "In the Lab, she investigated AI ethics and policy. At IEEE ETHICS 2025, she presented “Out of Sight, Out of Mind,” on training AI with facial images collected by de facto consent, and co-authored a paper on technosolutionism in synthetic face data companies."
+    ],
     caseStudy: "",
-    interests: ["Facial recognition", "Data ethics", "Consent and AI training data"], links: [], photo: ""
+    interests: ["AI ethics and policy", "Facial recognition", "Data ethics"], links: [], photo: ""
   },
   {
     id: "amanda-yu", name: "Amanda Yu", pronouns: "", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Systems Design Engineering", years: "2023–2025",
     now: "",
     bio: [
-      "Amanda Yu clarified the technical language, data, and machine learning methods behind facial recognition systems for the Lab’s research on racial bias in government reporting on facial recognition.",
-      "Amanda co-presented ethical methods for building facial recognition training datasets at Congress 2024 and co-authored a paper on technosolutionism in synthetic face data companies for IEEE ETHICS 2025."
+      "Amanda Yu graduated in Systems Design Engineering from the University of Waterloo in 2025 and has worked as a software engineer at Amazon, DoorDash, and Shopify, with a focus on natural language processing.",
+      "In the Lab, Amanda clarified the technical language, data, and machine learning methods behind facial recognition systems, co-presented ethical methods for building facial recognition training datasets at Congress 2024, and co-authored a paper for IEEE ETHICS 2025."
     ],
     caseStudy: "",
-    interests: ["Facial recognition", "Machine learning", "Data ethics"], links: [], photo: ""
+    interests: ["Machine learning", "Natural language processing", "Facial recognition"], links: [], photo: ""
   },
   {
     id: "tatum-weicker", name: "Tatum Weicker", pronouns: "", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2023–2024",
     now: "",
     bio: [
-      "Tatum Weicker worked on the Lab’s creative AI workshops with 250 students at Sunnyside Middle School in Kitchener and co-authored “Dreaming Ourselves Forward: The Sunnyside Wisdom Project” in *the digital review*.",
-      "At Congress 2024, Tatum co-presented research on the limits to accessing GPT’s data and design in the API economy."
+      "Tatum Weicker studied Sociology at the University of Waterloo, with minors in Political Science and Human Rights, before beginning a Master’s in Sociology at Acadia University.",
+      "In the Lab, she co-led creative AI workshops with students at Sunnyside Middle School in Kitchener, co-authored “Dreaming Ourselves Forward: The Sunnyside Wisdom Project” in *the digital review*, and co-presented research on access to GPT’s data and design at Congress 2024."
     ],
     caseStudy: "",
-    interests: ["AI and creativity", "Youth AI literacy", "Access to AI systems"], links: [], photo: ""
+    interests: ["Sociology of technology", "Human rights", "Youth AI literacy", "AI and creativity"], links: [], photo: ""
   },
   {
-    id: "cecilia-martin", name: "Cecilia Martin", pronouns: "", status: "alumni",
+    id: "cecilia-martin", name: "Cecilia A.W. Martin", pronouns: "", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2022–2024",
     now: "",
-    bio: "Cecilia Martin co-presented research at Congress 2024 on the limits to accessing GPT’s data and design in the API economy.",
+    bio: "Cecilia A.W. Martin co-presented research at Congress 2024 on the limits to accessing GPT’s data and design in the API economy.",
     caseStudy: "",
     interests: ["Large language models", "Access to AI systems", "Platform economies"], links: [], photo: ""
   }
