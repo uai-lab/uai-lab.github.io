@@ -204,7 +204,7 @@ LAB.projects = [
     featured: false,
     summary: "Studying and promoting informed trust in research across science, technology, and health.",
     description: [
-      "The Trust in Research Undertaken in Science and Technology (TRuST) Scholarly Network launched at the University of Waterloo in January 2023, with inaugural Co-Directors Dr. Ashley Rose Mehlenbacher and Dr. Donna Strickland (2018 Nobel Laureate in Physics). It studies and promotes informed trust in scientific, technical, and health-related information. Dr. Fan joined as a Board Member in 2023 and became Co-Director with Dr. Strickland in 2025.",
+      "The [Trust in Research Undertaken in Science and Technology (TRuST) Scholarly Network](https://uwaterloo.ca/trust-research-undertaken-science-technology-scholarly-network/) launched at the University of Waterloo in January 2023, with inaugural Co-Directors Dr. Ashley Rose Mehlenbacher and Dr. Donna Strickland (2018 Nobel Laureate in Physics). It studies and promotes informed trust in scientific, technical, and health-related information. Dr. Fan joined as a Board Member in 2023 and became Co-Director with Dr. Strickland in 2025.",
       "TRuST convenes researchers, practitioners, and publics. In May 2026, Dr. Fan co-chaired “TRuSTing Health Care in the Age of AI” with the Balsillie School of International Affairs, a symposium that brought together 50 local experts across social sectors on AI and health.",
       "In Fall 2026, TRuST launched a new two-year initiative, “TRuST and Innovation,” internally funded by the University of Waterloo. This project works with local stakeholders across research, industry, policy, and community to build infrastructures of trust, from insight to impact."
     ],
@@ -234,21 +234,21 @@ LAB.projects = [
   },
   {
     id: "future-of-work",
-    title: "Future of Work Institute: Ethics, Equity, and Responsibility",
+    title: "Future of Work Institute: Ethics, Equity, and Responsibility Stream",
     themes: ["literacy"],
     status: "ongoing",
     years: "2025–present",
     featured: false,
-    summary: "Co-leading the ethics, equity, and responsibility work of the University of Waterloo’s Future of Work Institute, in partnership with Google.",
+    summary: "Dr. Fan co-leads the Ethics, Equity, and Responsibility stream of the University of Waterloo’s Future of Work Institute.",
     description: [
-      "The [Future of Work Institute](https://uwaterloo.ca/future-of-work-institute/) is a University of Waterloo initiative partnered with Google and led by Dr. Edith Law (Computer Science) as Principal Investigator, with $450,000 in internal University of Waterloo funding (2025–2028). Dr. Fan is a Co-PI and co-leads the Institute’s work on ethics, equity, and responsibility.",
-      "Dr. Kim works with the Institute as Dr. Fan’s postdoctoral fellow. Together, they created a consultancy worksheet for the Institute’s work on ethics, equity, and responsibility."
+      "The [Future of Work Institute](https://uwaterloo.ca/future-of-work-institute/) is a University of Waterloo initiative partnered with Google and led by Dr. Edith Law (Computer Science) as Principal Investigator, with $450,000 in internal University of Waterloo funding (2025–2028). Dr. Fan is a Co-PI and co-leads one of the Institute’s streams, on ethics, equity, and responsibility. This page covers that stream, not the Institute as a whole.",
+      "Dr. Kim works with the Institute as Dr. Fan’s postdoctoral fellow. Together, they created a consultancy worksheet for the stream."
     ],
     team: [
-      { id: "lai-tze-fan", note: "Co-Principal Investigator; Co-Lead, Ethics, Equity, and Responsibility" },
+      { id: "lai-tze-fan", note: "Co-Principal Investigator; Co-Lead, Ethics, Equity, and Responsibility Stream" },
       { id: "jin-sol-kim", note: "Postdoctoral Fellow" }
     ],
-    partners: [{ name: "Google", url: "https://about.google/" }],
+    partners: [{ name: "Google", url: "https://about.google/" }, { name: "Cohere", url: "https://cohere.com/" }],
     funding: ["University of Waterloo internal funding: The Future of Work Institute ($450,000, 2025–2028; PI: Dr. Edith Law)"],
     image: ""
   },
