@@ -52,7 +52,7 @@
   /* The same text with the markup removed, for search and short previews. */
   const plain = (v) => String(v == null ? "" : v).replace(LINK, "$1").replace(ITAL, "$1");
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x !== "" && x != null) : v ? [v] : []);
-  const paras = (v) => list(v).map((t) => `<p>${esc(t)}</p>`).join("");
+  const paras = (v) => list(v).map((t) => `<p>${rich(t)}</p>`).join("");
   const param = (k) => new URLSearchParams(location.search).get(k);
   const parseDate = (s) => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); };
   const fmtDate = (s) => {
@@ -97,6 +97,8 @@
   const personHref = (p) => `person.html?id=${encodeURIComponent(p.id)}`;
   const projectHref = (p) => `project.html?id=${encodeURIComponent(p.id)}`;
   const hasBio = (p) => list(p.bio).length > 0;
+  /* Same person if first and last names match, so “Cecilia A.W. Martin” in a citation matches “Cecilia Martin”. */
+  const sameName = (a, b) => { const x = bare(a).trim().split(/\s+/), y = bare(b).trim().split(/\s+/); return x[0] === y[0] && x[x.length - 1] === y[y.length - 1]; };
   const initials = (name) => { const w = bare(name).split(/\s+/).filter(Boolean); return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); };
 
   const STATUS = { ongoing: "Ongoing", completed: "Completed", development: "In development" };
@@ -170,7 +172,7 @@
   };
 
   const authorsHtml = (authors) => list(authors).map((a) => {
-    const p = personByName.get(bare(a)) || D.people.find((x) => bare(a).startsWith(bare(x.name) + " "));
+    const p = personByName.get(bare(a)) || D.people.find((x) => bare(a).startsWith(bare(x.name) + " ") || sameName(a, x.name));
     return p && hasBio(p) ? `<a class="inline-link" href="${personHref(p)}">${esc(a)}</a>` : esc(a);
   }).join(", ");
 
@@ -363,11 +365,13 @@
     if (!p) return notFound("Person");
     setTitle(p.name);
     const projs = D.projects.filter((pr) => list(pr.team).includes(p.id));
-    const outs = D.outputs.filter((o) => list(o.authors).some((a) => bare(a).startsWith(bare(p.name)))).sort((a, b) => (b.year || 0) - (a.year || 0));
+    const outs = D.outputs.filter((o) => list(o.authors).some((a) => bare(a).startsWith(bare(p.name)) || sameName(a, p.name))).sort((a, b) => (b.year || 0) - (a.year || 0));
+    const authorKey = (list(D.outputAuthors).find((a) => a && sameName(a.name, p.name)) || { name: bare(p.name) }).name;
     const facts = [
       ["Pronouns", esc(p.pronouns)],
       ["Role", esc(p.title)],
       ["In the Lab", esc(p.years) + (p.status === "alumni" && p.years ? " (past member)" : "")],
+      ["Case study", esc(p.caseStudy)],
       ["Now", p.status === "alumni" ? esc(p.now) : ""],
       ["Links", list(p.links).map((l) => `<a class="inline-link" href="${esc(l.url)}">${esc(l.label)}</a>`).join("<br>")]
     ].filter(([, v]) => v);
@@ -385,7 +389,7 @@
         </div>
       </div></section>
       ${projs.length ? wide("projects", "Projects", `<ul class="grid g3">${projs.map(projectCard).join("")}</ul>`, true) : ""}
-      ${outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.slice(0, 10).map(outputRow).join("")}</ul>${outs.length > 10 ? `<p class="more-link">${arrow(`outputs.html?author=${encodeURIComponent(bare(p.name))}`, `See all ${outs.length} outputs`)}</p>` : ""}`, true) : ""}
+      ${outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.slice(0, 10).map(outputRow).join("")}</ul>${outs.length > 10 ? `<p class="more-link">${arrow(`outputs.html?author=${encodeURIComponent(authorKey)}`, `See all ${outs.length} outputs`)}</p>` : ""}`, true) : ""}
     </article>`;
   };
 
