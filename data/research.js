@@ -203,15 +203,15 @@ LAB.projects = [
     featured: false,
     summary: "Studying and promoting informed trust in research across science, technology, and health.",
     description: [
-      "The Trust in Research Undertaken in Science and Technology (TRuST) Scholarly Network launches at the University of Waterloo in January 2023, with inaugural Co-Directors Dr. Ashley Rose Mehlenbacher and Dr. Donna Strickland (2018 Nobel Laureate in Physics). It studies and promotes informed trust in scientific, technical, and health-related information. Dr. Fan joins as an Executive Member in 2023 and becomes Co-Director with Dr. Strickland in 2025.",
-      "TRuST convenes researchers, practitioners, and publics. In May 2026, Dr. Fan co-chairs “TRuSTing Health Care in the Age of AI” with the Balsillie School of International Affairs, a symposium that brings together 50 local experts across social sectors on AI and health.",
-      "Its two-year initiative TRuST and Innovation, supported by the University of Waterloo’s Global Futures Fund, works with researchers, industry, policymakers, and community partners to build infrastructures of trust, from insight to impact."
+      "The Trust in Research Undertaken in Science and Technology (TRuST) Scholarly Network launched at the University of Waterloo in January 2023, with inaugural Co-Directors Dr. Ashley Rose Mehlenbacher and Dr. Donna Strickland (2018 Nobel Laureate in Physics). It studies and promotes informed trust in scientific, technical, and health-related information. Dr. Fan joined as an Executive Member in 2023 and became Co-Director with Dr. Strickland in 2025.",
+      "TRuST convenes researchers, practitioners, and publics. In May 2026, Dr. Fan co-chaired “TRuSTing Health Care in the Age of AI” with the Balsillie School of International Affairs, a symposium that brought together 50 local experts across social sectors on AI and health.",
+      "“TRuST and Innovation” is a two-year initiative, internally funded by the University of Waterloo, that works with researchers, industry, policymakers, and community partners to build infrastructures of trust, from insight to impact."
     ],
     team: [
-      { id: "lai-tze-fan", note: "Co-Director; Principal Investigator, TRuST and Innovation" },
-      { name: "Dr. Donna Strickland", title: "Nobel Laureate; Professor, Physics and Astronomy", note: "Co-Director; Co-Principal Investigator, TRuST and Innovation" },
+      { id: "lai-tze-fan", note: "Co-Director; Principal Investigator, “TRuST and Innovation”" },
+      { name: "Dr. Donna Strickland", title: "Nobel Laureate; Professor, Physics and Astronomy", note: "Co-Director; Co-Principal Investigator, “TRuST and Innovation”" },
       { name: "Dr. Ashley Rose Mehlenbacher", title: "", note: "Inaugural Co-Director" },
-      { name: "Dr. Mary Wells", title: "Dean of Engineering", note: "Advisor; Co-Principal Investigator, TRuST and Innovation" },
+      { name: "Dr. Mary Wells", title: "Dean of Engineering", note: "Advisor; Co-Principal Investigator, “TRuST and Innovation”" },
       { id: "jin-sol-kim", note: "Member, Technology Working Group" },
       { id: "paula-nunez-de-villavicencio", note: "Past team member" },
       { id: "cynthia-zhang", note: "Past team member" }
@@ -219,7 +219,7 @@ LAB.projects = [
     partners: ["RCI Science", "Canadian Association of Science Centres", "Ingenium – Canada’s Museums of Science and Innovation", "Let’s Talk Science", "Anthony Morgan, CBC"],
     funding: [
       { name: "University of Waterloo Provost funding (2025–2027)", amount: 200000 },
-      { name: "University of Waterloo Global Futures Fund: TRuST and Innovation (2026–2028)", amount: 183662 }
+      { name: "University of Waterloo Global Futures Fund: “TRuST and Innovation” (2026–2028)", amount: 183662 }
     ],
     image: ""
   },
@@ -233,7 +233,7 @@ LAB.projects = [
     summary: "Co-leading the ethics, equity, and responsibility work of the University of Waterloo’s Future of Work Institute, in partnership with Google.",
     description: [
       "The [Future of Work Institute](https://uwaterloo.ca/future-of-work-institute/) is a University of Waterloo initiative partnered with Google and led by Dr. Edith Law (Computer Science) as Principal Investigator, with $450,000 from the University’s Global Futures Fund (2025–2028). Dr. Fan is a Co-PI and co-leads the Institute’s work on ethics, equity, and responsibility.",
-      "Dr. Kim works with the Institute as Dr. Fan’s postdoctoral fellow. Together, they create a consultancy worksheet for the Institute’s work on ethics, equity, and responsibility."
+      "Dr. Kim works with the Institute as Dr. Fan’s postdoctoral fellow. Together, they created a consultancy worksheet for the Institute’s work on ethics, equity, and responsibility."
     ],
     team: [
       { id: "lai-tze-fan", note: "Co-Principal Investigator; Co-Lead, Ethics, Equity, and Responsibility" },
