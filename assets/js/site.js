@@ -566,7 +566,7 @@
     ["Take part", [["news.html", "News and events"], ["resources.html", "Resources"], ["join.html", "Join us"]]],
     ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];
-  const QUICK = [["research.html", "Research Projects", "research"], ["people.html", "People", "people"], ["news.html", "News and events", "news"], ["outputs.html", "Outputs", "outputs"], ["join.html", "Join us", "join"], ["about.html", "About", "about"]];
+  const QUICK = [["research.html", "Research Projects", "research"], ["people.html", "People", "people"], ["news.html", "News and events", "news"], ["outputs.html", "Outputs", "outputs"], ["about.html", "About", "about"]];
   const navKey = { project: "research", person: "people" }[page] || page;
   const nameParts = S.name.split(" ");
   const logoLast = nameParts.length > 1 ? nameParts.pop() : "";
