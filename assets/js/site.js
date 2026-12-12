@@ -23,6 +23,13 @@
   need("resources", {});
   need("join", { paths: [], openings: [] });
   if (missing.length) console.error("U&AI Lab: content missing for " + missing.join(", ") + ". Check the matching file in data/ for a typo.");
+  /* Drafts: projects or resources marked hidden: true stay in the data files but appear nowhere on the site
+     (no page, card, search result, filter, or link). The browser console lists them as a reminder. */
+  const drafts = [];
+  const keep = (label) => (x) => !(x && x.hidden && drafts.push(`${label} “${x.title}”`));
+  D.projects = (Array.isArray(D.projects) ? D.projects : []).filter(keep("project"));
+  ["tools", "teaching"].forEach((k) => { if (Array.isArray(D.resources[k])) D.resources[k] = D.resources[k].filter(keep("resource")); });
+  if (drafts.length) console.info("U&AI Lab: hidden drafts, not shown on the site: " + drafts.join(", ") + ". Remove hidden: true to publish.");
   D.site.name = D.site.name || "U&AI Lab";
   D.join.paths = D.join.paths || [];
   D.join.openings = D.join.openings || [];

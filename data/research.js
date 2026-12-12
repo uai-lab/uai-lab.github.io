@@ -11,6 +11,8 @@
   - "id" values are short labels used in links: lowercase letters and hyphens, no spaces, never repeated.
   - team lists Lab members by their id from people.js. To add a role, write { id: "jin-sol-kim", note: "Research Lead" }.
     For someone outside the Lab, write { name: "...", title: "...", url: "...", note: "Collaborator" }.
+  - hidden: true keeps a draft project in this file but off the site (no page, card, search result, or link).
+    Hidden now: Youth AI literacy toolkit (ai-image-literacy). Delete its hidden line to publish it.
   - To add a project image, put it in assets/img/ and set image: "assets/img/filename.jpg".
 */
 
@@ -65,7 +67,7 @@ LAB.projects = [
     title: "Hands in the Stack",
     themes: ["hardware"],
     status: "ongoing",
-    years: "",
+    years: "2024–present",
     featured: true,
     summary: "An immersive VR game about the environmental and labour costs of AI hardware.",
     description: [
@@ -109,6 +111,7 @@ LAB.projects = [
   },
   {
     id: "ai-image-literacy",
+    hidden: true, /* DRAFT: not yet public. Delete this line to publish. */
     title: "Youth AI literacy toolkit",
     themes: ["literacy"],
     status: "development",

@@ -80,3 +80,12 @@ assets/fonts/          Fraunces and Public Sans fonts (SIL OFL)
 ## Copyright
 
 © U&AI Lab. All rights reserved unless a license is stated in `data/home.js`. The Fraunces and Public Sans fonts are licensed separately under the SIL Open Font License (`assets/fonts/Fraunces-OFL.txt`, `assets/fonts/PublicSans-OFL.txt`).
+
+## Hidden drafts
+
+A project or resource marked `hidden: true` in `data/` stays in the file but is left off every page, search result, filter, and link. The browser console lists hidden drafts on every page load. To publish one, delete its `hidden: true`.
+
+Hidden drafts are not secret: the `data/` files are public in this repository, so anyone reading the code can see them.
+
+Currently hidden:
+- **Youth AI literacy toolkit** (`ai-image-literacy` in `data/research.js`, and its entry in `data/resources.js`)

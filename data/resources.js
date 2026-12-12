@@ -1,6 +1,7 @@
 /*
   RESOURCES (resources.html)
   Tools, methods, and teaching materials from the Lab.
+  Entries with hidden: true are drafts: kept here but not shown on the site. Hidden now: Youth AI literacy toolkit.
   (Media coverage is listed in outputs.js; community partners are in about.js.)
 
   Editing tips
@@ -19,6 +20,6 @@ LAB.resources = {
   ],
   teaching: [
     { title: "Teaching resources for creative digital models", type: "Repository", description: "A repository of teaching resources, forthcoming in the open-access collection *EnTwine* (November 2026).", url: "", license: "" },
-    { title: "Youth AI literacy toolkit", type: "Toolkit (early development)", description: "A free, bilingual toolkit for reading AI-synthesized images critically.", url: "", license: "" }
+    { title: "Youth AI literacy toolkit", hidden: true /* DRAFT: delete to publish */, type: "Toolkit (early development)", description: "A free, bilingual toolkit for reading AI-synthesized images critically.", url: "", license: "" }
   ]
 };
