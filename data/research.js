@@ -24,7 +24,7 @@ LAB.themes = [
   {
     id: "software",
     number: 1,
-    title: "AI software and assistants",
+    title: "AI assistants and large language models",
     summary: "How AI assistants are designed around hierarchical models of labour, such as maids and personal assistants, and what that design teaches their users about gender and service.",
     disciplines: []
   },

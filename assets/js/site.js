@@ -103,7 +103,7 @@
   const sameName = (a, b) => { const x = bare(a).trim().split(/\s+/), y = bare(b).trim().split(/\s+/); return x[0] === y[0] && x[x.length - 1] === y[y.length - 1]; };
   const initials = (name) => { const w = bare(name).split(/\s+/).filter(Boolean); return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); };
 
-  const STATUS = { ongoing: "Ongoing", completed: "Completed", development: "In development" };
+  const STATUS = { ongoing: "Ongoing", completed: "Completed", development: "Early development" };
   const OUTPUT_TYPES = {
     book: "Book", issue: "Edited special issue", article: "Journal article", proceedings: "Conference proceedings",
     chapter: "Book chapter", elit: "Electronic literature", essay: "Essay", entry: "Encyclopedia entry",

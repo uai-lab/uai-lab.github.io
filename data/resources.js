@@ -14,11 +14,11 @@ window.LAB = window.LAB || {};
 
 LAB.resources = {
   tools: [
-    { title: "PRRISM", type: "Research tool (in development)", description: "A bilingual RAG research tool synthesizing ethical benchmarks and frameworks for institutional AI.", url: "", license: "" },
+    { title: "PRRISM", type: "Research tool (early development)", description: "A bilingual RAG research tool synthesizing ethical benchmarks and frameworks for institutional AI.", url: "", license: "" },
     { title: "Critical discourse analysis template", type: "Method", description: "A reusable template for examining how facial recognition companies represent their own ethical data practices.", url: "", license: "" }
   ],
   teaching: [
     { title: "Teaching resources for creative digital models", type: "Repository", description: "A repository of teaching resources, forthcoming in the open-access collection *EnTwine* (November 2026).", url: "", license: "" },
-    { title: "Youth AI literacy toolkit", type: "Toolkit (in development)", description: "A free, bilingual toolkit for reading AI-synthesized images critically.", url: "", license: "" }
+    { title: "Youth AI literacy toolkit", type: "Toolkit (early development)", description: "A free, bilingual toolkit for reading AI-synthesized images critically.", url: "", license: "" }
   ]
 };
