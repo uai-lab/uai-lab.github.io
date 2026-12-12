@@ -18,34 +18,39 @@ LAB.researchIntro = "Our research follows AI through its software, its data, and
 
 /*
   CASE STUDIES (listed as LAB.themes). number shows as “Case Study 1” and so on.
+  title is the short name; subtitle says plainly what the case study covers.
   A project joins a case study by listing its id in the project’s themes, e.g. themes: ["data"].
 */
 LAB.themes = [
   {
     id: "software",
     number: 1,
-    title: "AI assistants and large language models",
+    title: "Unseen Labour",
+    subtitle: "AI assistants and large language models",
     summary: "How AI assistants and large language models are designed, who they serve, and what they change: from the gendered labour built into technologies since the typewriter, to limits on public access to models such as GPT, to what generative AI means for authorship and creative writing.",
     disciplines: []
   },
   {
     id: "data",
     number: 2,
-    title: "Big data and facial recognition",
+    title: "Unseen Faces",
+    subtitle: "Data, bias, and facial recognition",
     summary: "How facial recognition systems trained on data that lacks racial diversity can produce discrimination, and how institutions use AI to collect and act on citizen data.",
     disciplines: []
   },
   {
     id: "hardware",
     number: 3,
-    title: "AI hardware and the environment",
+    title: "Unseen Costs",
+    subtitle: "AI hardware and the environment",
     summary: "The natural resources, unsustainable computing practices, and unethical labour behind AI hardware, and the planned obsolescence and obfuscation that hide them from users.",
     disciplines: []
   },
   {
     id: "literacy",
     number: 4,
-    title: "AI literacy, public engagement, and trust",
+    title: "Making AI Visible",
+    subtitle: "AI literacy, public engagement, and trust",
     summary: "Workshops, games, and open resources that build critical AI literacy among students, educators, policymakers, and the general public.",
     disciplines: []
   }

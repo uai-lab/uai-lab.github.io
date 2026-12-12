@@ -309,7 +309,7 @@
       const count = D.projects.filter((p) => list(p.themes).includes(t.id)).length;
       return `<li id="theme-${esc(t.id)}">
         <p class="k">${t.number ? `Case Study ${esc(t.number)}<br>` : ""}${count} project${count === 1 ? "" : "s"}</p>
-        <div><h3 class="t">${t.number ? `<span class="visually-hidden">Case Study ${esc(t.number)}: </span>` : ""}${esc(t.title)}</h3><p>${esc(t.summary)}</p>
+        <div><h3 class="t">${t.number ? `<span class="visually-hidden">Case Study ${esc(t.number)}: </span>` : ""}${esc(t.title)}</h3>${t.subtitle ? `<p class="cs-sub">${esc(t.subtitle)}</p>` : ""}<p>${esc(t.summary)}</p>
         ${list(t.disciplines).length ? `<p class="sub">${esc(t.disciplines.join(", "))}</p>` : ""}
         ${count ? `<p style="margin-top:0.5rem">${arrow(`research.html?theme=${encodeURIComponent(t.id)}#projects`, "See projects").replace('class="arrow"', 'class="arrow" style="margin-top:0;font-size:1rem"')}</p>` : ""}</div>
       </li>`;
@@ -563,7 +563,7 @@
       D.outputs.map((o) => ({ group: "Outputs", title: plain(o.title), url: o.url || "outputs.html", text: `${list(o.authors).join(", ")}${o.year ? ` (${o.year})` : ""}. ${plain(o.venue || "")}`, hay: [o.title, list(o.authors).join(" "), o.venue] })),
       D.news.map((n) => ({ group: "News and events", title: plain(n.title), url: n.url || "news.html", text: plain(n.body), hay: [n.title, plain(n.body), n.location] })),
       [].concat(list(D.resources.tools), list(D.resources.teaching)).map((r) => ({ group: "Resources", title: r.title, url: r.url || "resources.html", text: r.description, hay: [r.title, r.description, r.type] })),
-      D.themes.map((t) => ({ group: "Case studies", title: csName(t), url: `research.html#theme-${t.id}`, text: t.summary, hay: [t.title, t.summary] }))
+      D.themes.map((t) => ({ group: "Case studies", title: csName(t), url: `research.html#theme-${t.id}`, text: t.summary, hay: [t.title, t.subtitle, t.summary] }))
     ).map((r) => Object.assign(r, { hay: r.hay.filter(Boolean).join(" ").toLowerCase() }));
 
     const run = () => {
