@@ -187,10 +187,10 @@ LAB.people = [
   {
     id: "cecilia-martin", name: "Cecilia A.W. Martin", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Sociology and Legal Studies", years: "2022–2024",
-    now: "",
+    now: "Master’s Student, University of Waterloo",
     bio: [
       "Cecilia A.W. Martin is a Master’s student at the University of Waterloo, where she is also involved with the Future of Work Institute.",
-      "In the Lab, she co-presented research at Congress 2024 on the limits to accessing GPT’s data and design in the API economy."
+      "While with the Lab as an undergraduate student in Sociology and Legal Studies, she co-presented research at Congress 2024 on the limits to accessing GPT’s data and design in the API economy."
     ],
     caseStudy: "Case Study 1",
     interests: ["Large language models", "Access to AI systems", "Platform economies", "Future of work"], links: [], photo: ""

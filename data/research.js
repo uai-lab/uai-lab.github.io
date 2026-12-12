@@ -84,7 +84,7 @@ LAB.projects = [
     status: "ongoing",
     years: "2026–present",
     featured: true,
-    summary: "A bilingual research tool that gathers ethical benchmarks and frameworks for AI used by governments and institutions.",
+    summary: "PRRISM (Policy Retrieval, Research, and Information Synthesis Model) is a bilingual research tool that gathers ethical benchmarks and frameworks for AI used by governments and institutions.",
     description: [
       "PRRISM is a bilingual (English and French), retrieval-augmented generation (RAG) research tool. It synthesizes ethical benchmarks and frameworks for AI systems used in institutional and government contexts, including predictive policing, border and immigration screening, and surveillance infrastructure, with facial recognition technology as its flagship case.",
       "Resources are tagged so that people searching in different vocabularies find the same material: “responsible AI” in academia, “trustworthy AI” in industry, “human rights-based AI” in policy, and “surveillance accountability” in community advocacy. The tool is designed so that policymakers and the communities most affected by institutional AI share the same evidence base.",
@@ -131,7 +131,7 @@ LAB.projects = [
     description: [
       "This project pairs a decade-long review of facial recognition auditing research, including NIST’s Facial Recognition Vendor Test, with critical discourse analysis of how facial recognition companies describe their systems, and semiotic analysis of how images of faces are labelled as data.",
       "The team developed a reusable critical discourse analysis template for examining how facial recognition companies represent their own ethical data practices. Dr. Fan presented it to engineers and practitioners at the 2025 IEEE Technology & Ethics symposium and has since adapted it for ethics workshops at Kitchener’s Communitech Hub for co-operative education students in Waterloo Region.",
-      "The Lab’s research tool [PRRISM](project.html?id=prrism) is a direct output of this project."
+      "The Lab’s research tool [PRRISM (Policy Retrieval, Research, and Information Synthesis Model)](project.html?id=prrism) is a direct output of this project."
     ],
     team: [
       { id: "lai-tze-fan", note: "Principal Investigator" },
