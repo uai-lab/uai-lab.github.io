@@ -45,7 +45,7 @@
   /* Escapes text, then turns *word* into italics (used for the homepage tagline). */
   const emph = (v) => esc(v).replace(/\*([^*]+)\*/g, "<em>$1</em>");
   /* News bodies can include links written as [text](https://...). rich() makes them links; plain() keeps only the text. */
-  const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+  const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|[a-z0-9-]+\.html(?:[?#][^)\s]*)?)\)/g;
   const ITAL = /\*([^*]+)\*/g;
   /* Text with *italics* (MLA: titles of books, journals, and newspapers) and [text](https://...) links. */
   const rich = (v) => esc(v).replace(LINK, (m, t, u) => `<a class="inline-link" href="${u}">${t}</a>`).replace(ITAL, "<em>$1</em>");

@@ -40,10 +40,10 @@ LAB.people = [
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow and Lab Manager, Sociology and Electrical and Computer Engineering", years: "2023–present",
     bio: [
       "Jin Sol Kim (she/her) is a postdoctoral fellow and interdisciplinary scholar at the University of Waterloo. Her research focuses on AI ethics and governance, with a specialization in facial recognition technologies (FRTs) and synthetic images, to help determine the implications of image-based AI in the Canadian context.",
-      "Collaborating with Dr. Fan (Sociology and Legal Studies) and Dr. Elliot Creager (Electrical and Computer Engineering), Jin Sol is the Manager of the U&AI Lab in Sociology and the lead social sciences and humanities researcher at the SEMI Lab in Electrical and Computer Engineering. She is also an executive member of the Faculty of Arts AI Taskforce and a member of the Trust in Research Undertaken in Science and Technology (TRuST) Network at the University of Waterloo.",
+      "Collaborating with Dr. Fan (Sociology and Legal Studies) and Dr. Elliot Creager (Electrical and Computer Engineering), Jin Sol is the Manager of the U&AI Lab in Sociology and the lead social sciences and humanities researcher at the SEMI Lab in Electrical and Computer Engineering. She is the Research Lead of the Lab’s Case Study 2, the SSHRC-funded project [Interdisciplinary Approaches toward Responsible Facial Recognition AI](project.html?id=responsible-frt). She is also an executive member of the Faculty of Arts AI Taskforce and a member of the Trust in Research Undertaken in Science and Technology (TRuST) Network at the University of Waterloo.",
       "Jin Sol holds a PhD in English (Digital Media Studies) from the University of Waterloo."
     ],
-    caseStudy: "",
+    caseStudy: "Case Study 2 (Research Lead)",
     interests: ["AI ethics and governance", "Facial recognition technologies", "Synthetic images", "Digital media studies"],
     links: [], photo: ""
   },
@@ -69,12 +69,12 @@ LAB.people = [
   },
   {
     id: "caroline-huang", name: "Caroline Huang", status: "current",
-    group: "Undergraduate Students", title: "Lead Undergraduate Researcher, Computer Science", years: "2024–present",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Computer Science", years: "2024–present",
     bio: [
-      "Caroline Huang is a Computer Science student and the lead undergraduate researcher at the U&AI Lab at the University of Waterloo. Interested in how technology is governed, she is pursuing a minor in Political Science, which included studying digital and EU law on exchange in Paris.",
+      "Caroline Huang is a Computer Science student and an undergraduate research assistant at the U&AI Lab at the University of Waterloo. Interested in how technology is governed, she is pursuing a minor in Political Science, which included studying digital and EU law on exchange in Paris.",
       "She has worked as a machine learning and data engineer at Apple and Nokia, as well as at several startups during co-operative education terms. Caroline is also passionate about tech community building as an organizer of Hack the North, Canada’s largest undergraduate hackathon, and a founding organizer of Waterloo Tech Week."
     ],
-    caseStudy: "",
+    caseStudy: "Case Studies 2 and 3",
     interests: ["Technology governance", "Digital and EU law", "Machine learning", "Tech community building"], links: [], photo: ""
   },
   {
@@ -84,7 +84,7 @@ LAB.people = [
       "Alisha Anat is a Computer Engineering student at the University of Waterloo and has worked as a co-op undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab in Electrical and Computer Engineering.",
       "In the Lab, Alisha co-develops PRRISM, a retrieval-augmented generation (RAG) tool that synthesizes research and policy on facial recognition systems, and co-presented the project at the Society for Social Studies of Science (4S) in 2026."
     ],
-    caseStudy: "",
+    caseStudy: "Case Study 2",
     interests: ["Applied machine learning", "Retrieval-augmented generation", "AI policy"], links: [], photo: ""
   },
   {
@@ -94,7 +94,7 @@ LAB.people = [
       "Haotian Mo is a Computer Engineering student and researcher at the U&AI Lab at the University of Waterloo, where he is the lead technical developer of the VR game *Hands in the Stack*. He studied on exchange at the Tokyo Institute of Technology, where he took engineering classes in Japanese.",
       "He has worked as a game developer at the indie studio Bluecurse Studios and as a software engineer at the mobile game company Zynga, as well as at Magnet Forensics and Liburdi Automation during co-op terms. Haotian has also been active in student life as an Engineering Society class representative and as a member of the UW Game Development Club and the UW Orbit firmware team."
     ],
-    caseStudy: "",
+    caseStudy: "Case Study 3",
     interests: ["Game development", "Virtual reality", "Software engineering", "Firmware"], links: [], photo: ""
   },
   {
@@ -104,7 +104,7 @@ LAB.people = [
       "Deacon Sham is an Electrical Engineering student at the University of Waterloo. Deacon is a member of the electrical and firmware team of Midnight Sun, Waterloo’s solar car team, and has worked as an undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab.",
       "In the Lab, Deacon co-presented research on using a context-based large language model to inform policymaking for facial recognition systems at the Society for Social Studies of Science (4S) in 2026."
     ],
-    caseStudy: "",
+    caseStudy: "Case Study 2",
     interests: ["Embedded systems and hardware", "Large language models", "AI policy"], links: [], photo: ""
   },
 
@@ -159,7 +159,7 @@ LAB.people = [
       "Chloe Nguyen is a Systems Design Engineering student at the University of Waterloo and a Loran Scholar. She is a project lead for the student design team Reality Labs.",
       "In the Lab, she investigated AI ethics and policy. At IEEE ETHICS 2025, she presented “Out of Sight, Out of Mind,” on training AI with facial images collected by de facto consent, and co-authored a paper on technosolutionism in synthetic face data companies."
     ],
-    caseStudy: "",
+    caseStudy: "Case Study 2",
     interests: ["AI ethics and policy", "Facial recognition", "Data ethics"], links: [], photo: ""
   },
   {
@@ -170,7 +170,7 @@ LAB.people = [
       "Amanda Yu graduated in Systems Design Engineering from the University of Waterloo in 2025 and has worked as a software engineer at Amazon, DoorDash, and Shopify, with a focus on natural language processing.",
       "In the Lab, Amanda clarified the technical language, data, and machine learning methods behind facial recognition systems, co-presented ethical methods for building facial recognition training datasets at Congress 2024, and co-authored a paper for IEEE ETHICS 2025."
     ],
-    caseStudy: "",
+    caseStudy: "Case Study 2",
     interests: ["Machine learning", "Natural language processing", "Facial recognition"], links: [], photo: ""
   },
   {
@@ -181,7 +181,7 @@ LAB.people = [
       "Tatum Weicker studied Sociology at the University of Waterloo, with minors in Political Science and Human Rights, before beginning a Master’s in Sociology at Acadia University.",
       "In the Lab, she co-led creative AI workshops with students at Sunnyside Middle School in Kitchener, co-authored “Dreaming Ourselves Forward: The Sunnyside Wisdom Project” in *the digital review*, and co-presented research on access to GPT’s data and design at Congress 2024."
     ],
-    caseStudy: "",
+    caseStudy: "Case Study 1",
     interests: ["Sociology of technology", "Human rights", "Youth AI literacy", "AI and creativity"], links: [], photo: ""
   },
   {
@@ -192,7 +192,7 @@ LAB.people = [
       "Cecilia A.W. Martin is a Master’s student at the University of Waterloo, where she is also involved with the Future of Work Institute.",
       "In the Lab, she co-presented research at Congress 2024 on the limits to accessing GPT’s data and design in the API economy."
     ],
-    caseStudy: "",
+    caseStudy: "Case Study 1",
     interests: ["Large language models", "Access to AI systems", "Platform economies", "Future of work"], links: [], photo: ""
   }
 ];
