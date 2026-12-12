@@ -124,13 +124,17 @@
       <p class="sub">${esc(p.summary)}</p>
     </a></li>`;
 
-  const newsCard = (n) => `
-    <li class="card"><a href="${esc(n.url || "news.html")}">
+  /* On the News page, an event with no url of its own isn't a link (it would only point back to the same page). */
+  const newsCard = (n) => {
+    const href = n.url || (page === "news" ? "" : "news.html");
+    return `
+    <li class="card">${href ? `<a href="${esc(href)}">` : "<div>"}
       <div class="img">${art(n.title)}</div>
       <p class="when">${dateRange(n)}${n.time ? `, ${esc(n.time)}` : ""}</p>
       <h3 class="t">${esc(n.title)}</h3>
       <p class="sub">${esc(plain(isUpcoming(n) ? n.location || n.body : n.body))}</p>
-    </a></li>`;
+    ${href ? "</a>" : "</div>"}</li>`;
+  };
 
   const newsRow = (n) => {
     const p = projects.get(n.project);

@@ -263,3 +263,10 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 .intro h1 em, .page-head h1 em { font-style: italic; }
 .page-head h1, .sec-title, .wide-sec > h2, .soon .t { line-height: 1.02; }
 .card .t, .rows .t { line-height: 1.15; }
+
+/* Linked headlines: always underlined, followed by → (a page on this site) or ↗ (another website).
+   The arrows are hidden from screen readers, which already announce links. */
+.t a, .card a .t { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.15em; }
+.t a:hover, a:hover .t { text-decoration-thickness: 3px; }
+.t a::after, .card a .t::after { content: "→"; content: "→" / ""; display: inline-block; margin-left: 0.3em; text-decoration: none; }
+.t a[href^="http"]::after, .card a[href^="http"] .t::after { content: "↗"; content: "↗" / ""; }
