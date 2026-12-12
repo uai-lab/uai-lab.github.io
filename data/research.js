@@ -9,6 +9,8 @@
     hides this section on the site. If text needs quotation marks, use curly ones: “like this”.
   - Empty text ("") or empty lists ([]) are simply hidden on the site. Fill them in when you can.
   - "id" values are short labels used in links: lowercase letters and hyphens, no spaces, never repeated.
+  - team lists Lab members by their id from people.js. To add a role, write { id: "jin-sol-kim", note: "Research Lead" }.
+    For someone outside the Lab, write { name: "...", title: "...", url: "...", note: "Collaborator" }.
   - To add a project image, put it in assets/img/ and set image: "assets/img/filename.jpg".
 */
 
@@ -34,7 +36,7 @@ LAB.themes = [
     id: "data",
     number: 2,
     title: "Unseen Faces",
-    subtitle: "Data, bias, and facial recognition",
+    subtitle: "Data, biases, and facial recognition",
     summary: "How facial recognition systems trained on data that lacks racial diversity can produce discrimination, and how institutions use AI to collect and act on citizen data.",
     disciplines: []
   },
@@ -79,8 +81,8 @@ LAB.projects = [
     id: "prrism",
     title: "PRRISM",
     themes: ["data"],
-    status: "development",
-    years: "",
+    status: "ongoing",
+    years: "2026–present",
     featured: true,
     summary: "A bilingual research tool that gathers ethical benchmarks and frameworks for AI used by governments and institutions.",
     description: [
@@ -88,7 +90,14 @@ LAB.projects = [
       "Resources are tagged so that people searching in different vocabularies find the same material: “responsible AI” in academia, “trustworthy AI” in industry, “human rights-based AI” in policy, and “surveillance accountability” in community advocacy. The tool is designed so that policymakers and the communities most affected by institutional AI share the same evidence base.",
       "Its design follows a 2026 Lab experiment comparing a manually built RAG system with an agentic AI-built chatbot interface; the manual system produced more precise results."
     ],
-    team: ["lai-tze-fan"],
+    team: [
+      "lai-tze-fan",
+      { id: "jin-sol-kim", note: "Research Lead" },
+      { name: "Dr. Elliot Creager", title: "Assistant Professor, Electrical and Computer Engineering", url: "https://ece.uwaterloo.ca/~ecreager/", note: "Collaborator" },
+      "alisha-anat",
+      "caroline-huang",
+      "deacon-sham"
+    ],
     partners: [],
     funding: [],
     image: ""
@@ -114,15 +123,24 @@ LAB.projects = [
     id: "responsible-frt",
     title: "Interdisciplinary Approaches toward Responsible Facial Recognition AI",
     themes: ["data"],
-    status: "completed",
-    years: "",
+    status: "ongoing",
+    years: "2025–present",
     featured: false,
     summary: "Research on racial bias in facial recognition technology, combining technical auditing with critical discourse analysis.",
     description: [
-      "This project paired a decade-long review of facial recognition auditing research, including NIST’s Facial Recognition Vendor Test, with critical discourse analysis of how facial recognition companies describe their systems, and semiotic analysis of how images of faces are labelled as data.",
-      "The team developed a reusable critical discourse analysis template for examining how facial recognition companies represent their own ethical data practices. Dr. Fan tested it with engineers and practitioners at the 2025 IEEE Technology & Ethics symposium and has since used it in ethics workshops at Communitech for co-op students."
+      "This project pairs a decade-long review of facial recognition auditing research, including NIST’s Facial Recognition Vendor Test, with critical discourse analysis of how facial recognition companies describe their systems, and semiotic analysis of how images of faces are labelled as data.",
+      "The team developed a reusable critical discourse analysis template for examining how facial recognition companies represent their own ethical data practices. Dr. Fan presented it to engineers and practitioners at the 2025 IEEE Technology & Ethics symposium and has since adapted it for ethics workshops at Kitchener’s Communitech Hub for co-operative education students in Waterloo Region."
     ],
-    team: ["lai-tze-fan", "jin-sol-kim", "amanda-yu"],
+    team: [
+      "lai-tze-fan",
+      { id: "jin-sol-kim", note: "Research Lead" },
+      { name: "Dr. Elliot Creager", title: "Assistant Professor, Electrical and Computer Engineering", url: "https://ece.uwaterloo.ca/~ecreager/", note: "Collaborator" },
+      "ambreesh-parthasarathy",
+      { id: "alisha-anat", note: "Past team member" },
+      { id: "caroline-huang", note: "Past team member" },
+      { id: "deacon-sham", note: "Past team member" },
+      { id: "amanda-yu", note: "Past team member" }
+    ],
     partners: [],
     funding: [
       { name: "SSHRC Insight Grant (2025–2030)", amount: 382300 },

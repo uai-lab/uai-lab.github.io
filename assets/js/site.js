@@ -224,12 +224,23 @@
     </li>`;
   };
 
-  const personCard = (p) => {
+  /* note: an optional project role shown under the name, such as “Research Lead”. href: a link for people outside the Lab. */
+  const personCard = (p, note, href) => {
     const inner = `
       <div class="img">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : art(p.name)}${p.photo ? "" : `<span class="initials" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
       <h3 class="t">${esc(p.name)}</h3>
+      ${note ? `<p class="when">${esc(note)}</p>` : ""}
       <p class="sub">${esc(p.title)}</p>`;
-    return `<li class="card person">${hasBio(p) ? `<a href="${personHref(p)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+    const link = href || (hasBio(p) ? personHref(p) : "");
+    return `<li class="card person">${link ? `<a href="${esc(link)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+  };
+  /* A project's team lists Lab members by id ("jin-sol-kim"), or { id, note } to add a role,
+     or { name, title, url, note } for someone outside the Lab. */
+  const teamIds = (pr) => list(pr.team).map((x) => (typeof x === "string" ? x : x && x.id)).filter(Boolean);
+  const teamCard = (x) => {
+    if (typeof x === "string") return people.has(x) ? personCard(people.get(x)) : "";
+    if (x && x.id) return people.has(x.id) ? personCard(people.get(x.id), x.note) : "";
+    return x && x.name ? personCard({ name: x.name, title: x.title || "", photo: "" }, x.note, x.url) : "";
   };
 
   const notFound = (what) => {
@@ -345,7 +356,7 @@
     const p = projects.get(param("id"));
     if (!p) return notFound("Project");
     setTitle(p.title);
-    const team = list(p.team).map((id) => people.get(id)).filter(Boolean);
+    const team = list(p.team).map(teamCard).filter(Boolean);
     const outs = D.outputs.filter((o) => list(o.projects).includes(p.id)).sort((a, b) => (b.year || 0) - (a.year || 0));
     const facts = [
       ["Status", esc(STATUS[p.status] || "")],
@@ -363,7 +374,7 @@
         <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
         <div class="prose">${list(p.description).length ? paras(p.description) : `<p>${esc(p.summary)}</p>`}</div>
       </div></section>
-      ${team.length ? wide("team", "Team", `<ul class="grid g4">${team.map(personCard).join("")}</ul>`, true) : ""}
+      ${team.length ? wide("team", "Team", `<ul class="grid g4">${team.join("")}</ul>`, true) : ""}
       ${outs.length ? wide("outputs", "Selected outputs", `<ul class="rows">${highlights(outs, 5).map(outputRow).join("")}</ul><p class="more-link">${arrow(`outputs.html?project=${encodeURIComponent(p.id)}`, `See all ${outs.length} outputs from this project`)}</p>`, true) : ""}
     </article>`;
   };
@@ -377,7 +388,7 @@
     const slug = (g) => "g-" + g.toLowerCase().replace(/[^a-z]+/g, "-");
     return head("People", "The researchers, students, and collaborators of the U&AI Lab, past and present.") +
       `<section class="wrap wide-sec" aria-labelledby="current-members"><h2 id="current-members" class="visually-hidden">Current members</h2>
-        ${groups.map(([g, ps]) => `<section aria-labelledby="${slug(g)}"><h3 id="${slug(g)}" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">${esc(g)}</h3><ul class="grid g4">${ps.map(personCard).join("")}</ul></section>`).join("")}
+        ${groups.map(([g, ps]) => `<section aria-labelledby="${slug(g)}"><h3 id="${slug(g)}" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">${esc(g)}</h3><ul class="grid g4">${ps.map((x) => personCard(x)).join("")}</ul></section>`).join("")}
       </section>` +
       (collaborators.length ? wide("collaborators", "Collaborators", `<ul class="rows">${collaborators.map((p) => `<li><p class="k">${esc(p.years || "Collaborator")}</p><div><h3 class="t">${hasBio(p) ? `<a href="${personHref(p)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p class="sub">${esc(p.title)}</p></div></li>`).join("")}</ul>`) : "") +
       (alumni.length ? wide("past-members", "Past members", `<ul class="rows">${alumni.map((p) => `<li><p class="k">${esc(p.years || "Past member")}</p><div><h3 class="t">${hasBio(p) ? `<a href="${personHref(p)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p class="sub">${esc(p.title)}</p>${p.now ? `<p>Now: ${esc(p.now)}</p>` : ""}</div></li>`).join("")}</ul>`) : "");
@@ -387,7 +398,7 @@
     const p = people.get(param("id"));
     if (!p) return notFound("Person");
     setTitle(p.name);
-    const projs = D.projects.filter((pr) => list(pr.team).includes(p.id));
+    const projs = D.projects.filter((pr) => teamIds(pr).includes(p.id));
     const outs = D.outputs.filter((o) => list(o.authors).some((a) => bare(a).startsWith(bare(p.name)) || sameName(a, p.name))).sort((a, b) => (b.year || 0) - (a.year || 0));
     const authorKey = (list(D.outputAuthors).find((a) => a && sameName(a.name, p.name)) || { name: bare(p.name) }).name;
     const facts = [

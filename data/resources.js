@@ -14,7 +14,7 @@ window.LAB = window.LAB || {};
 
 LAB.resources = {
   tools: [
-    { title: "PRRISM", type: "Research tool (early development)", description: "A bilingual RAG research tool synthesizing ethical benchmarks and frameworks for institutional AI.", url: "", license: "" },
+    { title: "PRRISM", type: "Research tool", description: "A bilingual RAG research tool synthesizing ethical benchmarks and frameworks for institutional AI.", url: "", license: "" },
     { title: "Critical discourse analysis template", type: "Method", description: "A reusable template for examining how facial recognition companies represent their own ethical data practices.", url: "", license: "" }
   ],
   teaching: [
