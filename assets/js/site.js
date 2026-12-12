@@ -28,7 +28,7 @@
   D.join.openings = D.join.openings || [];
 
   /* Contributors type an em dash as "--". Show it as "—" in all text, but leave links, emails, ids, and file paths alone. */
-  const RAW_KEYS = /^(id|url|universityUrl|email|contactEmail|photo|image|src|project|projects|themes|team|date|deadline|kind|status)$/;
+  const RAW_KEYS = /^(id|url|universityUrl|email|contactEmail|photo|image|src|project|projects|themes|team|date|endDate|deadline|kind|status)$/;
   const dashes = (v, key) => {
     if (typeof v === "string") return RAW_KEYS.test(key) ? v : v.replace(/--/g, "—");
     if (Array.isArray(v)) return v.map((x) => dashes(x, key));
@@ -60,7 +60,23 @@
   };
   const timeTag = (s) => (s ? `<time datetime="${esc(s)}">${fmtDate(s)}</time>` : "");
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const isUpcoming = (n) => n.kind === "event" && String(n.date).split("-").length === 3 && parseDate(n.date) >= today;
+  /* Last day an event runs: its endDate if given; a month-only date ("2027-06") counts to the end of that month. */
+  const lastDay = (n) => {
+    const s = String(n.endDate || n.date), parts = s.split("-").length;
+    if (parts === 3) return parseDate(s);
+    if (parts === 2) { const d = parseDate(s); return new Date(d.getFullYear(), d.getMonth() + 1, 0); }
+    return null;
+  };
+  const isUpcoming = (n) => n.kind === "event" && lastDay(n) !== null && lastDay(n) >= today;
+  /* Shows "January 7–11, 2027" for an event with an endDate, otherwise the normal date. */
+  const dateRange = (n) => {
+    if (!n.endDate || String(n.date).split("-").length !== 3) return timeTag(n.date);
+    const a = parseDate(n.date), b = parseDate(n.endDate), M = (d) => d.toLocaleDateString("en-CA", { month: "long" });
+    const text = a.getFullYear() !== b.getFullYear() ? `${fmtDate(n.date)} \u2013 ${fmtDate(n.endDate)}`
+      : a.getMonth() !== b.getMonth() ? `${M(a)} ${a.getDate()} \u2013 ${M(b)} ${b.getDate()}, ${b.getFullYear()}`
+      : `${M(a)} ${a.getDate()}\u2013${b.getDate()}, ${b.getFullYear()}`;
+    return `<time datetime="${esc(n.date)}">${esc(text)}</time>`;
+  };
   const byDateDesc = (a, b) => String(b.date).localeCompare(String(a.date));
   const link = (url, text) => (url ? `<a class="inline-link" href="${esc(url)}">${text}</a>` : text);
   const bare = (name) => String(name).replace(/^(Dr\.|Prof\.)\s+/, "");
@@ -111,7 +127,7 @@
   const newsCard = (n) => `
     <li class="card"><a href="${esc(n.url || "news.html")}">
       <div class="img">${art(n.title)}</div>
-      <p class="when">${timeTag(n.date)}${n.time ? `, ${esc(n.time)}` : ""}</p>
+      <p class="when">${dateRange(n)}${n.time ? `, ${esc(n.time)}` : ""}</p>
       <h3 class="t">${esc(n.title)}</h3>
       <p class="sub">${esc(plain(isUpcoming(n) ? n.location || n.body : n.body))}</p>
     </a></li>`;
@@ -119,7 +135,7 @@
   const newsRow = (n) => {
     const p = projects.get(n.project);
     return `<li>
-      <p class="k">${timeTag(n.date)}</p>
+      <p class="k">${dateRange(n)}</p>
       <div>
         <p class="sub">${esc(NEWS_KINDS[n.kind] || "")}${n.time ? `, ${esc(n.time)}` : ""}${n.location ? `, ${esc(n.location)}` : ""}</p>
         <h3 class="t">${n.url ? `<a href="${esc(n.url)}">${esc(n.title)}</a>` : esc(n.title)}</h3>
@@ -168,7 +184,8 @@
     setTitle("");
     const ongoing = D.projects.filter((p) => p.status !== "completed").sort((a, b) => (b.featured === true) - (a.featured === true)).slice(0, 2);
     const upcoming = D.news.filter(isUpcoming).sort((a, b) => parseDate(a.date) - parseDate(b.date));
-    const soon = upcoming[upcoming.length - 1];
+    const soon = upcoming[0];
+    const later = upcoming.slice(1);
     const latest = D.news.filter((n) => !isUpcoming(n)).sort(byDateDesc).slice(0, 4);
     const more = D.projects.filter((p) => !ongoing.includes(p)).slice(0, 4);
     return `
@@ -183,11 +200,11 @@
     </section>` : ""}
     ${soon ? `<section class="wrap sec" aria-labelledby="s-soon"><div class="soon">
       <h2 id="s-soon">Coming soon</h2>
-      <div><p class="when">${timeTag(soon.date)}</p><h3 class="t">${esc(soon.title)}</h3><p>${esc(plain(soon.body))}</p>${arrow(soon.url || "news.html", "Read more")}</div>
+      <div><p class="when">${dateRange(soon)}</p><h3 class="t">${esc(soon.title)}</h3><p>${esc(plain(soon.body))}</p>${arrow(soon.url || "news.html", "Read more")}</div>
     </div></section>` : ""}
-    ${upcoming.length ? `<section class="wrap sec" aria-labelledby="s-events">
-      <h2 class="sec-title" id="s-events">Events</h2>
-      <ul class="grid g3">${upcoming.slice(0, 3).map(newsCard).join("")}</ul>
+    ${later.length ? `<section class="wrap sec" aria-labelledby="s-events">
+      <h2 class="sec-title" id="s-events">More events</h2>
+      <ul class="grid g3">${later.slice(0, 3).map(newsCard).join("")}</ul>
       ${arrow("news.html", "All events")}
     </section>` : ""}
     ${latest.length ? `<section class="wrap sec" aria-labelledby="s-news">

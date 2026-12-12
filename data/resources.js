@@ -25,6 +25,6 @@ LAB.resources = {
     { partner: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows.", url: "" }
   ],
   media: [
-    { outlet: "The Toronto Star", title: "Feature on the Lab’s research into the gendered design of Amazon’s Alexa", date: "", people: "Dr. Lai-Tze Fan", url: "" }
+    { outlet: "The Toronto Star", title: "Feature on the Lab’s research into the gendered design of Amazon’s Alexa", date: "", people: "Dr. Fan", url: "" }
   ]
 };

@@ -13,7 +13,7 @@
 window.LAB = window.LAB || {};
 
 LAB.about = {
-  lede: "The U&AI Lab is a CFI-JELF-funded research lab in the Faculty of Arts at the University of Waterloo, founded in 2023 by Dr. Lai-Tze Fan.",
+  lede: "The U&AI Lab is a CFI-JELF-funded research lab in the Faculty of Arts at the University of Waterloo, founded in 2023 by Dr. Fan.",
   mission: [
     "AI shapes how people work, learn, and are seen, often in ways its users cannot see. The U&AI Lab identifies those unseen social implications, including through the gender norms built into AI assistants, the racial bias in facial recognition datasets, and the environmental and labour costs of AI hardware.",
     "We pair technical methods (literature reviews of auditing research, API analysis, and data and machine learning concepts) with social sciences and humanities methods such as ethnographic research, critical discourse analysis, and semiotic analysis. None alone tells the full story.",

@@ -30,7 +30,7 @@ LAB.join = {
       deadline: "2027-01-10",
       url: "",
       description: [
-        "The TRuST Scholarly Network, co-directed by Dr. Lai-Tze Fan and Nobel Laureate Donna Strickland, studies and promotes informed trust in scientific, technical, and health-related information. Its two-year initiative TRuST and Innovation, supported by the University of Waterloo’s Global Futures Fund, works with researchers, industry, policymakers, and community partners to identify 15 real-world case studies of trust and innovation across Waterloo’s five Global Futures: Societal, Technological, Health, Economic, and Sustainable."
+        "The TRuST Scholarly Network, co-directed by Dr. Fan and Nobel Laureate Donna Strickland, studies and promotes informed trust in scientific, technical, and health-related information. Its two-year initiative TRuST and Innovation, supported by the University of Waterloo’s Global Futures Fund, works with researchers, industry, policymakers, and community partners to identify 15 real-world case studies of trust and innovation across Waterloo’s five Global Futures: Societal, Technological, Health, Economic, and Sustainable."
       ],
       details: [
         { label: "What you’ll do", text: "Help recruit and interview case study stakeholders, facilitate stakeholder meetings, and find patterns and themes in interview transcripts, working with a cohort of five research assistants." },
