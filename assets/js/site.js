@@ -384,7 +384,7 @@
         </div>
       </div></section>
       ${projs.length ? wide("projects", "Projects", `<ul class="grid g3">${projs.map(projectCard).join("")}</ul>`, true) : ""}
-      ${outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.slice(0, 10).map(outputRow).join("")}</ul>${outs.length > 10 ? `<p class="more-link">${arrow(`outputs.html?q=${encodeURIComponent(bare(p.name))}`, `See all ${outs.length} outputs`)}</p>` : ""}`, true) : ""}
+      ${outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.slice(0, 10).map(outputRow).join("")}</ul>${outs.length > 10 ? `<p class="more-link">${arrow(`outputs.html?author=${encodeURIComponent(bare(p.name))}`, `See all ${outs.length} outputs`)}</p>` : ""}`, true) : ""}
     </article>`;
   };
 
@@ -392,21 +392,31 @@
     setTitle("Outputs");
     const years = [...new Set(D.outputs.map((o) => o.year).filter(Boolean))].sort((a, b) => b - a);
     const groups = OUTPUT_GROUPS.filter((g, i) => D.outputs.some((o) => groupIndex(o.type) === i));
+    const authors = outputAuthors();
     return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus media coverage and interviews. Talks and presentations are a selection. Choose a type to see the list.") +
       `<section class="wrap wide-sec" aria-label="Outputs list">
         <form class="filters" id="output-filters" aria-label="Filter outputs">
           <div><label for="o-type">Type</label><select id="o-type"><option value="">Choose a type</option><option value="all">Show all</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
           <div><label for="o-year">Year</label><select id="o-year"><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join("")}</select></div>
           <div><label for="o-project">Project</label><select id="o-project"><option value="">All projects</option>${D.projects.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("")}</select></div>
-          <div><label for="o-q">Title or author</label><input id="o-q" type="search" autocomplete="off"></div>
+          <div><label for="o-author">Author</label><select id="o-author"><option value="">All authors</option>${authors.map((a) => `<option>${esc(a)}</option>`).join("")}</select></div>
+          <div><label for="o-q">Title</label><input id="o-q" type="search" autocomplete="off"></div>
         </form>
         <p class="result-count" id="output-count" role="status" aria-live="polite"></p>
         <div id="output-list"></div>
       </section>`;
   };
 
+  /* Every author named in outputs.js, sorted by last name, for the Author menu. */
+  const lastName = (a) => String(a).replace(/\s*\(.*\)\s*$/, "").trim().split(/\s+/).pop();
+  const outputAuthors = () => [...new Set(D.outputs.flatMap((o) => list(o.authors).map(bare)))]
+    .sort((a, b) => lastName(a).localeCompare(lastName(b)) || a.localeCompare(b));
+  /* An entry counts for an author if they are listed, or if its text names them in full or as “Dr. Last name” (press coverage, roles). */
+  const byAuthor = (o, a) => list(o.authors).map(bare).includes(a) || plain(o.title + " " + (o.venue || "")).includes(a) ||
+    new RegExp(`Dr\\. ${lastName(a).replace(/[^\p{L}-]/gu, "")}(?!\\p{L})`, "u").test(plain(o.title + " " + (o.venue || "")));
+
   const initOutputs = () => {
-    const f = { type: "o-type", year: "o-year", project: "o-project", q: "o-q" };
+    const f = { type: "o-type", year: "o-year", project: "o-project", author: "o-author", q: "o-q" };
     Object.keys(f).forEach((k) => { f[k] = document.getElementById(f[k]); });
     const out = document.getElementById("output-list");
     const count = document.getElementById("output-count");
@@ -422,7 +432,8 @@
         (f.type.value === "all" || OUTPUT_GROUPS[groupIndex(o.type)][0] === f.type.value) &&
         (!f.year.value || String(o.year) === f.year.value) &&
         (!f.project.value || list(o.projects).includes(f.project.value)) &&
-        (!q || plain(o.title + " " + (o.label || "") + " " + list(o.authors).join(" ") + " " + (o.venue || "")).toLowerCase().includes(q))
+        (!f.author.value || byAuthor(o, f.author.value)) &&
+        (!q || plain(o.title).toLowerCase().includes(q))
       ).map((o, i) => [o, i]).sort((a, b) => groupIndex(a[0].type) - groupIndex(b[0].type) || a[1] - b[1]).map((x) => x[0]);
       const years = [...new Set(items.map((o) => o.year || "Undated"))].sort((a, b) => (b === "Undated" ? -1 : a === "Undated" ? 1 : b - a));
       out.innerHTML = items.length
@@ -430,8 +441,9 @@
         : `<p class="empty">No outputs match these filters. Clear a filter to see more.</p>`;
       count.textContent = `Showing ${items.length} of ${D.outputs.length} outputs`;
     };
-    /* outputs.html?q=… (linked from bio pages) pre-fills the search box. */
+    /* outputs.html?author=… (linked from bio pages) or ?q=… pre-fills the filters and shows all types. */
     const params = new URLSearchParams(location.search);
+    if (params.get("author") && [...f.author.options].some((x) => x.value === params.get("author"))) { f.author.value = params.get("author"); f.type.value = "all"; }
     if (params.get("q")) { f.q.value = params.get("q"); f.type.value = "all"; }
     if (params.get("type") && [...f.type.options].some((x) => x.value === params.get("type"))) f.type.value = params.get("type");
     Object.values(f).forEach((el) => el.addEventListener("input", apply));
