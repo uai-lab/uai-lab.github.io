@@ -41,7 +41,7 @@ LAB.themes = [
   {
     id: "hardware",
     number: 3,
-    title: "Unseen Costs",
+    title: "Unseen Matter",
     subtitle: "AI hardware and the environment",
     summary: "The natural resources, unsustainable computing practices, and unethical labour behind AI hardware, and the planned obsolescence and obfuscation that hide them from users.",
     disciplines: []
