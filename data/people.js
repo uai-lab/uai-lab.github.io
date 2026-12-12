@@ -10,6 +10,7 @@
   - "id" values are short labels used in links: lowercase letters and hyphens, no spaces, never repeated.
   - To add a photo, put it in assets/img/ and set photo: "assets/img/filename.jpg".
   - A person gets their own page only when they have a bio.
+  - showOutputs: false hides the Outputs list on that person’s page (used for Dr. Fan, whose list is too long).
   - caseStudy names the Lab case study the person works on. It shows on their page once filled in.
 */
 
@@ -24,7 +25,7 @@ window.LAB = window.LAB || {};
 */
 LAB.people = [
   {
-    id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", pronouns: "", status: "current",
+    id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", status: "current", showOutputs: false,
     group: "Director and Founder", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor, School of Social, Political and Historical Research and School of Critical and Creative Humanities", years: "2023–present",
     bio: [
       "Lai-Tze Fan is an interdisciplinary researcher who combines media studies, science and technology studies, science communication, interactive storytelling, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks.",
@@ -35,10 +36,10 @@ LAB.people = [
     links: [], photo: ""
   },
   {
-    id: "jin-sol-kim", name: "Dr. Jin Sol Kim", pronouns: "she/her", status: "current",
+    id: "jin-sol-kim", name: "Dr. Jin Sol Kim", status: "current",
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow and Lab Manager, Sociology and Electrical and Computer Engineering", years: "2023–present",
     bio: [
-      "Jin Sol Kim is a postdoctoral fellow and interdisciplinary scholar at the University of Waterloo. Her research focuses on AI ethics and governance, with a specialization in facial recognition technologies (FRTs) and synthetic images, to help determine the implications of image-based AI in the Canadian context.",
+      "Jin Sol Kim (she/her) is a postdoctoral fellow and interdisciplinary scholar at the University of Waterloo. Her research focuses on AI ethics and governance, with a specialization in facial recognition technologies (FRTs) and synthetic images, to help determine the implications of image-based AI in the Canadian context.",
       "Collaborating with Dr. Fan (Sociology and Legal Studies) and Dr. Elliot Creager (Electrical and Computer Engineering), Jin Sol is the Manager of the U&AI Lab in Sociology and the lead social sciences and humanities researcher at the SEMI Lab in Electrical and Computer Engineering. She is also an executive member of the Faculty of Arts AI Taskforce and a member of the Trust in Research Undertaken in Science and Technology (TRuST) Network at the University of Waterloo.",
       "Jin Sol holds a PhD in English (Digital Media Studies) from the University of Waterloo."
     ],
@@ -47,7 +48,7 @@ LAB.people = [
     links: [], photo: ""
   },
   {
-    id: "kiera-obbard", name: "Dr. Kiera Obbard", pronouns: "", status: "current",
+    id: "kiera-obbard", name: "Dr. Kiera Obbard", status: "current",
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow, English and Sociology", years: "2025–present",
     bio: [
       "Kiera Obbard is a SSHRC Postdoctoral Fellow in the U&AI Lab. She studies the feminization of women’s writing, cultural labour, and publishing technologies, drawing on feminist media and literary studies, science and technology studies, and digital humanities.",
@@ -57,7 +58,7 @@ LAB.people = [
     interests: ["Feminist media studies", "Women’s writing", "Publishing technologies", "Digital humanities", "Contemporary Canadian poetry"], links: [], photo: ""
   },
   {
-    id: "ambreesh-parthasarathy", name: "Ambreesh Parthasarathy", pronouns: "", status: "current",
+    id: "ambreesh-parthasarathy", name: "Ambreesh Parthasarathy", status: "current",
     group: "Master’s Students", title: "Master’s Student, Electrical and Computer Engineering", years: "2025–present",
     bio: [
       "Ambreesh Parthasarathy is a Master’s student in Electrical and Computer Engineering at the University of Waterloo. Before coming to Waterloo, he was a Post-Baccalaureate Fellow at the Centre for Responsible AI (CeRAI) at IIT Madras, where he co-authored papers with the Vidhi Centre for Legal Policy on participatory approaches to AI development and governance.",
@@ -67,7 +68,7 @@ LAB.people = [
     interests: ["Responsible AI", "Participatory AI governance", "Large language models", "AI for social good"], links: [], photo: ""
   },
   {
-    id: "caroline-huang", name: "Caroline Huang", pronouns: "she/her", status: "current",
+    id: "caroline-huang", name: "Caroline Huang", status: "current",
     group: "Undergraduate Students", title: "Lead Undergraduate Researcher, Computer Science", years: "2024–present",
     bio: [
       "Caroline Huang is a Computer Science student and the lead undergraduate researcher at the U&AI Lab at the University of Waterloo. Interested in how technology is governed, she is pursuing a minor in Political Science, which included studying digital and EU law on exchange in Paris.",
@@ -77,7 +78,7 @@ LAB.people = [
     interests: ["Technology governance", "Digital and EU law", "Machine learning", "Tech community building"], links: [], photo: ""
   },
   {
-    id: "alisha-anat", name: "Alisha Anat", pronouns: "", status: "current",
+    id: "alisha-anat", name: "Alisha Anat", status: "current",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Computer Engineering", years: "2026–present",
     bio: [
       "Alisha Anat is a Computer Engineering student at the University of Waterloo and has worked as a co-op undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab in Electrical and Computer Engineering.",
@@ -87,7 +88,7 @@ LAB.people = [
     interests: ["Applied machine learning", "Retrieval-augmented generation", "AI policy"], links: [], photo: ""
   },
   {
-    id: "haotian-mo", name: "Haotian Mo", pronouns: "he/him", status: "current",
+    id: "haotian-mo", name: "Haotian Mo", status: "current",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Computer Engineering", years: "2025–present",
     bio: [
       "Haotian Mo is a Computer Engineering student and researcher at the U&AI Lab at the University of Waterloo, where he is the lead technical developer of the VR game *Hands in the Stack*. He studied on exchange at the Tokyo Institute of Technology, where he took engineering classes in Japanese.",
@@ -97,7 +98,7 @@ LAB.people = [
     interests: ["Game development", "Virtual reality", "Software engineering", "Firmware"], links: [], photo: ""
   },
   {
-    id: "deacon-sham", name: "Deacon Sham", pronouns: "", status: "current",
+    id: "deacon-sham", name: "Deacon Sham", status: "current",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Electrical Engineering", years: "2026–present",
     bio: [
       "Deacon Sham is an Electrical Engineering student at the University of Waterloo. Deacon is a member of the electrical and firmware team of Midnight Sun, Waterloo’s solar car team, and has worked as an undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab.",
@@ -109,7 +110,7 @@ LAB.people = [
 
   /* Past members, listed in this order on the page */
   {
-    id: "karmvir-padda", name: "Dr. Karmvir Padda", pronouns: "", status: "alumni",
+    id: "karmvir-padda", name: "Dr. Karmvir Padda", status: "alumni",
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow, CIGI Digital Policy Hub", years: "2025–2026",
     now: "SSHRC Canada Postdoctoral Research Award Fellow, Sociology, University of Toronto",
     bio: [
@@ -121,7 +122,7 @@ LAB.people = [
     interests: ["Online harms", "Misogyny and the manosphere", "Violent extremism", "Platform governance", "AI and content moderation", "Computational social science"], links: [], photo: ""
   },
   {
-    id: "michael-iantorno", name: "Dr. Michael Iantorno", pronouns: "", status: "alumni",
+    id: "michael-iantorno", name: "Dr. Michael Iantorno", status: "alumni",
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow", years: "2025–2026",
     now: "Assistant Professor, Creative and Cultural Industries, University College Dublin",
     bio: [
@@ -132,7 +133,7 @@ LAB.people = [
     interests: ["Game studies", "Games industry labour", "Intellectual property", "Videogame history"], links: [], photo: ""
   },
   {
-    id: "paula-nunez-de-villavicencio", name: "Dr. Paula Nuñez de Villavicencio", pronouns: "", status: "alumni",
+    id: "paula-nunez-de-villavicencio", name: "Dr. Paula Nuñez de Villavicencio", status: "alumni",
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow", years: "2024–2026",
     now: "Assistant Professor, Communication Studies, Wilfrid Laurier University",
     bio: [
@@ -143,7 +144,7 @@ LAB.people = [
     interests: ["Trust in technology", "Wearable technologies", "Media history", "Rhetoric of science"], links: [], photo: ""
   },
   {
-    id: "cynthia-zhang", name: "Cynthia Zhang", pronouns: "", status: "alumni",
+    id: "cynthia-zhang", name: "Cynthia Zhang", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2025–2026",
     now: "",
     bio: "Cynthia Zhang is a Computer Engineering student at the University of Waterloo, with minors in Cognitive Science and Psychology. She worked with the Lab on the TRuST Network’s research as a research assistant.",
@@ -151,7 +152,7 @@ LAB.people = [
     interests: ["Computer engineering", "Cognitive science", "Trust in technology"], links: [], photo: ""
   },
   {
-    id: "chloe-nguyen", name: "Chloe Nguyen", pronouns: "", status: "alumni",
+    id: "chloe-nguyen", name: "Chloe Nguyen", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2024–2025",
     now: "",
     bio: [
@@ -162,7 +163,7 @@ LAB.people = [
     interests: ["AI ethics and policy", "Facial recognition", "Data ethics"], links: [], photo: ""
   },
   {
-    id: "amanda-yu", name: "Amanda Yu", pronouns: "", status: "alumni",
+    id: "amanda-yu", name: "Amanda Yu", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Systems Design Engineering", years: "2023–2025",
     now: "",
     bio: [
@@ -173,7 +174,7 @@ LAB.people = [
     interests: ["Machine learning", "Natural language processing", "Facial recognition"], links: [], photo: ""
   },
   {
-    id: "tatum-weicker", name: "Tatum Weicker", pronouns: "", status: "alumni",
+    id: "tatum-weicker", name: "Tatum Weicker", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2023–2024",
     now: "",
     bio: [
@@ -184,7 +185,7 @@ LAB.people = [
     interests: ["Sociology of technology", "Human rights", "Youth AI literacy", "AI and creativity"], links: [], photo: ""
   },
   {
-    id: "cecilia-martin", name: "Cecilia A.W. Martin", pronouns: "", status: "alumni",
+    id: "cecilia-martin", name: "Cecilia A.W. Martin", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2022–2024",
     now: "",
     bio: [

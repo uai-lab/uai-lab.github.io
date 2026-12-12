@@ -201,7 +201,6 @@
     const inner = `
       <div class="img">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : art(p.name)}${p.photo ? "" : `<span class="initials" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
       <h3 class="t">${esc(p.name)}</h3>
-      ${p.pronouns ? `<p class="when">${esc(p.pronouns)}</p>` : ""}
       <p class="sub">${esc(p.title)}</p>`;
     return `<li class="card person">${hasBio(p) ? `<a href="${personHref(p)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
   };
@@ -368,7 +367,6 @@
     const outs = D.outputs.filter((o) => list(o.authors).some((a) => bare(a).startsWith(bare(p.name)) || sameName(a, p.name))).sort((a, b) => (b.year || 0) - (a.year || 0));
     const authorKey = (list(D.outputAuthors).find((a) => a && sameName(a.name, p.name)) || { name: bare(p.name) }).name;
     const facts = [
-      ["Pronouns", esc(p.pronouns)],
       ["Role", esc(p.title)],
       ["In the Lab", esc(p.years) + (p.status === "alumni" && p.years ? " (past member)" : "")],
       ["Case study", esc(p.caseStudy)],
@@ -389,7 +387,7 @@
         </div>
       </div></section>
       ${projs.length ? wide("projects", "Projects", `<ul class="grid g3">${projs.map(projectCard).join("")}</ul>`, true) : ""}
-      ${outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.slice(0, 10).map(outputRow).join("")}</ul>${outs.length > 10 ? `<p class="more-link">${arrow(`outputs.html?author=${encodeURIComponent(authorKey)}`, `See all ${outs.length} outputs`)}</p>` : ""}`, true) : ""}
+      ${outs.length && p.showOutputs !== false ? wide("outputs", "Outputs", `<ul class="rows">${outs.slice(0, 10).map(outputRow).join("")}</ul>${outs.length > 10 ? `<p class="more-link">${arrow(`outputs.html?author=${encodeURIComponent(authorKey)}`, `See all ${outs.length} outputs`)}</p>` : ""}`, true) : ""}
     </article>`;
   };
 
