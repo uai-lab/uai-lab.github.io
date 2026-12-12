@@ -25,6 +25,10 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 7. **Relative links only.** Use relative paths (`assets/...`, `people.html`) so the site works locally and on GitHub Pages.
 8. **Keep it static.** Don't add a build system, framework, or dependencies without a maintainer's approval.
 
+## Writing style
+
+- **History is in the present tense.** Entries in the About page timeline (`history` in `data/about.js`) use the historical present: "Dr. Fan is appointed", "The Lab opens", "Lab workshops teach…", not "was appointed", "opened" or "taught". When reviewing or adding entries, flag any that slip into the past tense.
+
 ## Before you open a pull request
 
 - Preview locally with `python3 -m http.server 8000` and check every page you touched, plus the search page.

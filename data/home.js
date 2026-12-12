@@ -25,7 +25,7 @@ LAB.site = {
   universityUrl: "https://uwaterloo.ca",
   email: "",
   landAcknowledgement: "",
-  lastUpdated: "2026-12-10",
+  lastUpdated: "2026-12-12",
   copyrightHolder: "U&AI Lab",
   contentLicense: { name: "", url: "" },
   accessNote: "",

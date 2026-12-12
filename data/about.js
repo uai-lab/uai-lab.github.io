@@ -15,15 +15,16 @@ window.LAB = window.LAB || {};
 LAB.about = {
   lede: "The U&AI Lab is a CFI-JELF-funded research lab in the Faculty of Arts at the University of Waterloo, founded in 2023 by Dr. Lai-Tze Fan.",
   mission: [
-    "AI shapes how people work, learn, and are seen, often in ways its users cannot see. The U&AI Lab identifies those unseen social implications: the gender norms built into AI assistants, the racial bias in facial recognition datasets, and the environmental and labour costs of AI hardware.",
-    "We pair technical methods (literature reviews of auditing research, API analysis, and data and machine learning concepts) with humanities methods such as critical discourse analysis and semiotic analysis. Neither alone tells the full story.",
-    "We also make things. Our research-creation projects include games, VR installations, school workshops, and open educational resources, built and tested with the people they are for."
+    "AI shapes how people work, learn, and are seen, often in ways its users cannot see. The U&AI Lab identifies those unseen social implications, including through the gender norms built into AI assistants, the racial bias in facial recognition datasets, and the environmental and labour costs of AI hardware.",
+    "We pair technical methods (literature reviews of auditing research, API analysis, and data and machine learning concepts) with social sciences and humanities methods such as ethnographic research, critical discourse analysis, and semiotic analysis. None alone tells the full story.",
+    "We also make things. Our research-creation projects include interactive games, VR installations, school workshops, and open educational resources, built and tested with the people they are for."
   ],
   history: [
-    { year: "2023", text: "The U&AI Lab opened with funding from the Canada Foundation for Innovation’s John R. Evans Leaders Fund." },
-    { year: "2024", text: "Lab workshops taught 250 middle school students at Sunnyside Middle School in Kitchener to use creative AI critically, leading to a public art exhibition." },
-    { year: "2025", text: "Dr. Fan demonstrated the lab’s critical discourse analysis method with engineers and practitioners at the IEEE Technology & Ethics symposium." },
-    { year: "2026", text: "The lab compared a manually built retrieval-augmented generation (RAG) system with an agentic AI-built chatbot for research synthesis, shaping the design of PRRISM." }
+    { year: "2022", text: "Dr. Fan is appointed as the SSHRC Tier II Canada Research Chair (CRC) in Technology and Social Change." },
+    { year: "2023", text: "The U&AI Lab opens with funding from the Canada Foundation for Innovation’s John R. Evans Leaders Fund, in association with Dr. Fan's CRC." },
+    { year: "2024", text: "Lab workshops teach 250 middle school students at Sunnyside Middle School in Kitchener to use creative AI critically, leading to a public art exhibition." },
+    { year: "2025", text: "Dr. Fan demonstrates the Lab’s critical discourse analysis method with engineers and practitioners at the IEEE Technology & Ethics symposium." },
+    { year: "2026", text: "The Lab compares a manually built retrieval-augmented generation (RAG) system with an agentic AI-built chatbot for research synthesis, shaping the design of PRRISM." }
   ],
   gallery: [],
   funders: [
