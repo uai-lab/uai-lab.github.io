@@ -433,7 +433,7 @@
     const years = [...new Set(D.outputs.map((o) => o.year).filter(Boolean))].sort((a, b) => b - a);
     const groups = OUTPUT_GROUPS.filter((g, i) => D.outputs.some((o) => groupIndex(o.type) === i));
     const authors = outputAuthors();
-    return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus media coverage and interviews. Talks and presentations are a selection. Choose a type to see the list.") +
+    return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus media coverage and interviews. Talks and presentations are a selection. Choose a type, author, case study, or project to see the list.") +
       `<section class="wrap wide-sec" aria-label="Outputs list">
         <form class="filters" id="output-filters" aria-label="Filter outputs">
           <div><label for="o-type">Type</label><select id="o-type"><option value="">Choose a type</option><option value="all">Show all</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
@@ -467,14 +467,15 @@
     const count = document.getElementById("output-count");
     const apply = () => {
       const q = f.q.value.trim().toLowerCase();
-      /* Nothing is listed until a type (or "Show all") is chosen. */
-      if (!f.type.value) {
-        out.innerHTML = `<p class="empty">Choose a type above, or “Show all”, to see the Lab’s outputs.</p>`;
+      /* Nothing is listed until a type, "Show all", or another filter is chosen. */
+      const anyFilter = f.year.value || f.cs.value || f.project.value || f.author.value || q;
+      if (!f.type.value && !anyFilter) {
+        out.innerHTML = `<p class="empty">Choose a type, “Show all”, or any other filter above to see the Lab’s outputs.</p>`;
         count.textContent = "";
         return;
       }
       const items = D.outputs.filter((o) =>
-        (f.type.value === "all" || OUTPUT_GROUPS.some((g) => g[0] === f.type.value && g[2].includes(o.type))) &&
+        (!f.type.value || f.type.value === "all" || OUTPUT_GROUPS.some((g) => g[0] === f.type.value && g[2].includes(o.type))) &&
         (!f.year.value || String(o.year) === f.year.value) &&
         (!f.cs.value || list(o.projects).some((id) => projects.has(id) && list(projects.get(id).themes).includes(f.cs.value))) &&
         (!f.project.value || list(o.projects).includes(f.project.value)) &&
