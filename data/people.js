@@ -35,14 +35,15 @@ LAB.people = [
     links: [], photo: ""
   },
   {
-    id: "jin-sol-kim", name: "Dr. Jin Sol Kim", pronouns: "", status: "current",
+    id: "jin-sol-kim", name: "Dr. Jin Sol Kim", pronouns: "she/her", status: "current",
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow and Lab Manager", years: "2023–present",
     bio: [
-      "Jin Sol Kim is a Postdoctoral Fellow and the Lab Manager of the U&AI Lab, where she leads the Lab’s research on responsible facial recognition AI. She studies the discourse and rhetoric of racial profiling in the design and dataset labelling of facial recognition systems.",
-      "Her PhD in English Language and Literature at the University of Waterloo (2025) examined normative whiteness in digital photography. She is a member of the Faculty of Arts AI Taskforce."
+      "Jin Sol Kim is a postdoctoral fellow and interdisciplinary scholar at the University of Waterloo. Her research focuses on AI ethics and governance, with a specialization in facial recognition technologies (FRTs) and synthetic images, to help determine the implications of image-based AI in the Canadian context.",
+      "Collaborating with Dr. Fan (Sociology and Legal Studies) and Dr. Elliot Creager (Electrical and Computer Engineering), Jin Sol is the Manager of the U&AI Lab in Sociology and the lead social sciences and humanities researcher at the SEMI Lab in Electrical and Computer Engineering. She is also an executive member of the Faculty of Arts AI Taskforce and a member of the Trust in Research Undertaken in Science and Technology (TRuST) Network at the University of Waterloo.",
+      "Jin Sol holds a PhD in English (Digital Media Studies) from the University of Waterloo."
     ],
     caseStudy: "",
-    interests: ["Facial recognition", "Critical race theory", "Digital photography", "Critical discourse analysis", "Science and technology studies"],
+    interests: ["AI ethics and governance", "Facial recognition technologies", "Synthetic images", "Digital media studies"],
     links: [], photo: ""
   },
   {
@@ -66,31 +67,34 @@ LAB.people = [
     interests: ["Responsible AI", "Participatory AI governance", "Large language models", "AI for social good"], links: [], photo: ""
   },
   {
-    id: "caroline-huang", name: "Caroline Huang", pronouns: "", status: "current",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2024–present",
+    id: "caroline-huang", name: "Caroline Huang", pronouns: "she/her", status: "current",
+    group: "Undergraduate Students", title: "Lead Undergraduate Researcher", years: "2024–present",
     bio: [
-      "Caroline Huang is a Computer Science student at the University of Waterloo and a 2023 Schulich Leader Scholar. Her interests include how to build less biased AI and what fairness in AI should look like. Before university, she was the 2021 national champion of Sanofi Biogenius Canada, and she has served as a Plan International Canada Youth Ambassador.",
-      "In the Lab, she co-developed the VR game *Hands in the Stack* and contributed to PRRISM, presenting both at the Society for Social Studies of Science (4S) in 2026."
+      "Caroline Huang is a Computer Science student and the lead undergraduate researcher at the U&AI Lab at the University of Waterloo. Interested in how technology is governed, she is pursuing a minor in Political Science, which included studying digital and EU law on exchange in Paris.",
+      "She has worked as a machine learning and data engineer at Apple and Nokia, as well as at several startups during co-operative education terms. Caroline is also passionate about tech community building as an organizer of Hack the North, Canada’s largest undergraduate hackathon, and a founding organizer of Waterloo Tech Week."
     ],
     caseStudy: "",
-    interests: ["Fairness in AI", "AI ethics", "Virtual reality", "Science communication"], links: [], photo: ""
+    interests: ["Technology governance", "Digital and EU law", "Machine learning", "Tech community building"], links: [], photo: ""
   },
   {
     id: "alisha-anat", name: "Alisha Anat", pronouns: "", status: "current",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2026–present",
     bio: [
-      "Alisha Anat is an engineering student at the University of Waterloo and has worked as a co-op undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab in Electrical and Computer Engineering.",
+      "Alisha Anat is a Computer Engineering student at the University of Waterloo and has worked as a co-op undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab in Electrical and Computer Engineering.",
       "In the Lab, Alisha co-develops PRRISM, a retrieval-augmented generation (RAG) tool that synthesizes research and policy on facial recognition systems, and co-presented the project at the Society for Social Studies of Science (4S) in 2026."
     ],
     caseStudy: "",
     interests: ["Applied machine learning", "Retrieval-augmented generation", "AI policy"], links: [], photo: ""
   },
   {
-    id: "haotian-mo", name: "Haotian Mo", pronouns: "", status: "current",
+    id: "haotian-mo", name: "Haotian Mo", pronouns: "he/him", status: "current",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2025–present",
-    bio: "Haotian Mo is an Undergraduate Research Assistant in the U&AI Lab. Haotian co-developed *Hands in the Stack*, the Lab’s VR game about AI’s hardware supply chain, and demonstrated it at the Society for Social Studies of Science (4S) in Toronto in 2026.",
+    bio: [
+      "Haotian Mo is a Computer Engineering student and researcher at the U&AI Lab at the University of Waterloo, where he is the lead technical developer of the VR game *Hands in the Stack*. He studied on exchange at the Tokyo Institute of Technology, where he took engineering classes in Japanese.",
+      "He has worked as a game developer at the indie studio Bluecurse Studios and as a software engineer at the mobile game company Zynga, as well as at Magnet Forensics and Liburdi Automation during co-op terms. Haotian has also been active in student life as an Engineering Society class representative and as a member of the UW Game Development Club and the UW Orbit firmware team."
+    ],
     caseStudy: "",
-    interests: ["Virtual reality", "Game development", "AI hardware and supply chains"], links: [], photo: ""
+    interests: ["Game development", "Virtual reality", "Software engineering", "Firmware"], links: [], photo: ""
   },
   {
     id: "deacon-sham", name: "Deacon Sham", pronouns: "", status: "current",
@@ -183,8 +187,11 @@ LAB.people = [
     id: "cecilia-martin", name: "Cecilia A.W. Martin", pronouns: "", status: "alumni",
     group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2022–2024",
     now: "",
-    bio: "Cecilia A.W. Martin co-presented research at Congress 2024 on the limits to accessing GPT’s data and design in the API economy.",
+    bio: [
+      "Cecilia A.W. Martin is a Master’s student at the University of Waterloo, where she is also involved with the Future of Work Institute.",
+      "In the Lab, she co-presented research at Congress 2024 on the limits to accessing GPT’s data and design in the API economy."
+    ],
     caseStudy: "",
-    interests: ["Large language models", "Access to AI systems", "Platform economies"], links: [], photo: ""
+    interests: ["Large language models", "Access to AI systems", "Platform economies", "Future of work"], links: [], photo: ""
   }
 ];
