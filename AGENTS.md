@@ -33,7 +33,7 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 - **Italicize titles the MLA way.** Books, journals, newspapers, and dissertations are italic; write them between asterisks in the `data/` files: `*EnTwine*`, `the *Globe and Mail*`. Articles, chapters, and conference papers go in “curly quotes”. On the Outputs page this is automatic by `type`.
 - **Em dashes are written as a double hyphen** with no spaces: `Waterloo--most especially`. The site shows every `--` in displayed text as an em dash (—). Don't use `--` for anything else in text.
 - **Always use curly quotes and apostrophes** in site text: ’ “ ” (for example “Dr. Fan’s CRC”), never straight ' or ". Straight quotes are only for JavaScript syntax, such as the quotes that wrap each text value in the `data/` files.
-- **Official names.** Write the school as **School of Social, Political and Historical Research** (SSPHR: “Political” before “Historical”, no comma before “and”), never “Social, Historical, and Political”. “Waterloo.AI Institute” is the accepted short name for the Waterloo Data and Artificial Intelligence Institute.
+- **Official names.** Write the school as **School of Social, Political and Historical Research** (SSPHR: “Political” before “Historical”, no comma before “and”), never “Social, Historical, and Political”. “Waterloo.AI Institute” is the accepted short name for the Waterloo Data and Artificial Intelligence Institute. The Faculty’s AI group is the **Arts AI Task Force** (two words), not “Taskforce”.
 
 ## Before you open a pull request
 
