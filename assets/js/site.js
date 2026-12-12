@@ -135,7 +135,7 @@
       <div class="img">${art(plain(n.title))}</div>
       <p class="when">${dateRange(n)}${n.time ? `, ${esc(n.time)}` : ""}</p>
       <h3 class="t">${emph(n.title)}</h3>
-      <p class="sub">${esc(plain(isUpcoming(n) ? n.location || n.body : n.body))}</p>
+      ${isUpcoming(n) ? `${n.location ? `<p class="sub">${esc(n.location)}</p>` : ""}${n.body ? `<p class="desc">${rich(n.body)}</p>` : ""}` : `<p class="sub">${esc(plain(n.body))}</p>`}
     ${href ? "</a>" : "</div>"}</li>`;
   };
 

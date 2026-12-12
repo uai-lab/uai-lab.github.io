@@ -119,6 +119,7 @@ main:focus { outline: none; }
 .card .t { font-size: 1.35rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
 .g2 .card .t { font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.02; letter-spacing: -0.03em; }
 .card .sub { margin-top: 0.45rem; color: var(--grey); }
+.card .desc { margin-top: 0.5rem; font-size: 1rem; line-height: 1.45; }
 .g2 .card .sub { font-size: 1.15rem; max-width: 36rem; color: var(--ink); }
 
 /* Coming soon: text-only */
