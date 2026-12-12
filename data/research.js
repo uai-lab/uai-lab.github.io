@@ -136,7 +136,7 @@ LAB.projects = [
     title: "Unseen Hands: The Gendered Design of Technology from Typewriters to AI Assistants",
     themes: ["software"],
     status: "ongoing",
-    years: "",
+    years: "2017–present",
     featured: false,
     summary: "How AI assistants are designed around hierarchical models of labour, such as maids and personal assistants, and what that design teaches their users about gender and service.",
     description: [
