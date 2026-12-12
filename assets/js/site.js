@@ -61,6 +61,8 @@
   /* The same text with links removed but *italics* kept (italicize() below shows them). */
   const unlink = (v) => String(v == null ? "" : v).replace(LINK, "$1");
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x !== "" && x != null) : v ? [v] : []);
+  /* A list with a small arrow before each item (partners, funding, funders, affiliations). */
+  const arrows = (items) => (items.length ? `<ul class="arrow-list">${items.map((x) => `<li>${x}</li>`).join("")}</ul>` : "");
   const paras = (v) => list(v).map((t) => `<p>${rich(t)}</p>`).join("");
   const param = (k) => new URLSearchParams(location.search).get(k);
   const parseDate = (s) => { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); };
@@ -319,14 +321,14 @@
       (list(A.mission).length ? split("mission", "What we do", `<div class="prose">${paras(A.mission)}</div>`) : "") +
       (list(A.history).length ? split("history", "History", `<ol class="timeline">${A.history.map((h) => `<li><span class="year">${esc(h.year)}</span><span>${esc(h.text)}</span></li>`).join("")}</ol>`) : "") +
       (gallery.length ? wide("lab-life", "Lab life", `<ul class="grid g3">${gallery.map((g) => `<li class="card"><figure style="margin:0"><div class="img">${g.src ? `<img src="${esc(g.src)}" alt="${esc(g.alt)}">` : ""}</div><figcaption class="sub">${esc(g.caption)}</figcaption></figure></li>`).join("")}</ul>`) : "") +
-      (list(A.funders).length ? split("funders", "Funders", `<ul class="plain-list">${A.funders.map((f) => `<li><p>${link(f.url, esc(f.name))}</p>${f.detail ? `<p class="sub">${esc(f.detail)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
-      (list(A.affiliations).length ? split("affiliations", "Affiliations", `<ul class="plain-list">${A.affiliations.map((a) => `<li>${link(a.url, esc(a.name))}</li>`).join("")}</ul>`) : "") +
-      (list(A.partners).length ? split("partners", "Community partners", `<ul class="plain-list">${A.partners.map((c) => `<li><p>${link(c.url, esc(c.name))}</p>${c.description ? `<p class="sub">${esc(c.description)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
+      (list(A.funders).length ? split("funders", "Funders", `<ul class="plain-list arrow-list">${A.funders.map((f) => `<li><p>${link(f.url, esc(f.name))}</p>${f.detail ? `<p class="sub">${esc(f.detail)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
+      (list(A.affiliations).length ? split("affiliations", "Affiliations", `<ul class="plain-list arrow-list">${A.affiliations.map((a) => `<li>${link(a.url, esc(a.name))}</li>`).join("")}</ul>`) : "") +
+      (list(A.partners).length ? split("partners", "Community partners", `<ul class="plain-list arrow-list">${A.partners.map((c) => `<li><p>${link(c.url, esc(c.name))}</p>${c.description ? `<p class="sub">${esc(c.description)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (S.landAcknowledgement ? split("land", "Land acknowledgement", `<p class="prose land-ack">${esc(S.landAcknowledgement)}</p>`) : "");
   };
 
   pages.research = () => {
-    setTitle("Research");
+    setTitle("Research and Projects");
     const themeRows = D.themes.map((t) => {
       const count = D.projects.filter((p) => list(p.themes).includes(t.id)).length;
       return `<li id="theme-${esc(t.id)}">
@@ -343,7 +345,7 @@
       </form>
       <p class="result-count" id="project-count" role="status" aria-live="polite"></p>
       <ul class="grid g3" id="project-list"></ul>`;
-    return head("Research", D.researchIntro) + wide("themes", "Case studies", `<ul class="rows">${themeRows}</ul>`) + wide("projects", "Projects", filters);
+    return head("Research and Projects", D.researchIntro) + wide("themes", "Case studies", `<ul class="rows">${themeRows}</ul>`) + wide("projects", "Projects", filters);
   };
 
   const initResearch = () => {
@@ -373,8 +375,8 @@
       ["Status", esc(STATUS[p.status] || "")],
       ["Years", esc(p.years)],
       ["Case studies", list(p.themes).map((id) => themes.get(id)).filter(Boolean).map((t) => `<a class="inline-link" href="research.html?theme=${encodeURIComponent(t.id)}#projects">${esc(csName(t))}</a>`).join("<br>")],
-      ["Partners", list(p.partners).map((c) => (typeof c === "string" ? esc(c) : link(c.url, esc(c.name)))).join("<br>")],
-      ["Funding", list(p.funding).map((f) => esc(fundName(f))).join("<br>")]
+      ["Partners", arrows(list(p.partners).map((c) => (typeof c === "string" ? esc(c) : link(c.url, esc(c.name)))))],
+      ["Funding", arrows(list(p.funding).map((f) => esc(fundName(f))))]
     ].filter(([, v]) => v);
     return `<article>
       ${head(p.title, p.summary, `<a class="back" href="research.html#projects"><span aria-hidden="true">←</span> All projects</a>`)}
@@ -614,12 +616,12 @@
   /* ---------- header with menu panel ---------- */
 
   const MENU = [
-    ["Research", [["research.html", "Research"], ["outputs.html", "Outputs"]]],
+    ["Research and Projects", [["research.html", "Research and Projects"], ["outputs.html", "Outputs"]]],
     ["People", [["people.html", "People"], ["people.html#collaborators", "Collaborators"], ["people.html#past-members", "Past members"]].filter(([h]) => h !== "people.html#collaborators" || D.people.some((p) => p.group === "Collaborators" && p.status !== "alumni"))],
     ["Take part", [["news.html", "News and events"], ["resources.html", "Resources"], ["join.html", "Join us"]]],
     ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];
-  const QUICK = [["research.html", "Research", "research"], ["people.html", "People", "people"], ["news.html", "News and events", "news"], ["outputs.html", "Outputs", "outputs"], ["about.html", "About", "about"]];
+  const QUICK = [["people.html", "People", "people"], ["about.html", "About", "about"], ["research.html", "Research and Projects", "research"], ["outputs.html", "Outputs", "outputs"], ["news.html", "News and events", "news"]];
   const navKey = { project: "research", person: "people" }[page] || page;
   const nameParts = S.name.split(" ");
   const logoLast = nameParts.length > 1 ? nameParts.pop() : "";
@@ -668,7 +670,7 @@
         ${S.email ? `<p style="margin-top:1rem"><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>` : ""}
       </div>
       <nav aria-labelledby="ft-nav"><h2 id="ft-nav">Explore</h2><ul>${MENU.flatMap(([, l]) => l).filter(([h]) => !h.includes("#")).map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></nav>
-      ${funders.length ? `<div><h2>Supported by</h2><ul>${funders.map((f) => `<li>${f.url ? `<a href="${esc(f.url)}">${esc(f.name)}</a>` : esc(f.name)}</li>`).join("")}</ul></div>` : ""}
+      ${funders.length ? `<div><h2>Supported by</h2><ul class="arrow-list">${funders.map((f) => `<li>${f.url ? `<a href="${esc(f.url)}">${esc(f.name)}</a>` : esc(f.name)}</li>`).join("")}</ul></div>` : ""}
       ${S.landAcknowledgement ? `<div><h2>Land acknowledgement</h2><p class="land-ack">${esc(S.landAcknowledgement)}</p></div>` : ""}
     </div>
     <div class="wrap ft-legal">${legal}</div>`;

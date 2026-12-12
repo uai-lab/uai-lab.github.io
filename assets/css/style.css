@@ -279,3 +279,13 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 
 /* The land acknowledgement reads as a set-apart statement. */
 .land-ack { font-style: italic; }
+
+/* Lists marked with a small arrow (partners, funding, funders, affiliations). The arrow is decorative. */
+.arrow-list { list-style: none; margin: 0; padding: 0; }
+.arrow-list li { position: relative; padding-left: 1.35em; }
+.arrow-list li + li { margin-top: 0.3rem; }
+.arrow-list li::before { content: "→"; content: "→" / ""; position: absolute; left: 0; top: 0; color: var(--grey); }
+.plain-list.arrow-list li + li { margin-top: 0; }
+.plain-list.arrow-list li::before { top: 0.6rem; }
+.plain-list.arrow-list li:first-child::before { top: 0; }
+.ft-grid .arrow-list li::before { color: inherit; opacity: 0.75; }
