@@ -135,12 +135,11 @@
   const tallyHtml = (ps, label) => {
     const outs = projectOutputs(ps);
     const money = ps.reduce((n, p) => n + list(p.funding).reduce((m, f) => m + fundAmount(f), 0), 0);
-    /* Funding listed without amounts (e.g. a grant counted under a parent project) hides the funding tile. */
-    const fundedElsewhere = !money && ps.some((p) => list(p.funding).length);
+    /* The funding tile shows only when an amount is entered (a grant counted under a parent project has none). */
     const tiles = [
       [outs.filter((o) => PUB_TYPES.includes(o.type)).length, "Publications"],
       [outs.filter((o) => PRES_TYPES.includes(o.type)).length, "Presentations"],
-      ...(fundedElsewhere ? [] : [[money ? "$" + money.toLocaleString("en-CA") : "—", "Funding (CAD)"]])
+      ...(!money ? [] : [["$" + money.toLocaleString("en-CA"), "Funding (CAD)"]])
     ];
     return `<dl class="tally" aria-label="${esc(label)}">${tiles.map(([n, l]) => `<div><dt>${l}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
   };

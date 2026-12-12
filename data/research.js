@@ -69,10 +69,14 @@ LAB.projects = [
     featured: true,
     summary: "An immersive VR game about the environmental and labour costs of AI hardware.",
     description: [
-      "Drawing on the Lab’s research into the natural resources, unsustainable computing practices, and unethical labour behind AI hardware, Hands in the Stack responds to the design ideologies of planned obsolescence and obfuscation that keep these costs out of view.",
+      "Drawing on the Lab’s research into the natural resources, unsustainable computing practices, and unethical labour behind AI hardware, *Hands in the Stack: A VR Journey through AI’s Hardware Supply Chain* responds to the design ideologies of planned obsolescence and obfuscation that keep these costs out of view. The research stems from Dr. Fan’s early work on e-waste, natural resources, and invisible labour.",
       "The game was built in three stages: a visual storyboard translating research into narrative, an HTML proof of concept for play testing, and an immersive VR game built in Unity. Lab members first assessed how well the research translated into story, and 25 participants then evaluated the proof of concept through an anonymous survey on time spent in the game, narrative clarity, and knowledge gained. A final version is in progress."
     ],
-    team: ["lai-tze-fan"],
+    team: [
+      { id: "lai-tze-fan", note: "Principal Investigator" },
+      { id: "caroline-huang", note: "Research Lead" },
+      { id: "haotian-mo", note: "Development Lead" }
+    ],
     partners: [],
     funding: [],
     image: ""
