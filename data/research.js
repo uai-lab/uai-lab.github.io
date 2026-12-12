@@ -100,7 +100,7 @@ LAB.projects = [
       { id: "deacon-sham", note: "Past team member" }
     ],
     partners: [],
-    funding: [],
+    funding: ["SSHRC Insight Grant (2025–2030), through the Interdisciplinary Approaches toward Responsible Facial Recognition AI project"],
     image: ""
   },
   {

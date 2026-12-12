@@ -135,10 +135,12 @@
   const tallyHtml = (ps, label) => {
     const outs = projectOutputs(ps);
     const money = ps.reduce((n, p) => n + list(p.funding).reduce((m, f) => m + fundAmount(f), 0), 0);
+    /* Funding listed without amounts (e.g. a grant counted under a parent project) hides the funding tile. */
+    const fundedElsewhere = !money && ps.some((p) => list(p.funding).length);
     const tiles = [
       [outs.filter((o) => PUB_TYPES.includes(o.type)).length, "Publications"],
       [outs.filter((o) => PRES_TYPES.includes(o.type)).length, "Presentations"],
-      [money ? "$" + money.toLocaleString("en-CA") : "—", "Funding (CAD)"]
+      ...(fundedElsewhere ? [] : [[money ? "$" + money.toLocaleString("en-CA") : "—", "Funding (CAD)"]])
     ];
     return `<dl class="tally" aria-label="${esc(label)}">${tiles.map(([n, l]) => `<div><dt>${l}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
   };
@@ -375,7 +377,8 @@
         <div class="prose">${list(p.description).length ? paras(p.description) : `<p>${esc(p.summary)}</p>`}</div>
       </div></section>
       ${team.length ? wide("team", "Team", `<ul class="grid g4">${team.join("")}</ul>`, true) : ""}
-      ${outs.length ? wide("outputs", "Selected outputs", `<ul class="rows">${highlights(outs, 5).map(outputRow).join("")}</ul><p class="more-link">${arrow(`outputs.html?project=${encodeURIComponent(p.id)}`, `See all ${outs.length} outputs from this project`)}</p>`, true) : ""}
+      ${outs.length <= 5 && outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.map(outputRow).join("")}</ul>`, true) : ""}
+      ${outs.length > 5 ? wide("outputs", "Selected outputs", `<ul class="rows">${highlights(outs, 5).map(outputRow).join("")}</ul><p class="more-link">${arrow(`outputs.html?project=${encodeURIComponent(p.id)}`, `See all ${outs.length} outputs from this project`)}</p>`, true) : ""}
     </article>`;
   };
 
