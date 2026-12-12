@@ -22,9 +22,9 @@ LAB.about = {
   history: [
     { year: "2022", text: "Dr. Fan is appointed as the SSHRC Tier II Canada Research Chair (CRC) in Technology and Social Change." },
     { year: "2023", text: "The U&AI Lab opens with funding from the Canada Foundation for Innovation’s John R. Evans Leaders Fund, in association with Dr. Fan’s CRC." },
-    { year: "2024", text: "Lab workshops teach 250 middle school students at Sunnyside Middle School in Kitchener to use creative AI critically, leading to a public art exhibition." },
-    { year: "2025", text: "Dr. Fan demonstrates the Lab’s critical discourse analysis method with engineers and practitioners at the IEEE Technology & Ethics symposium." },
-    { year: "2026", text: "The Lab compares a manually built retrieval-augmented generation (RAG) system with an agentic AI-built chatbot for research synthesis, shaping the design of PRRISM." }
+    { year: "2024", text: "Dr. Fan is selected as a delegate for the Canadian Science Policy Centre’s Science Meets Parliament program." },
+    { year: "2025", text: "Dr. Fan becomes Co-Director of the TRuST Scholarly Network. The Lab receives a SSHRC Insight Grant to support Case Study 2 on facial recognition, and Dr. Fan becomes Co-PI of the Future of Work Institute." },
+    { year: "2026", text: "Dr. Fan receives a University of Waterloo Global Futures Fund grant for TRuST, with Nobel Laureate Donna Strickland and Dean of Engineering Mary Wells." }
   ],
   gallery: [],
   funders: [
