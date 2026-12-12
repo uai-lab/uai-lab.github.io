@@ -1,6 +1,6 @@
 /*
   PEOPLE (people.html and each person’s page)
-  Current members, collaborators and alumni. Only list people who have agreed to appear on the site.
+  Current members, collaborators, and alumni. Only list people who have agreed to appear on the site.
 
   Editing tips
   - Keep the punctuation exactly as it is: each entry is wrapped in { }, lists in [ ],

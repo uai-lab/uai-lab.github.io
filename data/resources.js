@@ -1,6 +1,6 @@
 /*
   RESOURCES (resources.html)
-  Tools, teaching materials, community partners and media coverage.
+  Tools, teaching materials, community partners, and media coverage.
 
   Editing tips
   - Keep the punctuation exactly as it is: each entry is wrapped in { }, lists in [ ],

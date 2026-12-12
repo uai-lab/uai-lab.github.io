@@ -21,7 +21,7 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 3. **No tracking.** No analytics, cookies, trackers, tracking pixels, or third-party scripts, fonts, or CDNs. The site promises this on every page.
 4. **Content-Security-Policy.** Every `.html` file has a CSP `<meta>` tag that only allows the site's own files. Do not weaken it, and do not add inline `<script>` blocks or `on…=` event handlers. If an outside resource is truly needed, ask a maintainer first and update the policy in every `.html` file.
 5. **Escape all content.** In `site.js`, wrap every value from the `data/` files or the URL in `esc()` before inserting it into HTML.
-6. **Accessibility (WCAG 2.1 AA).** Keep one `h1` per page, semantic landmarks, visible focus and keyboard operation. Every meaningful image needs `alt` text; decorative images use `alt=""`. Keep contrast at AA in light and dark mode. Respect reduced motion.
+6. **Accessibility (WCAG 2.1 AA).** Keep one `h1` per page, semantic landmarks, visible focus, and keyboard operation. Every meaningful image needs `alt` text; decorative images use `alt=""`. Keep contrast at AA in light and dark mode. Respect reduced motion.
 7. **Relative links only.** Use relative paths (`assets/...`, `people.html`) so the site works locally and on GitHub Pages.
 8. **Keep it static.** Don't add a build system, framework, or dependencies without a maintainer's approval.
 
@@ -29,6 +29,7 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 
 - **History and news are in the present tense.** Entries in the About page timeline (`history` in `data/about.js`) and News and events items (titles and bodies in `data/news.js`) use the historical present: "Dr. Fan is appointed", "The Lab opens", "Dr. Fan receives", not "was appointed", "opened" or "received". When reviewing or adding entries, flag any that slip into the past tense.
 - **“Lab” is capitalized** whenever it means the U&AI Lab: “the Lab”, “Lab members”, “the Lab’s research”. Other labs keep their own names (“Critical Media Lab”).
+- **Always use the Oxford comma** in lists of three or more: “Arts, Engineering, and Math”. The only exception is an official name that leaves it out, such as the School of Social, Political and Historical Research.
 - **Em dashes are written as a double hyphen** with no spaces: `Waterloo--most especially`. The site shows every `--` in displayed text as an em dash (—). Don't use `--` for anything else in text.
 - **Always use curly quotes and apostrophes** in site text: ’ “ ” (for example “Dr. Fan’s CRC”), never straight ' or ". Straight quotes are only for JavaScript syntax, such as the quotes that wrap each text value in the `data/` files.
 - **Official names.** Write the school as **School of Social, Political and Historical Research** (SSPHR: “Political” before “Historical”, no comma before “and”), never “Social, Historical, and Political”. “Waterloo.AI Institute” is the accepted short name for the Waterloo Data and Artificial Intelligence Institute.

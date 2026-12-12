@@ -27,7 +27,7 @@
   D.join.paths = D.join.paths || [];
   D.join.openings = D.join.openings || [];
 
-  /* Contributors type an em dash as "--". Show it as "—" in all text, but leave links, emails, ids and file paths alone. */
+  /* Contributors type an em dash as "--". Show it as "—" in all text, but leave links, emails, ids, and file paths alone. */
   const RAW_KEYS = /^(id|url|universityUrl|email|contactEmail|photo|image|src|project|projects|themes|team|date|deadline|kind|status)$/;
   const dashes = (v, key) => {
     if (typeof v === "string") return RAW_KEYS.test(key) ? v : v.replace(/--/g, "—");

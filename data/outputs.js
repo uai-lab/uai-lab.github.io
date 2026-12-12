@@ -1,6 +1,6 @@
 /*
   OUTPUTS (outputs.html)
-  Publications and other research outputs. Visitors can filter them by type, year and project.
+  Publications and other research outputs. Visitors can filter them by type, year, and project.
 
   Editing tips
   - Keep the punctuation exactly as it is: each entry is wrapped in { }, lists in [ ],
