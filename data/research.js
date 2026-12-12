@@ -88,12 +88,13 @@ LAB.projects = [
     description: [
       "PRRISM is a bilingual (English and French), retrieval-augmented generation (RAG) research tool. It synthesizes ethical benchmarks and frameworks for AI systems used in institutional and government contexts, including predictive policing, border and immigration screening, and surveillance infrastructure, with facial recognition technology as its flagship case.",
       "Resources are tagged so that people searching in different vocabularies find the same material: “responsible AI” in academia, “trustworthy AI” in industry, “human rights-based AI” in policy, and “surveillance accountability” in community advocacy. The tool is designed so that policymakers and the communities most affected by institutional AI share the same evidence base.",
+      "PRRISM is a direct output of the Lab’s SSHRC-funded project [Interdisciplinary Approaches toward Responsible Facial Recognition AI](project.html?id=responsible-frt).",
       "Its design follows a 2026 Lab experiment comparing a manually built RAG system with an agentic AI-built chatbot interface; the manual system produced more precise results."
     ],
     team: [
-      "lai-tze-fan",
+      { id: "lai-tze-fan", note: "Principal Investigator" },
       { id: "jin-sol-kim", note: "Research Lead" },
-      { name: "Dr. Elliot Creager", title: "Assistant Professor, Electrical and Computer Engineering", url: "https://ece.uwaterloo.ca/~ecreager/", note: "Collaborator" },
+      { name: "Dr. Elliot Creager", title: "Assistant Professor, Electrical and Computer Engineering", url: "https://ece.uwaterloo.ca/~ecreager/", note: "Co-Principal Investigator" },
       "alisha-anat",
       "caroline-huang",
       { id: "deacon-sham", note: "Past team member" }
@@ -129,12 +130,13 @@ LAB.projects = [
     summary: "Research on racial bias in facial recognition technology, combining technical auditing with critical discourse analysis.",
     description: [
       "This project pairs a decade-long review of facial recognition auditing research, including NIST’s Facial Recognition Vendor Test, with critical discourse analysis of how facial recognition companies describe their systems, and semiotic analysis of how images of faces are labelled as data.",
-      "The team developed a reusable critical discourse analysis template for examining how facial recognition companies represent their own ethical data practices. Dr. Fan presented it to engineers and practitioners at the 2025 IEEE Technology & Ethics symposium and has since adapted it for ethics workshops at Kitchener’s Communitech Hub for co-operative education students in Waterloo Region."
+      "The team developed a reusable critical discourse analysis template for examining how facial recognition companies represent their own ethical data practices. Dr. Fan presented it to engineers and practitioners at the 2025 IEEE Technology & Ethics symposium and has since adapted it for ethics workshops at Kitchener’s Communitech Hub for co-operative education students in Waterloo Region.",
+      "The Lab’s research tool [PRRISM](project.html?id=prrism) is a direct output of this project."
     ],
     team: [
-      "lai-tze-fan",
+      { id: "lai-tze-fan", note: "Principal Investigator" },
       { id: "jin-sol-kim", note: "Research Lead" },
-      { name: "Dr. Elliot Creager", title: "Assistant Professor, Electrical and Computer Engineering", url: "https://ece.uwaterloo.ca/~ecreager/", note: "Collaborator" },
+      { name: "Dr. Elliot Creager", title: "Assistant Professor, Electrical and Computer Engineering", url: "https://ece.uwaterloo.ca/~ecreager/", note: "Co-Principal Investigator" },
       "ambreesh-parthasarathy",
       "alisha-anat",
       "caroline-huang",
