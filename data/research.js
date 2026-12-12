@@ -52,7 +52,7 @@ LAB.themes = [
     id: "literacy",
     number: 4,
     title: "Making AI Visible",
-    subtitle: "AI literacy, public engagement, and trust",
+    subtitle: "Responsible AI and public trust",
     summary: "Workshops, games, and open resources that build critical AI literacy among students, educators, policymakers, and the general public.",
     disciplines: []
   }
@@ -196,23 +196,26 @@ LAB.projects = [
     title: "TRuST Scholarly Network",
     themes: ["literacy"],
     status: "ongoing",
-    years: "2024–present",
+    years: "2023–present",
     featured: false,
     summary: "Studying and promoting informed trust in research across science, technology, and health.",
     description: [
-      "The Trust in Research Undertaken in Science and Technology (TRuST) Scholarly Network studies and promotes informed trust in scientific, technical, and health-related information. Dr. Fan co-directs TRuST with Nobel Laureate Donna Strickland, with Dean of Engineering Mary Wells as advisor.",
+      "The Trust in Research Undertaken in Science and Technology (TRuST) Scholarly Network launches at the University of Waterloo in January 2023, with inaugural Co-Directors Dr. Ashley Rose Mehlenbacher and Dr. Donna Strickland (2018 Nobel Laureate in Physics). It studies and promotes informed trust in scientific, technical, and health-related information. Dr. Fan joins as an Executive Member in 2023 and becomes Co-Director with Dr. Strickland in 2025.",
+      "TRuST convenes researchers, practitioners, and publics. In May 2026, Dr. Fan co-chairs “TRuSTing Health Care in the Age of AI” with the Balsillie School of International Affairs, a symposium that brings together 50 local experts across social sectors on AI and health.",
       "Its two-year initiative TRuST and Innovation, supported by the University of Waterloo’s Global Futures Fund, works with researchers, industry, policymakers, and community partners to build infrastructures of trust, from insight to impact."
     ],
     team: [
       { id: "lai-tze-fan", note: "Co-Director; Principal Investigator, TRuST and Innovation" },
       { name: "Dr. Donna Strickland", title: "Nobel Laureate; Professor, Physics and Astronomy", note: "Co-Director; Co-Principal Investigator, TRuST and Innovation" },
+      { name: "Dr. Ashley Rose Mehlenbacher", title: "", note: "Inaugural Co-Director" },
       { name: "Dr. Mary Wells", title: "Dean of Engineering", note: "Advisor; Co-Principal Investigator, TRuST and Innovation" },
-      "jin-sol-kim",
+      { id: "jin-sol-kim", note: "Member, Technology Working Group" },
       { id: "paula-nunez-de-villavicencio", note: "Past team member" },
       { id: "cynthia-zhang", note: "Past team member" }
     ],
-    partners: [],
+    partners: ["RCI Science", "Canadian Association of Science Centres", "Ingenium – Canada’s Museums of Science and Innovation", "Let’s Talk Science", "Anthony Morgan, CBC"],
     funding: [
+      { name: "University of Waterloo Provost funding (2025–2027)", amount: 200000 },
       { name: "University of Waterloo Global Futures Fund: TRuST and Innovation (2026–2028)", amount: 183662 }
     ],
     image: ""
@@ -226,32 +229,34 @@ LAB.projects = [
     featured: false,
     summary: "Co-leading the ethics, equity, and responsibility work of the University of Waterloo’s Future of Work Institute, in partnership with Google.",
     description: [
-      "Dr. Fan is a Co-PI of the [Future of Work Institute](https://uwaterloo.ca/future-of-work-institute/), a University of Waterloo initiative partnered with Google, where she co-leads its work on ethics, equity, and responsibility. Dr. Kim contributes to this work as a member of the Lab."
+      "The [Future of Work Institute](https://uwaterloo.ca/future-of-work-institute/) is a University of Waterloo initiative partnered with Google and led by Dr. Edith Law (Computer Science) as Principal Investigator, with $450,000 from the University’s Global Futures Fund (2025–2028). Dr. Fan is a Co-PI and co-leads the Institute’s work on ethics, equity, and responsibility.",
+      "Dr. Kim works with the Institute as Dr. Fan’s postdoctoral fellow. Together, they create a consultancy worksheet for the Institute’s work on ethics, equity, and responsibility."
     ],
     team: [
       { id: "lai-tze-fan", note: "Co-Principal Investigator; Co-Lead, Ethics, Equity, and Responsibility" },
-      "jin-sol-kim"
+      { id: "jin-sol-kim", note: "Postdoctoral Fellow" }
     ],
     partners: ["Google"],
-    funding: ["University of Waterloo Global Futures Fund: The Future of Work Institute (2025–2028)"],
+    funding: ["University of Waterloo Global Futures Fund: The Future of Work Institute ($450,000, 2025–2028; PI: Dr. Edith Law)"],
     image: ""
   },
   {
     id: "arts-ai-taskforce",
-    title: "Faculty of Arts AI Taskforce",
+    title: "Arts AI Task Force",
     themes: ["literacy"],
     status: "ongoing",
     years: "2025–present",
     featured: false,
-    summary: "Shaping the Faculty of Arts’ plans for AI research and curricula.",
+    summary: "Responding to the AI-related needs and concerns of the Faculty of Arts through programming, resources, events, and curriculum.",
     description: [
-      "Dr. Fan joins the Faculty of Arts AI Taskforce as an inaugural member in 2025, and Dr. Kim joins as an executive member in 2026. The Taskforce shapes the Faculty’s plans for AI research and curricula, and its members argue for the place of the arts in decisions about AI."
+      "Assembled by Dean of Arts Alexie Tcheuyap, the [Arts AI Task Force](https://uwaterloo.ca/arts-ai/about-arts-ai/arts-ai-task-force) listens to the AI-related needs and concerns of the University of Waterloo’s Faculty of Arts and responds through new programming, resources, events, and curriculum. Dr. Fan and Dr. Kim are members.",
+      "With the Task Force and the Waterloo.AI Institute, Dr. Fan is co-organizing a Responsible AI symposium, forthcoming in April 2027."
     ],
     team: [
-      { id: "lai-tze-fan", note: "Inaugural Member" },
-      { id: "jin-sol-kim", note: "Executive Member" }
+      { id: "lai-tze-fan", note: "Member; Co-Organizer, Responsible AI Symposium" },
+      { id: "jin-sol-kim", note: "Member" }
     ],
-    partners: [],
+    partners: ["Waterloo.AI Institute"],
     funding: [],
     image: ""
   }
