@@ -35,6 +35,32 @@
 
 window.LAB = window.LAB || {};
 
+/*
+  The “Author” menu on the Outputs page lists only current and former Lab members.
+  - name must match how the person is written in the authors lists below.
+  - label is how the name appears in the menu: Last name, First name.
+  - The first entry (the director) stays at the top; the rest are sorted alphabetically.
+  - People with no outputs yet are hidden from the menu until they have one.
+*/
+LAB.outputAuthors = [
+  { name: "Lai-Tze Fan", label: "Fan, Lai-Tze" },
+  { name: "Alisha Anat", label: "Anat, Alisha" },
+  { name: "Caroline Huang", label: "Huang, Caroline" },
+  { name: "Michael Iantorno", label: "Iantorno, Michael" },
+  { name: "Jin Sol Kim", label: "Kim, Jin Sol" },
+  { name: "Cecilia A.W. Martin", label: "Martin, Cecilia" },
+  { name: "Haotian Mo", label: "Mo, Haotian" },
+  { name: "Chloe Nguyen", label: "Nguyen, Chloe" },
+  { name: "Paula Nuñez de Villavicencio", label: "Nuñez de Villavicencio, Paula" },
+  { name: "Kiera Obbard", label: "Obbard, Kiera" },
+  { name: "Karmvir Padda", label: "Padda, Karmvir" },
+  { name: "Ambreesh Parthasarathy", label: "Parthasarathy, Ambreesh" },
+  { name: "Deacon Sham", label: "Sham, Deacon" },
+  { name: "Tatum Weicker", label: "Weicker, Tatum" },
+  { name: "Amanda Yu", label: "Yu, Amanda" },
+  { name: "Cynthia Zhang", label: "Zhang, Cynthia" }
+];
+
 LAB.outputs = [
 
   /* ---------- Publications ---------- */

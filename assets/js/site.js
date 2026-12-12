@@ -400,7 +400,7 @@
           <div><label for="o-type">Type</label><select id="o-type"><option value="">Choose a type</option><option value="all">Show all</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
           <div><label for="o-year">Year</label><select id="o-year"><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join("")}</select></div>
           <div><label for="o-project">Project</label><select id="o-project"><option value="">All projects</option>${D.projects.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("")}</select></div>
-          <div><label for="o-author">Author</label><select id="o-author"><option value="">All authors</option>${authors.map((a) => `<option>${esc(a)}</option>`).join("")}</select></div>
+          <div><label for="o-author">Author</label><select id="o-author"><option value="">All authors</option>${authors.map((a) => `<option value="${esc(a.name)}">${esc(a.label || a.name)}</option>`).join("")}</select></div>
           <div><label for="o-q">Title</label><input id="o-q" type="search" autocomplete="off"></div>
         </form>
         <p class="result-count" id="output-count" role="status" aria-live="polite"></p>
@@ -408,10 +408,14 @@
       </section>`;
   };
 
-  /* Every author named in outputs.js, sorted by last name, for the Author menu. */
+  /* The Author menu: Lab members from LAB.outputAuthors (outputs.js) who have at least one output.
+     The first entry (the director) stays at the top; the rest are sorted by their “Last, First” label. */
   const lastName = (a) => String(a).replace(/\s*\(.*\)\s*$/, "").trim().split(/\s+/).pop();
-  const outputAuthors = () => [...new Set(D.outputs.flatMap((o) => list(o.authors).map(bare)))]
-    .sort((a, b) => lastName(a).localeCompare(lastName(b)) || a.localeCompare(b));
+  const outputAuthors = () => {
+    const all = list(D.outputAuthors).filter((a) => a && a.name && D.outputs.some((o) => byAuthor(o, a.name)));
+    const [first, ...rest] = all;
+    return first ? [first, ...rest.sort((a, b) => (a.label || a.name).localeCompare(b.label || b.name))] : [];
+  };
   /* An entry counts for an author if they are listed, or if its text names them in full or as “Dr. Last name” (press coverage, roles). */
   const byAuthor = (o, a) => list(o.authors).map(bare).includes(a) || plain(o.title + " " + (o.venue || "")).includes(a) ||
     new RegExp(`Dr\\. ${lastName(a).replace(/[^\p{L}-]/gu, "")}(?!\\p{L})`, "u").test(plain(o.title + " " + (o.venue || "")));
