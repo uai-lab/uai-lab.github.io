@@ -311,8 +311,7 @@
         <p class="k">${t.number ? `Case Study ${esc(t.number)}<br>` : ""}${count} project${count === 1 ? "" : "s"}</p>
         <div><h3 class="t">${t.number ? `<span class="visually-hidden">Case Study ${esc(t.number)}: </span>` : ""}${esc(t.title)}</h3><p>${esc(t.summary)}</p>
         ${list(t.disciplines).length ? `<p class="sub">${esc(t.disciplines.join(", "))}</p>` : ""}
-        ${tallyHtml(D.projects.filter((p) => list(p.themes).includes(t.id)), `${csName(t)} at a glance`)}
-        ${count ? `<p style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.4rem 1.75rem">${arrow(`research.html?theme=${encodeURIComponent(t.id)}#projects`, "See projects").replace('class="arrow"', 'class="arrow" style="margin-top:0;font-size:1rem"')}${arrow(`outputs.html?cs=${encodeURIComponent(t.id)}`, "See outputs").replace('class="arrow"', 'class="arrow" style="margin-top:0;font-size:1rem"')}</p>` : ""}</div>
+        ${count ? `<p style="margin-top:0.5rem">${arrow(`research.html?theme=${encodeURIComponent(t.id)}#projects`, "See projects").replace('class="arrow"', 'class="arrow" style="margin-top:0;font-size:1rem"')}</p>` : ""}</div>
       </li>`;
     }).join("");
     const filters = `
