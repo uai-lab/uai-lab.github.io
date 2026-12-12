@@ -17,7 +17,7 @@ LAB.resources = {
     { title: "Critical discourse analysis template", type: "Method", description: "A reusable template for examining how facial recognition companies represent their own ethical data practices.", url: "", license: "" }
   ],
   teaching: [
-    { title: "Teaching resources for creative digital models", type: "Repository", description: "A repository of teaching resources, forthcoming in the open-access collection EnTwine (November 2026).", url: "", license: "" },
+    { title: "Teaching resources for creative digital models", type: "Repository", description: "A repository of teaching resources, forthcoming in the open-access collection *EnTwine* (November 2026).", url: "", license: "" },
     { title: "Youth AI literacy toolkit", type: "Toolkit (in development)", description: "A free, bilingual toolkit for reading AI-synthesized images critically.", url: "", license: "" }
   ],
   community: [
@@ -25,6 +25,6 @@ LAB.resources = {
     { partner: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows.", url: "" }
   ],
   media: [
-    { outlet: "The Toronto Star", title: "Feature on the Lab’s research into the gendered design of Amazon’s Alexa", date: "", people: "Dr. Fan", url: "" }
+    { outlet: "*Toronto Star*", title: "Feature on the Lab’s research into the gendered design of Amazon’s Alexa", date: "", people: "Dr. Fan", url: "" }
   ]
 };

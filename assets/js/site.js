@@ -46,8 +46,11 @@
   const emph = (v) => esc(v).replace(/\*([^*]+)\*/g, "<em>$1</em>");
   /* News bodies can include links written as [text](https://...). rich() makes them links; plain() keeps only the text. */
   const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
-  const rich = (v) => esc(v).replace(LINK, (m, t, u) => `<a class="inline-link" href="${u}">${t}</a>`);
-  const plain = (v) => String(v == null ? "" : v).replace(LINK, "$1");
+  const ITAL = /\*([^*]+)\*/g;
+  /* Text with *italics* (MLA: titles of books, journals, and newspapers) and [text](https://...) links. */
+  const rich = (v) => esc(v).replace(LINK, (m, t, u) => `<a class="inline-link" href="${u}">${t}</a>`).replace(ITAL, "<em>$1</em>");
+  /* The same text with the markup removed, for search and short previews. */
+  const plain = (v) => String(v == null ? "" : v).replace(LINK, "$1").replace(ITAL, "$1");
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x !== "" && x != null) : v ? [v] : []);
   const paras = (v) => list(v).map((t) => `<p>${esc(t)}</p>`).join("");
   const param = (k) => new URLSearchParams(location.search).get(k);
@@ -129,9 +132,9 @@
     const href = n.url || (page === "news" ? "" : "news.html");
     return `
     <li class="card">${href ? `<a href="${esc(href)}">` : "<div>"}
-      <div class="img">${art(n.title)}</div>
+      <div class="img">${art(plain(n.title))}</div>
       <p class="when">${dateRange(n)}${n.time ? `, ${esc(n.time)}` : ""}</p>
-      <h3 class="t">${esc(n.title)}</h3>
+      <h3 class="t">${emph(n.title)}</h3>
       <p class="sub">${esc(plain(isUpcoming(n) ? n.location || n.body : n.body))}</p>
     ${href ? "</a>" : "</div>"}</li>`;
   };
@@ -142,7 +145,7 @@
       <p class="k">${dateRange(n)}</p>
       <div>
         <p class="sub">${esc(NEWS_KINDS[n.kind] || "")}${n.time ? `, ${esc(n.time)}` : ""}${n.location ? `, ${esc(n.location)}` : ""}</p>
-        <h3 class="t">${n.url ? `<a href="${esc(n.url)}">${esc(n.title)}</a>` : esc(n.title)}</h3>
+        <h3 class="t">${n.url ? `<a href="${esc(n.url)}">${emph(n.title)}</a>` : emph(n.title)}</h3>
         <p>${rich(n.body)}</p>
         ${p ? `<p class="sub">Project: <a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a></p>` : ""}
       </div>
@@ -154,13 +157,15 @@
     return p && hasBio(p) ? `<a class="inline-link" href="${personHref(p)}">${esc(a)}</a>` : esc(a);
   }).join(", ");
 
+  /* MLA: articles, chapters, and conference papers go in quotation marks; books and other stand-alone works in italics. */
+  const QUOTED_TYPES = new Set(["article", "chapter", "conference"]);
   const outputRow = (o) => {
     const projs = list(o.projects).map((id) => projects.get(id)).filter(Boolean);
     return `<li>
       <p class="k">${esc(OUTPUT_TYPES[o.type] || o.type)}</p>
       <div>
-        <p class="cite-line">${authorsHtml(o.authors)}${o.year ? ` (${esc(o.year)})` : ""}. <cite>${esc(o.title)}</cite>.${o.venue ? ` ${esc(o.venue)}.` : ""}</p>
-        ${o.url || projs.length ? `<p class="sub">${o.url ? `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(o.title)}</span></a>` : ""}${o.url && projs.length ? " &nbsp; " : ""}${projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : ""}</p>` : ""}
+        <p class="cite-line">${authorsHtml(o.authors)}${o.year ? ` (${esc(o.year)})` : ""}. ${QUOTED_TYPES.has(o.type) ? `“${esc(plain(o.title))}.”` : `<cite>${emph(o.title)}</cite>.`}${o.venue ? ` ${rich(o.venue)}.` : ""}</p>
+        ${o.url || projs.length ? `<p class="sub">${o.url ? `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(plain(o.title))}</span></a>` : ""}${o.url && projs.length ? " &nbsp; " : ""}${projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : ""}</p>` : ""}
       </div>
     </li>`;
   };
@@ -204,7 +209,7 @@
     </section>` : ""}
     ${soon ? `<section class="wrap sec" aria-labelledby="s-soon"><div class="soon">
       <h2 id="s-soon">Coming soon</h2>
-      <div><p class="when">${dateRange(soon)}</p><h3 class="t">${esc(soon.title)}</h3><p>${esc(plain(soon.body))}</p>${arrow(soon.url || "news.html", "Read more")}</div>
+      <div><p class="when">${dateRange(soon)}</p><h3 class="t">${emph(soon.title)}</h3><p>${esc(plain(soon.body))}</p>${arrow(soon.url || "news.html", "Read more")}</div>
     </div></section>` : ""}
     ${later.length ? `<section class="wrap sec" aria-labelledby="s-events">
       <h2 class="sec-title" id="s-events">More events</h2>
@@ -410,12 +415,12 @@
   pages.resources = () => {
     setTitle("Resources");
     const R = D.resources;
-    const resRow = (r) => `<li><p class="k">${esc(r.type)}</p><div><h3 class="t">${r.url ? `<a href="${esc(r.url)}">${esc(r.title)}</a>` : esc(r.title)}</h3><p>${esc(r.description)}</p>${r.license ? `<p class="sub">${esc(r.license)}</p>` : ""}</div></li>`;
+    const resRow = (r) => `<li><p class="k">${esc(r.type)}</p><div><h3 class="t">${r.url ? `<a href="${esc(r.url)}">${esc(r.title)}</a>` : esc(r.title)}</h3><p>${rich(r.description)}</p>${r.license ? `<p class="sub">${esc(r.license)}</p>` : ""}</div></li>`;
     return head("Resources", "Tools, methods, and teaching materials from the Lab, along with our community partners and media coverage.") +
       (list(R.tools).length ? wide("tools", "Tools and methods", `<ul class="rows">${R.tools.map(resRow).join("")}</ul>`) : "") +
       (list(R.teaching).length ? wide("teaching", "Teaching materials", `<ul class="rows">${R.teaching.map(resRow).join("")}</ul>`) : "") +
       (list(R.community).length ? wide("community", "Community partners", `<ul class="rows">${R.community.map((c) => `<li><p class="k">Partner</p><div><h3 class="t">${c.url ? `<a href="${esc(c.url)}">${esc(c.partner)}</a>` : esc(c.partner)}</h3><p>${esc(c.description)}</p></div></li>`).join("")}</ul>`) : "") +
-      (list(R.media).length ? wide("media", "In the media", `<ul class="rows">${R.media.map((m) => `<li><p class="k">${timeTag(m.date) || esc(m.outlet)}</p><div>${m.date ? `<p class="sub">${esc(m.outlet)}</p>` : ""}<h3 class="t">${m.url ? `<a href="${esc(m.url)}">${esc(m.title)}</a>` : esc(m.title)}</h3>${m.people ? `<p class="sub">${esc(m.people)}</p>` : ""}</div></li>`).join("")}</ul>`) : "");
+      (list(R.media).length ? wide("media", "In the media", `<ul class="rows">${R.media.map((m) => `<li><p class="k">${timeTag(m.date) || emph(m.outlet)}</p><div>${m.date ? `<p class="sub">${emph(m.outlet)}</p>` : ""}<h3 class="t">${m.url ? `<a href="${esc(m.url)}">${esc(m.title)}</a>` : esc(m.title)}</h3>${m.people ? `<p class="sub">${esc(m.people)}</p>` : ""}</div></li>`).join("")}</ul>`) : "");
   };
 
   pages.join = () => {
@@ -474,8 +479,8 @@
     const index = [].concat(
       D.projects.map((p) => ({ group: "Projects", title: p.title, url: projectHref(p), text: p.summary, hay: [p.title, p.summary, list(p.description).join(" "), list(p.partners).join(" ")] })),
       D.people.map((p) => ({ group: "People", title: p.name, url: hasBio(p) ? personHref(p) : "people.html", text: p.title, hay: [p.name, p.title, list(p.bio).join(" "), list(p.interests).join(" "), p.now] })),
-      D.outputs.map((o) => ({ group: "Outputs", title: o.title, url: o.url || "outputs.html", text: `${list(o.authors).join(", ")}${o.year ? ` (${o.year})` : ""}. ${o.venue || ""}`, hay: [o.title, list(o.authors).join(" "), o.venue] })),
-      D.news.map((n) => ({ group: "News and events", title: n.title, url: n.url || "news.html", text: plain(n.body), hay: [n.title, plain(n.body), n.location] })),
+      D.outputs.map((o) => ({ group: "Outputs", title: plain(o.title), url: o.url || "outputs.html", text: `${list(o.authors).join(", ")}${o.year ? ` (${o.year})` : ""}. ${plain(o.venue || "")}`, hay: [o.title, list(o.authors).join(" "), o.venue] })),
+      D.news.map((n) => ({ group: "News and events", title: plain(n.title), url: n.url || "news.html", text: plain(n.body), hay: [n.title, plain(n.body), n.location] })),
       [].concat(list(D.resources.tools), list(D.resources.teaching)).map((r) => ({ group: "Resources", title: r.title, url: r.url || "resources.html", text: r.description, hay: [r.title, r.description, r.type] })),
       D.themes.map((t) => ({ group: "Research themes", title: t.title, url: `research.html#theme-${t.id}`, text: t.summary, hay: [t.title, t.summary] }))
     ).map((r) => Object.assign(r, { hay: r.hay.filter(Boolean).join(" ").toLowerCase() }));

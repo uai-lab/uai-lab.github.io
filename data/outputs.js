@@ -18,7 +18,7 @@ window.LAB = window.LAB || {};
   Author names that match a Lab member’s name (without “Dr.”) are linked to their bio automatically.
 */
 LAB.outputs = [
-  { type: "article", title: "Trust in Science: The Wicked Problem of Trust in Science and the Role of Rhetorical Problem Setting", authors: ["Ashley Rose Mehlenbacher", "Brad Mehlenbacher", "Paula Nuñez de Villavicencio", "Lai-Tze Fan", "Justin Steinburg", "Kari D. Weaver", "Kieran O’Doherty", "Makhan Virdi", "Samantha B. Meyer", "Mary Wells", "Donna Strickland"], year: 2026, venue: "POROI (Project on the Rhetoric of Inquiry), accepted", url: "", projects: [] },
+  { type: "article", title: "Trust in Science: The Wicked Problem of Trust in Science and the Role of Rhetorical Problem Setting", authors: ["Ashley Rose Mehlenbacher", "Brad Mehlenbacher", "Paula Nuñez de Villavicencio", "Lai-Tze Fan", "Justin Steinburg", "Kari D. Weaver", "Kieran O’Doherty", "Makhan Virdi", "Samantha B. Meyer", "Mary Wells", "Donna Strickland"], year: 2026, venue: "*POROI (Project on the Rhetoric of Inquiry)*, accepted", url: "", projects: [] },
   { type: "creative", title: "Hands in the Stack", authors: ["Lai-Tze Fan"], year: 2026, venue: "VR installation", url: "", projects: ["hands-in-the-stack"] },
   { type: "book", title: "EnTwine", authors: ["Lai-Tze Fan (co-editor)"], year: 2026, venue: "Open-access collection, forthcoming November 2026", url: "", projects: ["ai-assistants"] },
   { type: "article", title: "Reverse Engineering the Gendered Design of Amazon’s Alexa", authors: ["Lai-Tze Fan"], year: 2023, venue: "", url: "", projects: ["ai-assistants"] },
