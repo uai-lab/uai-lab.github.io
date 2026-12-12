@@ -111,7 +111,7 @@ LAB.people = [
   /* Past members, listed in this order on the page */
   {
     id: "karmvir-padda", name: "Dr. Karmvir Padda", status: "alumni",
-    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow, CIGI Digital Policy Hub", years: "2025–2026",
+    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow", years: "2025–2026",
     now: "SSHRC Canada Postdoctoral Research Award Fellow, Sociology, University of Toronto",
     bio: [
       "Karmvir Padda is a computational social scientist who studies online harms, the digital manosphere, misogyny, and violent extremism. She is a SSHRC Canada Postdoctoral Research Award Fellow in Sociology at the University of Toronto.",
@@ -145,7 +145,7 @@ LAB.people = [
   },
   {
     id: "cynthia-zhang", name: "Cynthia Zhang", status: "alumni",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2025–2026",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Computer Engineering", years: "2025–2026",
     now: "",
     bio: "Cynthia Zhang is a Computer Engineering student at the University of Waterloo, with minors in Cognitive Science and Psychology. She worked with the Lab on the TRuST Network’s research as a research assistant.",
     caseStudy: "Case Study 4",
@@ -153,7 +153,7 @@ LAB.people = [
   },
   {
     id: "chloe-nguyen", name: "Chloe Nguyen", status: "alumni",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2024–2025",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Systems Design Engineering", years: "2024–2025",
     now: "",
     bio: [
       "Chloe Nguyen is a Systems Design Engineering student at the University of Waterloo and a Loran Scholar. She is a project lead for the student design team Reality Labs.",
@@ -175,7 +175,7 @@ LAB.people = [
   },
   {
     id: "tatum-weicker", name: "Tatum Weicker", status: "alumni",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2023–2024",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Sociology and Legal Studies", years: "2023–2024",
     now: "",
     bio: [
       "Tatum Weicker studied Sociology at the University of Waterloo, with minors in Political Science and Human Rights, before beginning a Master’s in Sociology at Acadia University.",
@@ -186,7 +186,7 @@ LAB.people = [
   },
   {
     id: "cecilia-martin", name: "Cecilia A.W. Martin", status: "alumni",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2022–2024",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Sociology and Legal Studies", years: "2022–2024",
     now: "",
     bio: [
       "Cecilia A.W. Martin is a Master’s student at the University of Waterloo, where she is also involved with the Future of Work Institute.",
