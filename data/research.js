@@ -219,7 +219,7 @@ LAB.projects = [
     partners: ["RCI Science", "Canadian Association of Science Centres", "Ingenium – Canada’s Museums of Science and Innovation", "Let’s Talk Science", "Anthony Morgan, CBC"],
     funding: [
       { name: "University of Waterloo Provost funding (2025–2027)", amount: 200000 },
-      { name: "University of Waterloo Global Futures Fund: “TRuST and Innovation” (2026–2028)", amount: 183662 }
+      { name: "University of Waterloo internal funding: “TRuST and Innovation” (2026–2028)", amount: 183662 }
     ],
     image: ""
   },
@@ -232,7 +232,7 @@ LAB.projects = [
     featured: false,
     summary: "Co-leading the ethics, equity, and responsibility work of the University of Waterloo’s Future of Work Institute, in partnership with Google.",
     description: [
-      "The [Future of Work Institute](https://uwaterloo.ca/future-of-work-institute/) is a University of Waterloo initiative partnered with Google and led by Dr. Edith Law (Computer Science) as Principal Investigator, with $450,000 from the University’s Global Futures Fund (2025–2028). Dr. Fan is a Co-PI and co-leads the Institute’s work on ethics, equity, and responsibility.",
+      "The [Future of Work Institute](https://uwaterloo.ca/future-of-work-institute/) is a University of Waterloo initiative partnered with Google and led by Dr. Edith Law (Computer Science) as Principal Investigator, with $450,000 in internal University of Waterloo funding (2025–2028). Dr. Fan is a Co-PI and co-leads the Institute’s work on ethics, equity, and responsibility.",
       "Dr. Kim works with the Institute as Dr. Fan’s postdoctoral fellow. Together, they created a consultancy worksheet for the Institute’s work on ethics, equity, and responsibility."
     ],
     team: [
@@ -240,7 +240,7 @@ LAB.projects = [
       { id: "jin-sol-kim", note: "Postdoctoral Fellow" }
     ],
     partners: ["Google"],
-    funding: ["University of Waterloo Global Futures Fund: The Future of Work Institute ($450,000, 2025–2028; PI: Dr. Edith Law)"],
+    funding: ["University of Waterloo internal funding: The Future of Work Institute ($450,000, 2025–2028; PI: Dr. Edith Law)"],
     image: ""
   },
   {
