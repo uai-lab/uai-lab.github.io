@@ -203,9 +203,9 @@ LAB.projects = [
     featured: false,
     summary: "Studying and promoting informed trust in research across science, technology, and health.",
     description: [
-      "The Trust in Research Undertaken in Science and Technology (TRuST) Scholarly Network launched at the University of Waterloo in January 2023, with inaugural Co-Directors Dr. Ashley Rose Mehlenbacher and Dr. Donna Strickland (2018 Nobel Laureate in Physics). It studies and promotes informed trust in scientific, technical, and health-related information. Dr. Fan joined as an Executive Member in 2023 and became Co-Director with Dr. Strickland in 2025.",
+      "The Trust in Research Undertaken in Science and Technology (TRuST) Scholarly Network launched at the University of Waterloo in January 2023, with inaugural Co-Directors Dr. Ashley Rose Mehlenbacher and Dr. Donna Strickland (2018 Nobel Laureate in Physics). It studies and promotes informed trust in scientific, technical, and health-related information. Dr. Fan joined as a Board Member in 2023 and became Co-Director with Dr. Strickland in 2025.",
       "TRuST convenes researchers, practitioners, and publics. In May 2026, Dr. Fan co-chaired “TRuSTing Health Care in the Age of AI” with the Balsillie School of International Affairs, a symposium that brought together 50 local experts across social sectors on AI and health.",
-      "“TRuST and Innovation” is a two-year initiative, internally funded by the University of Waterloo, that works with researchers, industry, policymakers, and community partners to build infrastructures of trust, from insight to impact."
+      "In Fall 2026, TRuST launched a new two-year initiative, “TRuST and Innovation,” internally funded by the University of Waterloo. This project works with local stakeholders across research, industry, policy, and community to build infrastructures of trust, from insight to impact."
     ],
     team: [
       { id: "lai-tze-fan", note: "Co-Director; Principal Investigator, “TRuST and Innovation”" },
