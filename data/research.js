@@ -212,7 +212,7 @@ LAB.projects = [
       { id: "lai-tze-fan", note: "Co-Director; Principal Investigator, “TRuST and Innovation”" },
       { name: "Dr. Donna Strickland", title: "Nobel Laureate; Professor, Physics and Astronomy", note: "Co-Director; Co-Principal Investigator, “TRuST and Innovation”" },
       { name: "Dr. Ashley Rose Mehlenbacher", title: "Canada Research Chair (SSHRC Tier 2)", note: "Inaugural Co-Director" },
-      { name: "Dr. Mary Wells", title: "Dean of Engineering", note: "Advisor; Co-Principal Investigator, “TRuST and Innovation”" },
+      { name: "Dr. Mary Wells", title: "Dean of Engineering", note: "Advising Dean; Executive Member" },
       { id: "jin-sol-kim", title: "U&AI Lab Manager", note: "Member, Technology Working Group" },
       { id: "paula-nunez-de-villavicencio", title: "Assistant Professor, Communication Studies, Wilfrid Laurier University", note: "Affiliated Faculty" },
       { id: "cynthia-zhang", note: "Past team member" }
@@ -220,11 +220,11 @@ LAB.projects = [
     partners: [
       { name: "Royal Canadian Institute for Science", url: "https://www.rciscience.ca/" },
       { name: "Canadian Association of Science Centres", url: "https://canadiansciencecentres.ca/" },
-      { name: "Ingenium – Canada’s Museums of Science and Innovation", url: "https://ingeniumcanada.org/" },
+      { name: "Ingenium – Canada’s Museums of Science and Innovation", url: "https://ingenium.ca/en/" },
       { name: "Let’s Talk Science", url: "https://letstalkscience.ca/" },
       { name: "Waterloo.AI Institute", url: "https://uwaterloo.ca/artificial-intelligence-institute/" },
       { name: "Future of Work Institute", url: "https://uwaterloo.ca/future-of-work-institute/" },
-      "Anthony Morgan, CBC"
+      { name: "Anthony Morgan, CBC", url: "https://www.anthonymorganscience.com/" }
     ],
     funding: [
       { name: "University of Waterloo Provost funding (2025–2027)", amount: 200000 },
@@ -248,7 +248,7 @@ LAB.projects = [
       { id: "lai-tze-fan", note: "Co-Principal Investigator; Co-Lead, Ethics, Equity, and Responsibility" },
       { id: "jin-sol-kim", note: "Postdoctoral Fellow" }
     ],
-    partners: ["Google"],
+    partners: [{ name: "Google", url: "https://about.google/" }],
     funding: ["University of Waterloo internal funding: The Future of Work Institute ($450,000, 2025–2028; PI: Dr. Edith Law)"],
     image: ""
   },
@@ -268,7 +268,7 @@ LAB.projects = [
       { id: "lai-tze-fan", note: "Member; Co-Organizer, Responsible AI Symposium" },
       { id: "jin-sol-kim", note: "Member" }
     ],
-    partners: ["Waterloo.AI Institute"],
+    partners: [{ name: "Waterloo.AI Institute", url: "https://uwaterloo.ca/artificial-intelligence-institute/" }],
     funding: [],
     image: ""
   }

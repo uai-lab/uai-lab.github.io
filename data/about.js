@@ -24,7 +24,7 @@ LAB.about = {
     { year: "2023", text: "The U&AI Lab opens with funding from the Canada Foundation for Innovation’s John R. Evans Leaders Fund, in association with Dr. Fan’s CRC." },
     { year: "2024", text: "Dr. Fan is selected as a delegate for the Canadian Science Policy Centre’s Science Meets Parliament program." },
     { year: "2025", text: "Dr. Fan becomes Co-Director of the TRuST Scholarly Network. The Lab receives a SSHRC Insight Grant to support Case Study 2 on facial recognition, and Dr. Fan partners with the Future of Work Institute and Google as a Co-PI of Ethics and Equity." },
-    { year: "2026", text: "Dr. Fan receives internal University of Waterloo funding for TRuST, with Nobel Laureate Donna Strickland and Dean of Engineering Mary Wells." }
+    { year: "2026", text: "Dr. Fan receives internal University of Waterloo funding for TRuST, with Nobel Laureate Donna Strickland." }
   ],
   gallery: [],
   funders: [
@@ -43,6 +43,6 @@ LAB.about = {
   ],
   partners: [
     { name: "Sunnyside Middle School, Kitchener", description: "Hosted the Lab’s 2024 workshops on creative and critical prompt engineering with 250 students.", url: "" },
-    { name: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows.", url: "" }
+    { name: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows.", url: "https://www.communitech.ca/" }
   ]
 };
