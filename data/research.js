@@ -190,5 +190,69 @@ LAB.projects = [
     partners: [],
     funding: [],
     image: ""
+  },
+  {
+    id: "trust",
+    title: "TRuST Scholarly Network",
+    themes: ["literacy"],
+    status: "ongoing",
+    years: "2024–present",
+    featured: false,
+    summary: "Studying and promoting informed trust in research across science, technology, and health.",
+    description: [
+      "The Trust in Research Undertaken in Science and Technology (TRuST) Scholarly Network studies and promotes informed trust in scientific, technical, and health-related information. Dr. Fan co-directs TRuST with Nobel Laureate Donna Strickland, with Dean of Engineering Mary Wells as advisor.",
+      "Its two-year initiative TRuST and Innovation, supported by the University of Waterloo’s Global Futures Fund, works with researchers, industry, policymakers, and community partners to build infrastructures of trust, from insight to impact."
+    ],
+    team: [
+      { id: "lai-tze-fan", note: "Co-Director; Principal Investigator, TRuST and Innovation" },
+      { name: "Dr. Donna Strickland", title: "Nobel Laureate; Professor, Physics and Astronomy", note: "Co-Director; Co-Principal Investigator, TRuST and Innovation" },
+      { name: "Dr. Mary Wells", title: "Dean of Engineering", note: "Advisor; Co-Principal Investigator, TRuST and Innovation" },
+      "jin-sol-kim",
+      { id: "paula-nunez-de-villavicencio", note: "Past team member" },
+      { id: "cynthia-zhang", note: "Past team member" }
+    ],
+    partners: [],
+    funding: [
+      { name: "University of Waterloo Global Futures Fund: TRuST and Innovation (2026–2028)", amount: 183662 }
+    ],
+    image: ""
+  },
+  {
+    id: "future-of-work",
+    title: "Future of Work Institute: Ethics, Equity, and Responsibility",
+    themes: ["literacy"],
+    status: "ongoing",
+    years: "2025–present",
+    featured: false,
+    summary: "Co-leading the ethics, equity, and responsibility work of the University of Waterloo’s Future of Work Institute, in partnership with Google.",
+    description: [
+      "Dr. Fan is a Co-PI of the [Future of Work Institute](https://uwaterloo.ca/future-of-work-institute/), a University of Waterloo initiative partnered with Google, where she co-leads its work on ethics, equity, and responsibility. Dr. Kim contributes to this work as a member of the Lab."
+    ],
+    team: [
+      { id: "lai-tze-fan", note: "Co-Principal Investigator; Co-Lead, Ethics, Equity, and Responsibility" },
+      "jin-sol-kim"
+    ],
+    partners: ["Google"],
+    funding: ["University of Waterloo Global Futures Fund: The Future of Work Institute (2025–2028)"],
+    image: ""
+  },
+  {
+    id: "arts-ai-taskforce",
+    title: "Faculty of Arts AI Taskforce",
+    themes: ["literacy"],
+    status: "ongoing",
+    years: "2025–present",
+    featured: false,
+    summary: "Shaping the Faculty of Arts’ plans for AI research and curricula.",
+    description: [
+      "Dr. Fan joins the Faculty of Arts AI Taskforce as an inaugural member in 2025, and Dr. Kim joins as an executive member in 2026. The Taskforce shapes the Faculty’s plans for AI research and curricula, and its members argue for the place of the arts in decisions about AI."
+    ],
+    team: [
+      { id: "lai-tze-fan", note: "Inaugural Member" },
+      { id: "jin-sol-kim", note: "Executive Member" }
+    ],
+    partners: [],
+    funding: [],
+    image: ""
   }
 ];
