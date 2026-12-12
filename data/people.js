@@ -30,7 +30,7 @@ LAB.people = [
     bio: [
       "Lai-Tze Fan is an interdisciplinary researcher who combines media studies, science and technology studies, science communication, interactive storytelling, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks.",
       "Her awards include the Canadian Society for Digital Humanities’ Outstanding Early Career Award (2026), Waterloo’s Arts Award for Excellence in Research (2023), the Electronic Literature Organization’s N. Katherine Hayles Award for Criticism (2022), and the Alliance of Digital Humanities Organizations’ Young Scholar Prize (2015).",
-      "She is Co-Director of the TRuST Network, an Editor of electronic book review, and co-founder of the digital review."
+      "She is Co-Director of the TRuST Network, an Editor of *electronic book review*, and co-founder of *the digital review*."
     ],
     interests: ["Critical AI studies", "Media studies", "Science and technology studies", "Research-creation", "Interactive storytelling"],
     links: [], photo: ""

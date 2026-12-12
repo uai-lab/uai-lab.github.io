@@ -65,7 +65,7 @@ LAB.themes = [
 LAB.projects = [
   {
     id: "hands-in-the-stack",
-    title: "Hands in the Stack",
+    title: "*Hands in the Stack*",
     themes: ["hardware"],
     status: "ongoing",
     years: "2024–present",

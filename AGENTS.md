@@ -27,6 +27,8 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 
 ## Writing style
 
+These rules apply everywhere: in every file in `data/` and wherever the text appears on the site (cards, headlines, the home page, search results).
+
 - **History and news are in the present tense.** Entries in the About page timeline (`history` in `data/about.js`) and News and events items (titles and bodies in `data/news.js`) use the historical present: "Dr. Fan is appointed", "The Lab opens", "Dr. Fan receives", not "was appointed", "opened" or "received". When reviewing or adding entries, flag any that slip into the past tense.
 - **“Lab” is capitalized** whenever it means the U&AI Lab: “the Lab”, “Lab members”, “the Lab’s research”. Other labs keep their own names (“Critical Media Lab”).
 - **Always use the Oxford comma** in lists of three or more: “Arts, Engineering, and Math”. The only exception is an official name that leaves it out, such as the School of Social, Political and Historical Research.

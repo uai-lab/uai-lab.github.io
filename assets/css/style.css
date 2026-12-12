@@ -276,3 +276,6 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 .t a:hover, a:hover .t { text-decoration-thickness: 3px; }
 .t a::after, .card a .t::after { content: "→"; content: "→" / ""; display: inline-block; margin-left: 0.3em; text-decoration: none; }
 .t a[href^="http"]::after, .card a[href^="http"] .t::after { content: "↗"; content: "↗" / ""; }
+
+/* The land acknowledgement reads as a set-apart statement. */
+.land-ack { font-style: italic; }

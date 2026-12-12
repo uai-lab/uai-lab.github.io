@@ -58,6 +58,8 @@
   const rich = (v) => esc(v).replace(LINK, (m, t, u) => `<a class="inline-link" href="${u}">${t}</a>`).replace(ITAL, "<em>$1</em>");
   /* The same text with the markup removed, for search and short previews. */
   const plain = (v) => String(v == null ? "" : v).replace(LINK, "$1").replace(ITAL, "$1");
+  /* The same text with links removed but *italics* kept (italicize() below shows them). */
+  const unlink = (v) => String(v == null ? "" : v).replace(LINK, "$1");
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x !== "" && x != null) : v ? [v] : []);
   const paras = (v) => list(v).map((t) => `<p>${rich(t)}</p>`).join("");
   const param = (k) => new URLSearchParams(location.search).get(k);
@@ -148,7 +150,7 @@
       [outs.filter((o) => PRES_TYPES.includes(o.type)).length, "Presentations"],
       ...(!money ? [] : [["$" + money.toLocaleString("en-CA"), "Funding (CAD)"]])
     ];
-    return `<dl class="tally" aria-label="${esc(label)}">${tiles.map(([n, l]) => `<div><dt>${l}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
+    return `<dl class="tally" aria-label="${esc(plain(label))}">${tiles.map(([n, l]) => `<div><dt>${l}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
   };
   /* The most visible outputs: entries marked highlight: true, or else books, journal work, and creative work first. */
   const RANK = { book: 0, issue: 1, article: 2, chapter: 3, proceedings: 4, elit: 5, creative: 6, exhibition: 6, media: 7 };
@@ -162,7 +164,7 @@
   const NEWS_KINDS = { event: "Event", news: "News", award: "Award", grant: "Grant" };
   const GROUPS = ["Director and Founder", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students", "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars"];
 
-  const setTitle = (t) => { document.title = t ? `${t} | ${S.name}` : S.name; };
+  const setTitle = (t) => { document.title = t ? `${plain(t)} | ${S.name}` : S.name; };
 
   /* ---------- building blocks ---------- */
 
@@ -282,7 +284,7 @@
     </section>` : ""}
     ${soon ? `<section class="wrap sec" aria-labelledby="s-soon"><div class="soon">
       <h2 id="s-soon">Coming soon</h2>
-      <div><p class="when">${dateRange(soon)}</p><h3 class="t">${emph(soon.title)}</h3><p>${esc(plain(soon.body))}</p>${arrow(soon.url || "news.html", "Read more")}</div>
+      <div><p class="when">${dateRange(soon)}</p><h3 class="t">${emph(soon.title)}</h3><p>${esc(unlink(soon.body))}</p>${arrow(soon.url || "news.html", "Read more")}</div>
     </div></section>` : ""}
     ${later.length ? `<section class="wrap sec" aria-labelledby="s-events">
       <h2 class="sec-title" id="s-events">More events</h2>
@@ -320,7 +322,7 @@
       (list(A.funders).length ? split("funders", "Funders", `<ul class="plain-list">${A.funders.map((f) => `<li><p>${link(f.url, esc(f.name))}</p>${f.detail ? `<p class="sub">${esc(f.detail)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (list(A.affiliations).length ? split("affiliations", "Affiliations", `<ul class="plain-list">${A.affiliations.map((a) => `<li>${link(a.url, esc(a.name))}</li>`).join("")}</ul>`) : "") +
       (list(A.partners).length ? split("partners", "Community partners", `<ul class="plain-list">${A.partners.map((c) => `<li><p>${link(c.url, esc(c.name))}</p>${c.description ? `<p class="sub">${esc(c.description)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
-      (S.landAcknowledgement ? split("land", "Land acknowledgement", `<p class="prose">${esc(S.landAcknowledgement)}</p>`) : "");
+      (S.landAcknowledgement ? split("land", "Land acknowledgement", `<p class="prose land-ack">${esc(S.landAcknowledgement)}</p>`) : "");
   };
 
   pages.research = () => {
@@ -582,8 +584,8 @@
     const index = [].concat(
       D.projects.map((p) => ({ group: "Projects", title: p.title, url: projectHref(p), text: p.summary, hay: [p.title, p.summary, list(p.description).join(" "), list(p.partners).map((c) => (typeof c === "string" ? c : c.name)).join(" ")] })),
       D.people.map((p) => ({ group: "People", title: p.name, url: hasBio(p) ? personHref(p) : "people.html", text: p.title, hay: [p.name, p.title, list(p.bio).join(" "), list(p.interests).join(" "), p.now] })),
-      D.outputs.map((o) => ({ group: "Outputs", title: plain(o.title), url: o.url || "outputs.html", text: `${list(o.authors).join(", ")}${o.year ? ` (${o.year})` : ""}. ${plain(o.venue || "")}`, hay: [o.title, list(o.authors).join(" "), o.venue] })),
-      D.news.map((n) => ({ group: "News and events", title: plain(n.title), url: n.url || "news.html", text: plain(n.body), hay: [n.title, plain(n.body), n.location] })),
+      D.outputs.map((o) => ({ group: "Outputs", title: unlink(o.title), url: o.url || "outputs.html", text: `${list(o.authors).join(", ")}${o.year ? ` (${o.year})` : ""}. ${unlink(o.venue || "")}`, hay: [o.title, list(o.authors).join(" "), o.venue] })),
+      D.news.map((n) => ({ group: "News and events", title: unlink(n.title), url: n.url || "news.html", text: unlink(n.body), hay: [n.title, plain(n.body), n.location] })),
       [].concat(list(D.resources.tools), list(D.resources.teaching)).map((r) => ({ group: "Resources", title: r.title, url: r.url || "resources.html", text: r.description, hay: [r.title, r.description, r.type] })),
       D.themes.map((t) => ({ group: "Case studies", title: csName(t), url: `research.html#theme-${t.id}`, text: t.summary, hay: [t.title, t.subtitle, t.summary] }))
     ).map((r) => Object.assign(r, { hay: r.hay.filter(Boolean).join(" ").toLowerCase() }));
@@ -667,16 +669,41 @@
       </div>
       <nav aria-labelledby="ft-nav"><h2 id="ft-nav">Explore</h2><ul>${MENU.flatMap(([, l]) => l).filter(([h]) => !h.includes("#")).map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></nav>
       ${funders.length ? `<div><h2>Supported by</h2><ul>${funders.map((f) => `<li>${f.url ? `<a href="${esc(f.url)}">${esc(f.name)}</a>` : esc(f.name)}</li>`).join("")}</ul></div>` : ""}
-      ${S.landAcknowledgement ? `<div><h2>Land acknowledgement</h2><p>${esc(S.landAcknowledgement)}</p></div>` : ""}
+      ${S.landAcknowledgement ? `<div><h2>Land acknowledgement</h2><p class="land-ack">${esc(S.landAcknowledgement)}</p></div>` : ""}
     </div>
     <div class="wrap ft-legal">${legal}</div>`;
 
   /* ---------- render ---------- */
 
   main.innerHTML = (pages[page] || pages.notfound)();
+
+  /* Every *Title* written in the data files shows in italics wherever it appears on the site: cards, headings,
+     lists, filters, and search results, including anything the filters redraw later. Menus (<option>) can't
+     show italics, so there the asterisks are just removed. This works on text, never on HTML, so it stays safe. */
+  const italicize = (root) => {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const hits = [];
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.nodeValue.includes("*") && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) hits.push(n);
+    hits.forEach((n) => {
+      if (n.parentNode.nodeName === "OPTION") { n.nodeValue = n.nodeValue.replace(ITAL, "$1"); return; }
+      const parts = n.nodeValue.split(/\*([^*\n]+)\*/);
+      if (parts.length < 2) return;
+      const frag = document.createDocumentFragment();
+      parts.forEach((t, i) => {
+        if (i % 2) { const em = document.createElement("em"); em.textContent = t; frag.appendChild(em); }
+        else if (t) frag.appendChild(document.createTextNode(t));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  };
   if (page === "research") initResearch();
   if (page === "outputs") initOutputs();
   if (page === "search") initSearch();
+  italicize(document.body);
+  new MutationObserver((changes) => changes.forEach((c) => c.addedNodes.forEach((x) => {
+    if (x.nodeType === 1) italicize(x);
+    else if (x.nodeType === 3 && x.parentNode) italicize(x.parentNode);
+  }))).observe(document.body, { childList: true, subtree: true });
 
 
   if (location.hash) {
