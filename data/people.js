@@ -36,7 +36,7 @@ LAB.people = [
   },
   {
     id: "jin-sol-kim", name: "Dr. Jin Sol Kim", pronouns: "she/her", status: "current",
-    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow and Lab Manager", years: "2023–present",
+    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow and Lab Manager, Sociology and Electrical and Computer Engineering", years: "2023–present",
     bio: [
       "Jin Sol Kim is a postdoctoral fellow and interdisciplinary scholar at the University of Waterloo. Her research focuses on AI ethics and governance, with a specialization in facial recognition technologies (FRTs) and synthetic images, to help determine the implications of image-based AI in the Canadian context.",
       "Collaborating with Dr. Fan (Sociology and Legal Studies) and Dr. Elliot Creager (Electrical and Computer Engineering), Jin Sol is the Manager of the U&AI Lab in Sociology and the lead social sciences and humanities researcher at the SEMI Lab in Electrical and Computer Engineering. She is also an executive member of the Faculty of Arts AI Taskforce and a member of the Trust in Research Undertaken in Science and Technology (TRuST) Network at the University of Waterloo.",
@@ -48,7 +48,7 @@ LAB.people = [
   },
   {
     id: "kiera-obbard", name: "Dr. Kiera Obbard", pronouns: "", status: "current",
-    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow", years: "2025–present",
+    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow, English and Sociology", years: "2025–present",
     bio: [
       "Kiera Obbard is a SSHRC Postdoctoral Fellow in the U&AI Lab. She studies the feminization of women’s writing, cultural labour, and publishing technologies, drawing on feminist media and literary studies, science and technology studies, and digital humanities.",
       "She holds a PhD in Literary Studies from the University of Guelph, where her research brought together contemporary Canadian poetry, social media, and digital humanities. She is also a poet."
@@ -68,7 +68,7 @@ LAB.people = [
   },
   {
     id: "caroline-huang", name: "Caroline Huang", pronouns: "she/her", status: "current",
-    group: "Undergraduate Students", title: "Lead Undergraduate Researcher", years: "2024–present",
+    group: "Undergraduate Students", title: "Lead Undergraduate Researcher, Computer Science", years: "2024–present",
     bio: [
       "Caroline Huang is a Computer Science student and the lead undergraduate researcher at the U&AI Lab at the University of Waterloo. Interested in how technology is governed, she is pursuing a minor in Political Science, which included studying digital and EU law on exchange in Paris.",
       "She has worked as a machine learning and data engineer at Apple and Nokia, as well as at several startups during co-operative education terms. Caroline is also passionate about tech community building as an organizer of Hack the North, Canada’s largest undergraduate hackathon, and a founding organizer of Waterloo Tech Week."
@@ -78,7 +78,7 @@ LAB.people = [
   },
   {
     id: "alisha-anat", name: "Alisha Anat", pronouns: "", status: "current",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2026–present",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Computer Engineering", years: "2026–present",
     bio: [
       "Alisha Anat is a Computer Engineering student at the University of Waterloo and has worked as a co-op undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab in Electrical and Computer Engineering.",
       "In the Lab, Alisha co-develops PRRISM, a retrieval-augmented generation (RAG) tool that synthesizes research and policy on facial recognition systems, and co-presented the project at the Society for Social Studies of Science (4S) in 2026."
@@ -88,7 +88,7 @@ LAB.people = [
   },
   {
     id: "haotian-mo", name: "Haotian Mo", pronouns: "he/him", status: "current",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2025–present",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Computer Engineering", years: "2025–present",
     bio: [
       "Haotian Mo is a Computer Engineering student and researcher at the U&AI Lab at the University of Waterloo, where he is the lead technical developer of the VR game *Hands in the Stack*. He studied on exchange at the Tokyo Institute of Technology, where he took engineering classes in Japanese.",
       "He has worked as a game developer at the indie studio Bluecurse Studios and as a software engineer at the mobile game company Zynga, as well as at Magnet Forensics and Liburdi Automation during co-op terms. Haotian has also been active in student life as an Engineering Society class representative and as a member of the UW Game Development Club and the UW Orbit firmware team."
@@ -98,7 +98,7 @@ LAB.people = [
   },
   {
     id: "deacon-sham", name: "Deacon Sham", pronouns: "", status: "current",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant", years: "2026–present",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Electrical Engineering", years: "2026–present",
     bio: [
       "Deacon Sham is an Electrical Engineering student at the University of Waterloo. Deacon is a member of the electrical and firmware team of Midnight Sun, Waterloo’s solar car team, and has worked as an undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab.",
       "In the Lab, Deacon co-presented research on using a context-based large language model to inform policymaking for facial recognition systems at the Society for Social Studies of Science (4S) in 2026."
@@ -134,7 +134,7 @@ LAB.people = [
   {
     id: "paula-nunez-de-villavicencio", name: "Dr. Paula Nuñez de Villavicencio", pronouns: "", status: "alumni",
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow", years: "2024–2026",
-    now: "",
+    now: "Assistant Professor, Communication Studies, Wilfrid Laurier University",
     bio: [
       "Paula Nuñez de Villavicencio was the TRuST Network’s first postdoctoral scholar, supported by the University of Waterloo’s Provost’s Program for Interdisciplinary Postdoctoral Scholars. Her research examines how people come to trust or distrust wearable technologies, including AI in everyday devices.",
       "She completed her PhD at the University of Toronto’s Faculty of Information, with a dissertation on optical media from the Middle Ages to AI."
