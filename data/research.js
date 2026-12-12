@@ -96,7 +96,7 @@ LAB.projects = [
       { name: "Dr. Elliot Creager", title: "Assistant Professor, Electrical and Computer Engineering", url: "https://ece.uwaterloo.ca/~ecreager/", note: "Collaborator" },
       "alisha-anat",
       "caroline-huang",
-      "deacon-sham"
+      { id: "deacon-sham", note: "Past team member" }
     ],
     partners: [],
     funding: [],
@@ -136,8 +136,8 @@ LAB.projects = [
       { id: "jin-sol-kim", note: "Research Lead" },
       { name: "Dr. Elliot Creager", title: "Assistant Professor, Electrical and Computer Engineering", url: "https://ece.uwaterloo.ca/~ecreager/", note: "Collaborator" },
       "ambreesh-parthasarathy",
-      { id: "alisha-anat", note: "Past team member" },
-      { id: "caroline-huang", note: "Past team member" },
+      "alisha-anat",
+      "caroline-huang",
       { id: "deacon-sham", note: "Past team member" },
       { id: "amanda-yu", note: "Past team member" }
     ],
