@@ -231,7 +231,12 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 .facts dd { margin: 0 0 1rem; font-size: 1.05rem; }
 .facts a:hover { text-decoration: underline; }
 
-/* Cite box */
+/* Tally: publications, presentations, and funding for a case study or project */
+.tally { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.9rem 0 0.4rem; }
+.tally > div { flex: 1 1 8rem; max-width: 13rem; background: var(--pale); border-top: 4px solid var(--ink); padding: 0.7rem 0.9rem 0.8rem; }
+.tally dt { font-size: 0.85rem; font-weight: 600; color: var(--grey); }
+.tally dd { margin: 0.15rem 0 0; font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.wrap > .tally { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); }
 
 /* Timeline */
 .timeline li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.8rem; border-bottom: 1px solid #d0d0d0; }

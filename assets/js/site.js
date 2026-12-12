@@ -125,6 +125,31 @@
     ["media", "Media coverage and interviews", ["media"]],
     ["other", "Other", ["podcast", "dataset", "software"]]
   ];
+  /* ---------- tallies and highlights for case studies and projects ---------- */
+  const PUB_TYPES = OUTPUT_GROUPS.find((g) => g[0] === "publications")[2];
+  const PRES_TYPES = ["talk", "conference", "poster", "demo"];
+  /* funding entries are text, or { name: "...", amount: 12345 } (Canadian dollars) to count toward the total. */
+  const fundName = (f) => (f && typeof f === "object" ? f.name : f);
+  const fundAmount = (f) => (f && typeof f === "object" && Number(f.amount)) || 0;
+  const projectOutputs = (ps) => { const ids = ps.map((p) => p.id); return D.outputs.filter((o) => list(o.projects).some((id) => ids.includes(id))); };
+  const tallyHtml = (ps, label) => {
+    const outs = projectOutputs(ps);
+    const money = ps.reduce((n, p) => n + list(p.funding).reduce((m, f) => m + fundAmount(f), 0), 0);
+    const tiles = [
+      [outs.filter((o) => PUB_TYPES.includes(o.type)).length, "Publications"],
+      [outs.filter((o) => PRES_TYPES.includes(o.type)).length, "Presentations"],
+      [money ? "$" + money.toLocaleString("en-CA") : "—", "Funding (CAD)"]
+    ];
+    return `<dl class="tally" aria-label="${esc(label)}">${tiles.map(([n, l]) => `<div><dt>${l}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
+  };
+  /* The most visible outputs: entries marked highlight: true, or else books, journal work, and creative work first. */
+  const RANK = { book: 0, issue: 1, article: 2, chapter: 3, proceedings: 4, elit: 5, creative: 6, exhibition: 6, media: 7 };
+  const rankOf = (o) => (o.highlight ? -1 : o.type in RANK ? RANK[o.type] : o.type === "talk" && /keynote|plenary/i.test(o.label || "") ? 7.5 : 9);
+  const highlights = (outs, n) => {
+    const seen = new Set();
+    return outs.map((o, i) => [o, i]).sort((a, b) => rankOf(a[0]) - rankOf(b[0]) || (b[0].year || 0) - (a[0].year || 0) || a[1] - b[1]).map((x) => x[0])
+      .filter((o) => { const k = plain(o.title).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, n);
+  };
   const groupIndex = (t) => { const i = OUTPUT_GROUPS.findIndex((g) => g[2].includes(t)); return i < 0 ? OUTPUT_GROUPS.length - 1 : i; };
   const NEWS_KINDS = { event: "Event", news: "News", award: "Award", grant: "Grant" };
   const GROUPS = ["Director and Founder", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students", "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars"];
@@ -286,7 +311,8 @@
         <p class="k">${t.number ? `Case Study ${esc(t.number)}<br>` : ""}${count} project${count === 1 ? "" : "s"}</p>
         <div><h3 class="t">${t.number ? `<span class="visually-hidden">Case Study ${esc(t.number)}: </span>` : ""}${esc(t.title)}</h3><p>${esc(t.summary)}</p>
         ${list(t.disciplines).length ? `<p class="sub">${esc(t.disciplines.join(", "))}</p>` : ""}
-        ${count ? `<p style="margin-top:0.5rem">${arrow(`research.html?theme=${encodeURIComponent(t.id)}#projects`, "See projects").replace('class="arrow"', 'class="arrow" style="margin-top:0;font-size:1rem"')}</p>` : ""}</div>
+        ${tallyHtml(D.projects.filter((p) => list(p.themes).includes(t.id)), `${csName(t)} at a glance`)}
+        ${count ? `<p style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.4rem 1.75rem">${arrow(`research.html?theme=${encodeURIComponent(t.id)}#projects`, "See projects").replace('class="arrow"', 'class="arrow" style="margin-top:0;font-size:1rem"')}${arrow(`outputs.html?cs=${encodeURIComponent(t.id)}`, "See outputs").replace('class="arrow"', 'class="arrow" style="margin-top:0;font-size:1rem"')}</p>` : ""}</div>
       </li>`;
     }).join("");
     const filters = `
@@ -327,10 +353,11 @@
       ["Years", esc(p.years)],
       ["Case studies", list(p.themes).map((id) => themes.get(id)).filter(Boolean).map((t) => `<a class="inline-link" href="research.html?theme=${encodeURIComponent(t.id)}#projects">${esc(csName(t))}</a>`).join("<br>")],
       ["Partners", list(p.partners).map(esc).join("<br>")],
-      ["Funding", list(p.funding).map(esc).join("<br>")]
+      ["Funding", list(p.funding).map((f) => esc(fundName(f))).join("<br>")]
     ].filter(([, v]) => v);
     return `<article>
       ${head(p.title, p.summary, `<a class="back" href="research.html#projects"><span aria-hidden="true">←</span> All projects</a>`)}
+      <div class="wrap">${tallyHtml([p], "This project at a glance")}</div>
       <div class="wrap" style="margin-bottom:clamp(2rem,4vw,3rem)"><div class="promo-img" style="aspect-ratio:21/9;overflow:hidden">${visual(p.image, p.id)}</div></div>
       <section class="wrap"><div class="split">
         <h2 class="visually-hidden">About this project</h2>
@@ -338,7 +365,7 @@
         <div class="prose">${list(p.description).length ? paras(p.description) : `<p>${esc(p.summary)}</p>`}</div>
       </div></section>
       ${team.length ? wide("team", "Team", `<ul class="grid g4">${team.map(personCard).join("")}</ul>`, true) : ""}
-      ${outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.map(outputRow).join("")}</ul>`, true) : ""}
+      ${outs.length ? wide("outputs", "Selected outputs", `<ul class="rows">${highlights(outs, 5).map(outputRow).join("")}</ul><p class="more-link">${arrow(`outputs.html?project=${encodeURIComponent(p.id)}`, `See all ${outs.length} outputs from this project`)}</p>`, true) : ""}
     </article>`;
   };
 
@@ -399,6 +426,7 @@
         <form class="filters" id="output-filters" aria-label="Filter outputs">
           <div><label for="o-type">Type</label><select id="o-type"><option value="">Choose a type</option><option value="all">Show all</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
           <div><label for="o-year">Year</label><select id="o-year"><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join("")}</select></div>
+          <div><label for="o-cs">Case study</label><select id="o-cs"><option value="">All case studies</option>${D.themes.map((t) => `<option value="${esc(t.id)}">${esc(csName(t))}</option>`).join("")}</select></div>
           <div><label for="o-project">Project</label><select id="o-project"><option value="">All projects</option>${D.projects.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("")}</select></div>
           <div><label for="o-author">Author</label><select id="o-author"><option value="">All authors</option>${authors.map((a) => `<option value="${esc(a.name)}">${esc(a.label || a.name)}</option>`).join("")}</select></div>
           <div><label for="o-q">Title</label><input id="o-q" type="search" autocomplete="off"></div>
@@ -421,7 +449,7 @@
     new RegExp(`Dr\\. ${lastName(a).replace(/[^\p{L}-]/gu, "")}(?!\\p{L})`, "u").test(plain(o.title + " " + (o.venue || "")));
 
   const initOutputs = () => {
-    const f = { type: "o-type", year: "o-year", project: "o-project", author: "o-author", q: "o-q" };
+    const f = { type: "o-type", year: "o-year", cs: "o-cs", project: "o-project", author: "o-author", q: "o-q" };
     Object.keys(f).forEach((k) => { f[k] = document.getElementById(f[k]); });
     const out = document.getElementById("output-list");
     const count = document.getElementById("output-count");
@@ -436,6 +464,7 @@
       const items = D.outputs.filter((o) =>
         (f.type.value === "all" || OUTPUT_GROUPS.some((g) => g[0] === f.type.value && g[2].includes(o.type))) &&
         (!f.year.value || String(o.year) === f.year.value) &&
+        (!f.cs.value || list(o.projects).some((id) => projects.has(id) && list(projects.get(id).themes).includes(f.cs.value))) &&
         (!f.project.value || list(o.projects).includes(f.project.value)) &&
         (!f.author.value || byAuthor(o, f.author.value)) &&
         (!q || plain(o.title).toLowerCase().includes(q))
@@ -450,6 +479,9 @@
     const params = new URLSearchParams(location.search);
     if (params.get("author") && [...f.author.options].some((x) => x.value === params.get("author"))) { f.author.value = params.get("author"); f.type.value = "all"; }
     if (params.get("q")) { f.q.value = params.get("q"); f.type.value = "all"; }
+    /* outputs.html?project=… or ?cs=… (linked from the Research pages) shows everything from that project or case study. */
+    if (params.get("project") && projects.has(params.get("project"))) { f.project.value = params.get("project"); f.type.value = "all"; }
+    if (params.get("cs") && themes.has(params.get("cs"))) { f.cs.value = params.get("cs"); f.type.value = "all"; }
     if (params.get("type") && [...f.type.options].some((x) => x.value === params.get("type"))) f.type.value = params.get("type");
     Object.values(f).forEach((el) => el.addEventListener("input", apply));
     apply();

@@ -119,7 +119,11 @@ LAB.projects = [
     ],
     team: ["lai-tze-fan", "jin-sol-kim", "amanda-yu"],
     partners: [],
-    funding: [],
+    funding: [
+      { name: "SSHRC Insight Grant (2025–2030)", amount: 382300 },
+      { name: "Waterloo.AI Nexus Seed Funding (2024–2025)", amount: 20000 },
+      { name: "Bob Harding and Lois Claxton Humanities and Social Sciences Endowment Fund, University of Waterloo (2025–2026)", amount: 7000 }
+    ],
     image: ""
   },
   {
@@ -136,7 +140,26 @@ LAB.projects = [
     ],
     team: ["lai-tze-fan", "tatum-weicker", "cecilia-martin"],
     partners: [],
-    funding: ["SSHRC Insight Development Grant (2020–2022)"],
+    funding: [
+      { name: "SSHRC Insight Development Grant (2020–2022)", amount: 45231 },
+      { name: "SSHRC Explore Seed Grant, University of Waterloo (2019–2020)", amount: 7000 }
+    ],
+    image: ""
+  },
+  {
+    id: "ai-writing-creativity",
+    title: "AI, Writing, and Creativity",
+    themes: ["software"],
+    status: "ongoing",
+    years: "2019–present",
+    featured: false,
+    summary: "What generative AI means for authorship, creative writing, and the value of artistic process.",
+    description: [
+      "This project asks how generative AI changes what it means to write and to create. It compares AI-generated and human-edited poetry, examines creative coding as a critical practice in the writing classroom, and argues that artistic process and context matter more than ever when AI can produce remarkable-looking outcomes on demand."
+    ],
+    team: ["lai-tze-fan"],
+    partners: [],
+    funding: [],
     image: ""
   }
 ];
