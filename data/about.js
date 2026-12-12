@@ -21,7 +21,7 @@ LAB.about = {
   ],
   history: [
     { year: "2022", text: "Dr. Fan is appointed as the SSHRC Tier II Canada Research Chair (CRC) in Technology and Social Change." },
-    { year: "2023", text: "The U&AI Lab opens with funding from the Canada Foundation for Innovation’s John R. Evans Leaders Fund, in association with Dr. Fan's CRC." },
+    { year: "2023", text: "The U&AI Lab opens with funding from the Canada Foundation for Innovation’s John R. Evans Leaders Fund, in association with Dr. Fan’s CRC." },
     { year: "2024", text: "Lab workshops teach 250 middle school students at Sunnyside Middle School in Kitchener to use creative AI critically, leading to a public art exhibition." },
     { year: "2025", text: "Dr. Fan demonstrates the Lab’s critical discourse analysis method with engineers and practitioners at the IEEE Technology & Ethics symposium." },
     { year: "2026", text: "The Lab compares a manually built retrieval-augmented generation (RAG) system with an agentic AI-built chatbot for research synthesis, shaping the design of PRRISM." }
@@ -34,11 +34,11 @@ LAB.about = {
   ],
   affiliations: [
     { name: "Faculty of Arts, University of Waterloo", url: "https://uwaterloo.ca/arts/" },
-    { name: "School of Social, Historical, and Political Research", url: "" },
-    { name: "School of Critical and Creative Humanities", url: "" },
-    { name: "Waterloo.AI Institute", url: "" },
-    { name: "Games Institute", url: "" },
-    { name: "Critical Media Lab", url: "" },
-    { name: "TRuST Network", url: "" }
+    { name: "School of Social, Political and Historical Research", url: "https://uwaterloo.ca/school-social-political-historical-research/" },
+    { name: "School of Critical and Creative Humanities", url: "https://uwaterloo.ca/school-critical-creative-humanities/" },
+    { name: "Waterloo.AI Institute", url: "https://uwaterloo.ca/artificial-intelligence-institute/" },
+    { name: "Games Institute", url: "https://uwaterloo.ca/games-institute/" },
+    { name: "Critical Media Lab", url: "https://criticalmedia.uwaterloo.ca/crimelab/" },
+    { name: "TRuST Network", url: "https://uwaterloo.ca/trust-research-undertaken-science-technology-scholarly-network/" }
   ]
 };

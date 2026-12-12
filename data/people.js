@@ -1,5 +1,5 @@
 /*
-  PEOPLE (people.html and each person's page)
+  PEOPLE (people.html and each person’s page)
   Current members, collaborators and alumni. Only list people who have agreed to appear on the site.
 
   Editing tips
@@ -22,7 +22,7 @@ window.LAB = window.LAB || {};
 LAB.people = [
   {
     id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", pronouns: "", status: "current",
-    group: "Director", title: "Director; Canada Research Chair (Tier 2); Associate Professor, School of Social, Historical, and Political Research and School of Critical and Creative Humanities", years: "2023–present",
+    group: "Director", title: "Director; Canada Research Chair (Tier 2); Associate Professor, School of Social, Political and Historical Research and School of Critical and Creative Humanities", years: "2023–present",
     bio: [
       "Lai-Tze Fan is an interdisciplinary researcher who combines media studies, science and technology studies, science communication, interactive storytelling, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks.",
       "Her awards include the Canadian Society for Digital Humanities’ Outstanding Career Achievement Award (2026), Waterloo’s Arts Outstanding Research Award (2023), the Electronic Literature Organization’s N. Katherine Hayles Award for Criticism (2022), and the Alliance of Digital Humanities Organizations’ Young Scholar Prize (2015).",

@@ -28,6 +28,8 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 ## Writing style
 
 - **History is in the present tense.** Entries in the About page timeline (`history` in `data/about.js`) use the historical present: "Dr. Fan is appointed", "The Lab opens", "Lab workshops teach…", not "was appointed", "opened" or "taught". When reviewing or adding entries, flag any that slip into the past tense.
+- **Always use curly quotes and apostrophes** in site text: ’ “ ” (for example “Dr. Fan’s CRC”), never straight ' or ". Straight quotes are only for JavaScript syntax, such as the quotes that wrap each text value in the `data/` files.
+- **Official names.** Write the school as **School of Social, Political and Historical Research** (SSPHR: “Political” before “Historical”, no comma before “and”), never “Social, Historical, and Political”. “Waterloo.AI Institute” is the accepted short name for the Waterloo Data and Artificial Intelligence Institute.
 
 ## Before you open a pull request
 
