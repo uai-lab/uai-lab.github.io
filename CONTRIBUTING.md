@@ -1,6 +1,6 @@
 # Contributing to the U&AI Lab website
 
-Thanks for helping keep the site up to date. You don't need to know how to code. Almost every change is a small edit to one file in the `data/` folder: `home.js` for the home page, `research.js` for Research Projects, `people.js`, `news.js`, `outputs.js`, `resources.js`, `about.js` or `join.js`.
+Thanks for helping keep the site up to date. You don't need to know how to code. Almost every change is a small edit to one file in the `data/` folder: `home.js` for the home page, `research.js` for Research, `people.js`, `news.js`, `outputs.js`, `resources.js`, `about.js` or `join.js`.
 
 ## Getting access
 

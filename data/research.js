@@ -1,6 +1,6 @@
 /*
-  RESEARCH PROJECTS (research.html and each project page)
-  The page intro, the research themes, and every project. Each project gets its own page
+  RESEARCH (research.html and each project page)
+  The page intro, the Lab’s four case studies, and every project. Each project gets its own page
   (project.html?id=...). Featured projects also appear under "Current work" on the home page.
 
   Editing tips
@@ -14,30 +14,38 @@
 
 window.LAB = window.LAB || {};
 
-LAB.researchIntro = "Our research follows AI through its software, its data, and its hardware, and turns what we find into tools, games, and workshops for the public.";
+LAB.researchIntro = "Our research follows AI through its software, its data, and its hardware, and turns what we find into publications, presentations, tools, interactive artwork and games, and workshops.";
 
+/*
+  CASE STUDIES (listed as LAB.themes). number shows as “Case Study 1” and so on.
+  A project joins a case study by listing its id in the project’s themes, e.g. themes: ["data"].
+*/
 LAB.themes = [
   {
     id: "software",
+    number: 1,
     title: "AI software and assistants",
     summary: "How AI assistants are designed around hierarchical models of labour, such as maids and personal assistants, and what that design teaches their users about gender and service.",
     disciplines: []
   },
   {
     id: "data",
+    number: 2,
     title: "Big data and facial recognition",
     summary: "How facial recognition systems trained on data that lacks racial diversity can produce discrimination, and how institutions use AI to collect and act on citizen data.",
     disciplines: []
   },
   {
     id: "hardware",
+    number: 3,
     title: "AI hardware and the environment",
     summary: "The natural resources, unsustainable computing practices, and unethical labour behind AI hardware, and the planned obsolescence and obfuscation that hide them from users.",
     disciplines: []
   },
   {
     id: "literacy",
-    title: "AI literacy and public engagement",
+    number: 4,
+    title: "AI literacy, public engagement, and trust",
     summary: "Workshops, games, and open resources that build critical AI literacy among students, educators, policymakers, and the general public.",
     disciplines: []
   }
