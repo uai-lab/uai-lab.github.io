@@ -117,7 +117,7 @@
     ["presentations", "Conference presentations (selected)", ["conference"]],
     ["posters", "Posters and tool demonstrations", ["poster", "demo"]],
     ["workshops", "Workshops", ["workshop"]],
-    ["media", "Press and media", ["media"]],
+    ["media", "Media coverage and interviews", ["media"]],
     ["other", "Other", ["podcast", "dataset", "software"]]
   ];
   const groupIndex = (t) => { const i = OUTPUT_GROUPS.findIndex((g) => g[2].includes(t)); return i < 0 ? OUTPUT_GROUPS.length - 1 : i; };
@@ -392,7 +392,7 @@
     setTitle("Outputs");
     const years = [...new Set(D.outputs.map((o) => o.year).filter(Boolean))].sort((a, b) => b - a);
     const groups = OUTPUT_GROUPS.filter((g, i) => D.outputs.some((o) => groupIndex(o.type) === i));
-    return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus press and media coverage. Talks and presentations are a selection. Choose a type to see the list.") +
+    return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus media coverage and interviews. Talks and presentations are a selection. Choose a type to see the list.") +
       `<section class="wrap wide-sec" aria-label="Outputs list">
         <form class="filters" id="output-filters" aria-label="Filter outputs">
           <div><label for="o-type">Type</label><select id="o-type"><option value="">Choose a type</option><option value="all">Show all</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>

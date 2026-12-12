@@ -21,7 +21,7 @@
   - Conference presentations: conference
   - Posters and tool demonstrations: poster, demo
   - Workshops: workshop
-  - Press and media: media (newspaper, radio, and podcast interviews, features, op-eds, and news coverage)
+  - Media coverage and interviews: media (newspaper, radio, and podcast interviews, features, op-eds, and news coverage)
     For press pieces with no named author, leave authors as [].
 
   label (optional) replaces the small grey type name shown beside an entry, e.g. "Keynote".
@@ -241,7 +241,7 @@ LAB.outputs = [
   { type: "workshop", label: "Workshop organizer", title: "Making Video Games without Code", authors: ["Lai-Tze Fan"], year: 2019, venue: "Critical Media Lab, University of Waterloo, Canada, 13 November 2019" },
   { type: "workshop", label: "Workshop organizer", title: "Playing with Twine: Hypertext and E-Poetry", authors: ["Lai-Tze Fan"], year: 2014, venue: "“E-Poetry, Performance, Play” Reading and Exhibition, York University, Canada, 16 April 2014" },
 
-  /* ---------- Press and media ---------- */
+  /* ---------- Media coverage and interviews ---------- */
 
   { type: "media", label: "Newspaper feature", title: "A Skeptic’s Guide to AI", authors: [], year: 2026, venue: "*Globe and Mail*, 16 September 2026. Features Dr. Fan", url: "https://www.theglobeandmail.com/life/article-a-skeptics-guide-to-ai-artificial-intelligence/" },
   { type: "media", label: "Interview", title: "AI and Human-Centered Design", authors: [], year: 2026, venue: "Ontario Council of University Libraries, Beyond the Algorithm Reading Club, 25 March 2026. Interview with Dr. Fan", url: "https://ocul.on.ca/may-2026-ai-ethics-reading-club-human-centered-design" },
