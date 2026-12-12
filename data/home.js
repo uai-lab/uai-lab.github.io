@@ -1,6 +1,6 @@
 /*
   HOME PAGE AND SITE-WIDE SETTINGS
-  The homepage headline (tagline) and intro paragraph, plus the lab name, email, land
+  The homepage headline (tagline) and intro paragraph, plus the Lab name, email, land
   acknowledgement, license and footer details shown on every page. The "Current work" and
   news on the home page come from research.js and news.js.
 

@@ -54,7 +54,7 @@ LAB.projects = [
     featured: true,
     summary: "An immersive VR game about the environmental and labour costs of AI hardware.",
     description: [
-      "Drawing on the lab’s research into the natural resources, unsustainable computing practices, and unethical labour behind AI hardware, Hands in the Stack responds to the design ideologies of planned obsolescence and obfuscation that keep these costs out of view.",
+      "Drawing on the Lab’s research into the natural resources, unsustainable computing practices, and unethical labour behind AI hardware, Hands in the Stack responds to the design ideologies of planned obsolescence and obfuscation that keep these costs out of view.",
       "The game was built in three stages: a visual storyboard translating research into narrative, an HTML proof of concept for play testing, and an immersive VR game built in Unity. Lab members first assessed how well the research translated into story, and 25 participants then evaluated the proof of concept through an anonymous survey on time spent in the game, narrative clarity, and knowledge gained. A final version is in progress."
     ],
     team: ["lai-tze-fan"],
@@ -73,7 +73,7 @@ LAB.projects = [
     description: [
       "PRRISM is a bilingual (English and French), retrieval-augmented generation (RAG) research tool. It synthesizes ethical benchmarks and frameworks for AI systems used in institutional and government contexts, including predictive policing, border and immigration screening, and surveillance infrastructure, with facial recognition technology as its flagship case.",
       "Resources are tagged so that people searching in different vocabularies find the same material: “responsible AI” in academia, “trustworthy AI” in industry, “human rights-based AI” in policy, and “surveillance accountability” in community advocacy. The tool is designed so that policymakers and the communities most affected by institutional AI share the same evidence base.",
-      "Its design follows a 2026 lab experiment comparing a manually built RAG system with an agentic AI-built chatbot interface; the manual system produced more precise results."
+      "Its design follows a 2026 Lab experiment comparing a manually built RAG system with an agentic AI-built chatbot interface; the manual system produced more precise results."
     ],
     team: ["lai-tze-fan"],
     partners: [],
@@ -124,7 +124,7 @@ LAB.projects = [
     summary: "How AI assistants are designed after hierarchical models of labour, and how to teach critical AI literacy in response.",
     description: [
       "This project identified how AI assistants and their APIs are designed to complete tasks modelled on hierarchical labour, such as maids and personal assistants, and examined reports of users forming romantic, dependent, or verbally abusive relationships with them.",
-      "In 2024, the lab ran workshops on creative and critical prompt engineering with 250 students at Sunnyside Middle School in Kitchener, Ontario. The workshops led to a public art exhibition of students’ work and a publication on the research-creation process, co-written with a classroom teacher."
+      "In 2024, the Lab ran workshops on creative and critical prompt engineering with 250 students at Sunnyside Middle School in Kitchener, Ontario. The workshops led to a public art exhibition of students’ work and a publication on the research-creation process, co-written with a classroom teacher."
     ],
     team: ["lai-tze-fan"],
     partners: ["Sunnyside Middle School, Kitchener"],

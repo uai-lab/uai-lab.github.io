@@ -21,10 +21,10 @@ LAB.resources = {
     { title: "Youth AI literacy toolkit", type: "Toolkit (in development)", description: "A free, bilingual toolkit for reading AI-synthesized images critically.", url: "", license: "" }
   ],
   community: [
-    { partner: "Sunnyside Middle School, Kitchener", description: "Hosted the lab’s 2024 workshops on creative and critical prompt engineering with 250 students.", url: "" },
+    { partner: "Sunnyside Middle School, Kitchener", description: "Hosted the Lab’s 2024 workshops on creative and critical prompt engineering with 250 students.", url: "" },
     { partner: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows.", url: "" }
   ],
   media: [
-    { outlet: "The Toronto Star", title: "Feature on the lab’s research into the gendered design of Amazon’s Alexa", date: "", people: "Dr. Lai-Tze Fan", url: "" }
+    { outlet: "The Toronto Star", title: "Feature on the Lab’s research into the gendered design of Amazon’s Alexa", date: "", people: "Dr. Lai-Tze Fan", url: "" }
   ]
 };

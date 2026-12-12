@@ -1,6 +1,6 @@
 /*
   ABOUT PAGE (about.html)
-  Mission, history timeline, lab-life photos, funders and affiliations.
+  Mission, history timeline, Lab life photos, funders and affiliations.
 
   Editing tips
   - Keep the punctuation exactly as it is: each entry is wrapped in { }, lists in [ ],

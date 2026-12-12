@@ -1,6 +1,6 @@
 /*
   JOIN US (join.html)
-  Ways to join the lab and open positions. Openings whose deadline has passed hide themselves.
+  Ways to join the Lab and open positions. Openings whose deadline has passed hide themselves.
 
   Editing tips
   - Keep the punctuation exactly as it is: each entry is wrapped in { }, lists in [ ],
@@ -37,7 +37,7 @@ LAB.join = {
         { label: "Who can apply", text: "University of Waterloo undergraduates in any program and any year. You must not be on co-op in Winter 2027 (co-op afterward is fine), and you must stay enrolled through the end of Fall 2027. Applicants from every discipline are welcome to make a case for one or more Global Futures." },
         { label: "Skills", text: "Communication and comfort speaking with external stakeholders, teamwork, critical thinking, academic writing, time management, and adaptability." },
         { label: "Terms", text: "Part-time, starting February 1, 2027. Hybrid, with some local travel to meet stakeholders. $25 to $32 per hour, plus a transit or gas allowance for local travel." },
-        { label: "How to apply", text: "Email a CV and a one-page cover letter to Dr. Fan at lychee@uwaterloo.ca by 11:59 p.m. on January 10, 2027. In your letter, say which Global Future(s) interest you and why. You may also briefly describe your connections or contributions to equity, diversity, and inclusion. Interviews begin the week of January 18, 2027. University of Waterloo students can also find this posting on WaterlooWorks (job ID 498509)." },
+        { label: "How to apply", text: "Email a CV and a one-page cover letter to Dr. Fan at lychee@uwaterloo.ca, cc’ing TRuST Research Project Coordinator Mary Culham at mculham@uwaterloo.ca, by 11:59 p.m. on January 10, 2027. In your letter, say which Global Future(s) interest you and why. You may also briefly describe your connections or contributions to equity, diversity, and inclusion. Interviews begin the week of January 18, 2027. University of Waterloo students can also find this posting on WaterlooWorks (job ID 498509)." },
         { label: "Equity", text: "We encourage applications from members of equity-deserving groups. If you need accommodations at any stage of the hiring process, please let us know." }
       ]
     }

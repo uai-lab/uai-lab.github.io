@@ -26,6 +26,16 @@
   D.site.name = D.site.name || "U&AI Lab";
   D.join.paths = D.join.paths || [];
   D.join.openings = D.join.openings || [];
+
+  /* Contributors type an em dash as "--". Show it as "—" in all text, but leave links, emails, ids and file paths alone. */
+  const RAW_KEYS = /^(id|url|universityUrl|email|contactEmail|photo|image|src|project|projects|themes|team|date|deadline|kind|status)$/;
+  const dashes = (v, key) => {
+    if (typeof v === "string") return RAW_KEYS.test(key) ? v : v.replace(/--/g, "—");
+    if (Array.isArray(v)) return v.map((x) => dashes(x, key));
+    if (v && typeof v === "object") { for (const k of Object.keys(v)) v[k] = dashes(v[k], k); }
+    return v;
+  };
+  for (const k of Object.keys(D)) D[k] = dashes(D[k], k);
   const S = D.site;
   const page = document.body.dataset.page || "home";
 
@@ -34,6 +44,10 @@
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* Escapes text, then turns *word* into italics (used for the homepage tagline). */
   const emph = (v) => esc(v).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  /* News bodies can include links written as [text](https://...). rich() makes them links; plain() keeps only the text. */
+  const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+  const rich = (v) => esc(v).replace(LINK, (m, t, u) => `<a class="inline-link" href="${u}">${t}</a>`);
+  const plain = (v) => String(v == null ? "" : v).replace(LINK, "$1");
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x !== "" && x != null) : v ? [v] : []);
   const paras = (v) => list(v).map((t) => `<p>${esc(t)}</p>`).join("");
   const param = (k) => new URLSearchParams(location.search).get(k);
@@ -99,7 +113,7 @@
       <div class="img">${art(n.title)}</div>
       <p class="when">${timeTag(n.date)}${n.time ? `, ${esc(n.time)}` : ""}</p>
       <h3 class="t">${esc(n.title)}</h3>
-      <p class="sub">${esc(isUpcoming(n) ? n.location || n.body : n.body)}</p>
+      <p class="sub">${esc(plain(isUpcoming(n) ? n.location || n.body : n.body))}</p>
     </a></li>`;
 
   const newsRow = (n) => {
@@ -109,7 +123,7 @@
       <div>
         <p class="sub">${esc(NEWS_KINDS[n.kind] || "")}${n.time ? `, ${esc(n.time)}` : ""}${n.location ? `, ${esc(n.location)}` : ""}</p>
         <h3 class="t">${n.url ? `<a href="${esc(n.url)}">${esc(n.title)}</a>` : esc(n.title)}</h3>
-        <p>${esc(n.body)}</p>
+        <p>${rich(n.body)}</p>
         ${p ? `<p class="sub">Project: <a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a></p>` : ""}
       </div>
     </li>`;
@@ -169,7 +183,7 @@
     </section>` : ""}
     ${soon ? `<section class="wrap sec" aria-labelledby="s-soon"><div class="soon">
       <h2 id="s-soon">Coming soon</h2>
-      <div><p class="when">${timeTag(soon.date)}</p><h3 class="t">${esc(soon.title)}</h3><p>${esc(soon.body)}</p>${arrow(soon.url || "news.html", "Read more")}</div>
+      <div><p class="when">${timeTag(soon.date)}</p><h3 class="t">${esc(soon.title)}</h3><p>${esc(plain(soon.body))}</p>${arrow(soon.url || "news.html", "Read more")}</div>
     </div></section>` : ""}
     ${upcoming.length ? `<section class="wrap sec" aria-labelledby="s-events">
       <h2 class="sec-title" id="s-events">Events</h2>
@@ -184,7 +198,7 @@
     ${D.outputs.length ? `<section class="wrap sec" aria-labelledby="s-outputs"><div class="promo">
       <div>
         <h2 class="sec-title" id="s-outputs">Our outputs</h2>
-        <p>Articles, books, games, installations, and tools from the lab.</p>
+        <p>Articles, books, games, installations, and tools from the Lab.</p>
         ${arrow("outputs.html", "Browse all outputs")}
       </div>
       <div class="img">${art("outputs-archive-promo")}</div>
@@ -301,7 +315,7 @@
     const facts = [
       ["Pronouns", esc(p.pronouns)],
       ["Role", esc(p.title)],
-      ["In the lab", esc(p.years) + (p.status === "alumni" && p.years ? " (alumni)" : "")],
+      ["In the Lab", esc(p.years) + (p.status === "alumni" && p.years ? " (alumni)" : "")],
       ["Now", p.status === "alumni" ? esc(p.now) : ""],
       ["Links", list(p.links).map((l) => `<a class="inline-link" href="${esc(l.url)}">${esc(l.label)}</a>`).join("<br>")]
     ].filter(([, v]) => v);
@@ -327,7 +341,7 @@
     setTitle("Outputs");
     const years = [...new Set(D.outputs.map((o) => o.year).filter(Boolean))].sort((a, b) => b - a);
     const types = Object.keys(OUTPUT_TYPES).filter((t) => D.outputs.some((o) => o.type === t));
-    return head("Outputs", "Articles, books, creative works, and tools from the lab.") +
+    return head("Outputs", "Articles, books, creative works, and tools from the Lab.") +
       `<section class="wrap wide-sec" aria-label="Outputs list">
         <form class="filters" id="output-filters" aria-label="Filter outputs">
           <div><label for="o-type">Type</label><select id="o-type"><option value="">All types</option>${types.map((t) => `<option value="${t}">${esc(OUTPUT_TYPES[t])}</option>`).join("")}</select></div>
@@ -367,7 +381,7 @@
     setTitle("News and events");
     const up = D.news.filter(isUpcoming).sort((a, b) => parseDate(a.date) - parseDate(b.date));
     const past = D.news.filter((n) => !isUpcoming(n)).sort(byDateDesc);
-    return head("News and events", "Talks, workshops, awards, and other lab news.") +
+    return head("News and events", "Talks, workshops, awards, and other Lab news.") +
       wide("upcoming", "Upcoming events", up.length ? `<ul class="grid g3">${up.map(newsCard).join("")}</ul>` : `<p class="empty">No events are scheduled right now.</p>`) +
       (past.length ? wide("news", "News and past events", `<ul class="rows">${past.map(newsRow).join("")}</ul>`) : "");
   };
@@ -376,7 +390,7 @@
     setTitle("Resources");
     const R = D.resources;
     const resRow = (r) => `<li><p class="k">${esc(r.type)}</p><div><h3 class="t">${r.url ? `<a href="${esc(r.url)}">${esc(r.title)}</a>` : esc(r.title)}</h3><p>${esc(r.description)}</p>${r.license ? `<p class="sub">${esc(r.license)}</p>` : ""}</div></li>`;
-    return head("Resources", "Tools, methods, and teaching materials from the lab, along with our community partners and media coverage.") +
+    return head("Resources", "Tools, methods, and teaching materials from the Lab, along with our community partners and media coverage.") +
       (list(R.tools).length ? wide("tools", "Tools and methods", `<ul class="rows">${R.tools.map(resRow).join("")}</ul>`) : "") +
       (list(R.teaching).length ? wide("teaching", "Teaching materials", `<ul class="rows">${R.teaching.map(resRow).join("")}</ul>`) : "") +
       (list(R.community).length ? wide("community", "Community partners", `<ul class="rows">${R.community.map((c) => `<li><p class="k">Partner</p><div><h3 class="t">${c.url ? `<a href="${esc(c.url)}">${esc(c.partner)}</a>` : esc(c.partner)}</h3><p>${esc(c.description)}</p></div></li>`).join("")}</ul>`) : "") +
@@ -408,7 +422,7 @@
     setTitle("Contact");
     return head("Contact", "") +
       split("email", "Email", S.email
-        ? `<p><a class="big-link" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p><p class="prose" style="margin-top:1rem">Use this address for all inquiries, including research collaborations, media requests, and questions about joining the lab.</p>`
+        ? `<p><a class="big-link" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p><p class="prose" style="margin-top:1rem">Use this address for all inquiries, including research collaborations, media requests, and questions about joining the Lab.</p>`
         : `<p class="empty">Contact details are coming soon.</p>`);
   };
 
@@ -416,7 +430,7 @@
     setTitle("Accessibility");
     return head("Accessibility", "We want everyone to be able to use this website.") +
       split("standard", "Our approach", `<div class="prose"><p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. It works with keyboards and screen readers, respects your device’s reduced-motion setting, and keeps text readable when you zoom to 200 percent or more.</p><p>Images on this site are decorative placeholders unless they have a text description.</p></div>`) +
-      split("report", "Report a problem", `<p class="prose">If something on this site is hard to use, or you need content in another format, ${S.email ? `email ${mail} and tell us the page and what went wrong.` : "please contact the lab."}</p>`);
+      split("report", "Report a problem", `<p class="prose">If something on this site is hard to use, or you need content in another format, ${S.email ? `email ${mail} and tell us the page and what went wrong.` : "please contact the Lab."}</p>`);
   };
 
   pages.search = () => {
@@ -440,7 +454,7 @@
       D.projects.map((p) => ({ group: "Projects", title: p.title, url: projectHref(p), text: p.summary, hay: [p.title, p.summary, list(p.description).join(" "), list(p.partners).join(" ")] })),
       D.people.map((p) => ({ group: "People", title: p.name, url: hasBio(p) ? personHref(p) : "people.html", text: p.title, hay: [p.name, p.title, list(p.bio).join(" "), list(p.interests).join(" "), p.now] })),
       D.outputs.map((o) => ({ group: "Outputs", title: o.title, url: o.url || "outputs.html", text: `${list(o.authors).join(", ")}${o.year ? ` (${o.year})` : ""}. ${o.venue || ""}`, hay: [o.title, list(o.authors).join(" "), o.venue] })),
-      D.news.map((n) => ({ group: "News and events", title: n.title, url: n.url || "news.html", text: n.body, hay: [n.title, n.body, n.location] })),
+      D.news.map((n) => ({ group: "News and events", title: n.title, url: n.url || "news.html", text: plain(n.body), hay: [n.title, plain(n.body), n.location] })),
       [].concat(list(D.resources.tools), list(D.resources.teaching)).map((r) => ({ group: "Resources", title: r.title, url: r.url || "resources.html", text: r.description, hay: [r.title, r.description, r.type] })),
       D.themes.map((t) => ({ group: "Research themes", title: t.title, url: `research.html#theme-${t.id}`, text: t.summary, hay: [t.title, t.summary] }))
     ).map((r) => Object.assign(r, { hay: r.hay.filter(Boolean).join(" ").toLowerCase() }));
@@ -472,7 +486,7 @@
     ["Research", [["research.html", "Research Projects"], ["outputs.html", "Outputs"], ["resources.html", "Resources"]]],
     ["People", [["people.html", "People"], ["people.html#collaborators", "Collaborators"], ["people.html#alumni", "Alumni"]].filter(([h]) => h !== "people.html#collaborators" || D.people.some((p) => p.group === "Collaborators" && p.status !== "alumni"))],
     ["Take part", [["news.html", "News and events"], ["join.html", "Join us"]]],
-    ["The lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
+    ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];
   const QUICK = [["research.html", "Research Projects", "research"], ["people.html", "People", "people"], ["news.html", "News and events", "news"], ["outputs.html", "Outputs", "outputs"], ["join.html", "Join us", "join"], ["about.html", "About", "about"]];
   const navKey = { project: "research", person: "people" }[page] || page;

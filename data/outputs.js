@@ -15,7 +15,7 @@ window.LAB = window.LAB || {};
 /*
   type is one of: article, book, chapter, conference, exhibition, performance, creative,
   podcast, edition, dataset, software, report.
-  Author names that match a lab member’s name (without “Dr.”) are linked to their bio automatically.
+  Author names that match a Lab member’s name (without “Dr.”) are linked to their bio automatically.
 */
 LAB.outputs = [
   { type: "article", title: "Trust in Science: The Wicked Problem of Trust in Science and the Role of Rhetorical Problem Setting", authors: ["Ashley Rose Mehlenbacher", "Brad Mehlenbacher", "Paula Nuñez de Villavicencio", "Lai-Tze Fan", "Justin Steinburg", "Kari D. Weaver", "Kieran O’Doherty", "Makhan Virdi", "Samantha B. Meyer", "Mary Wells", "Donna Strickland"], year: 2026, venue: "POROI (Project on the Rhetoric of Inquiry), accepted", url: "", projects: [] },

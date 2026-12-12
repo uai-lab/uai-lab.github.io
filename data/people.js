@@ -42,7 +42,7 @@ LAB.people = [
     id: "amanda-yu", name: "Amanda Yu", pronouns: "", status: "alumni",
     group: "Undergraduate research assistants", title: "Undergraduate student, Systems Design Engineering", years: "2023–2024",
     now: "",
-    bio: "Amanda Yu clarified the technical language, data, and machine learning methods behind facial recognition systems for the lab’s research on racial bias in government reporting on facial recognition.",
+    bio: "Amanda Yu clarified the technical language, data, and machine learning methods behind facial recognition systems for the Lab’s research on racial bias in government reporting on facial recognition.",
     interests: [], links: [], photo: ""
   }
 ];
