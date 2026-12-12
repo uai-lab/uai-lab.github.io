@@ -123,34 +123,20 @@ LAB.projects = [
     image: ""
   },
   {
-    id: "ai-assistants",
-    title: "Gendered design of AI assistants",
-    themes: ["software", "literacy"],
-    status: "completed",
-    years: "",
-    featured: false,
-    summary: "How AI assistants are designed after hierarchical models of labour, and how to teach critical AI literacy in response.",
-    description: [
-      "This project identified how AI assistants and their APIs are designed to complete tasks modelled on hierarchical labour, such as maids and personal assistants, and examined reports of users forming romantic, dependent, or verbally abusive relationships with them.",
-      "In 2024, the Lab ran workshops on creative and critical prompt engineering with 250 students at Sunnyside Middle School in Kitchener, Ontario. The workshops led to a public art exhibition of students’ work and a publication on the research-creation process, co-written with a classroom teacher."
-    ],
-    team: ["lai-tze-fan"],
-    partners: ["Sunnyside Middle School, Kitchener"],
-    funding: [],
-    image: ""
-  },
-  {
     id: "unseen-hands",
-    title: "Unseen Hands",
+    title: "Unseen Hands: The Gendered Design of Technology from Typewriters to AI Assistants",
     themes: ["software"],
     status: "ongoing",
     years: "",
     featured: false,
-    summary: "A SSHRC-funded book tracing a century of gendered technology design, from typewriters to AI assistants.",
-    description: [],
-    team: ["lai-tze-fan"],
+    summary: "How technologies from the typewriter to today’s AI assistants have been designed after hierarchical models of gendered labour.",
+    description: [
+      "This project traces how technologies have been designed around women’s invisible labour, from typewriters and the “Type-Writer Girl” to today’s AI assistants and large language models. It identifies how AI assistants and their APIs are designed to complete tasks modelled on hierarchical labour, such as maids and personal assistants, and examines reports of users forming romantic, dependent, or verbally abusive relationships with them.",
+      "The project’s larger output is a monograph, *Unseen Hands*, funded by Dr. Fan’s 2020–2022 SSHRC Insight Development Grant."
+    ],
+    team: ["lai-tze-fan", "tatum-weicker", "cecilia-martin"],
     partners: [],
-    funding: ["SSHRC"],
+    funding: ["SSHRC Insight Development Grant (2020–2022)"],
     image: ""
   }
 ];

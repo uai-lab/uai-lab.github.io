@@ -232,9 +232,6 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 .facts a:hover { text-decoration: underline; }
 
 /* Cite box */
-.cite-box { background: var(--pale); padding: 1.25rem 1.4rem; }
-.cite-box p { margin-bottom: 1rem; }
-.copy-status { margin-left: 0.85rem; color: var(--grey); }
 
 /* Timeline */
 .timeline li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.8rem; border-bottom: 1px solid #d0d0d0; }

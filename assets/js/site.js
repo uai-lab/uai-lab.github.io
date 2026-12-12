@@ -329,9 +329,6 @@
       ["Partners", list(p.partners).map(esc).join("<br>")],
       ["Funding", list(p.funding).map(esc).join("<br>")]
     ].filter(([, v]) => v);
-    const permalink = location.origin + location.pathname + "?id=" + encodeURIComponent(p.id);
-    const citeNames = team.map((m) => bare(m.name)).join(", ");
-    const citation = `${citeNames ? citeNames + ". " : ""}${p.years ? p.years + ". " : ""}“${p.title}.” ${S.name}, ${S.university}. ${permalink}`;
     return `<article>
       ${head(p.title, p.summary, `<a class="back" href="research.html#projects"><span aria-hidden="true">←</span> All projects</a>`)}
       <div class="wrap" style="margin-bottom:clamp(2rem,4vw,3rem)"><div class="promo-img" style="aspect-ratio:21/9;overflow:hidden">${visual(p.image, p.id)}</div></div>
@@ -342,7 +339,6 @@
       </div></section>
       ${team.length ? wide("team", "Team", `<ul class="grid g4">${team.map(personCard).join("")}</ul>`, true) : ""}
       ${outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.map(outputRow).join("")}</ul>`, true) : ""}
-      ${split("cite", "Cite this project", `<div class="cite-box"><p id="citation">${esc(citation)}</p><button type="button" class="pill" data-copy="citation">Copy citation</button><span class="copy-status" role="status" aria-live="polite"></span></div>`)}
     </article>`;
   };
 
@@ -629,19 +625,6 @@
   if (page === "outputs") initOutputs();
   if (page === "search") initSearch();
 
-  main.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-copy]");
-    if (!b) return;
-    const el = document.getElementById(b.dataset.copy);
-    const status = b.parentElement.querySelector(".copy-status");
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(el.textContent).then(() => { status.textContent = "Citation copied"; }, () => { status.textContent = "Select the citation text to copy it."; });
-    } else {
-      const range = document.createRange(); range.selectNodeContents(el);
-      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-      status.textContent = "Citation selected. Press Ctrl+C or Command+C to copy.";
-    }
-  });
 
   if (location.hash) {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
