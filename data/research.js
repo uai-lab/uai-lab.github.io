@@ -11,6 +11,7 @@
   - "id" values are short labels used in links: lowercase letters and hyphens, no spaces, never repeated.
   - team lists Lab members by their id from people.js. To add a role, write { id: "jin-sol-kim", note: "Research Lead" }.
     For someone outside the Lab, write { name: "...", title: "...", url: "...", note: "Collaborator" }.
+  - partners can be plain names, or { name, url } to link to the partner’s website.
   - hidden: true keeps a draft project in this file but off the site (no page, card, search result, or link).
     Hidden now: Youth AI literacy toolkit (ai-image-literacy). Delete its hidden line to publish it.
   - To add a project image, put it in assets/img/ and set image: "assets/img/filename.jpg".
@@ -210,13 +211,21 @@ LAB.projects = [
     team: [
       { id: "lai-tze-fan", note: "Co-Director; Principal Investigator, “TRuST and Innovation”" },
       { name: "Dr. Donna Strickland", title: "Nobel Laureate; Professor, Physics and Astronomy", note: "Co-Director; Co-Principal Investigator, “TRuST and Innovation”" },
-      { name: "Dr. Ashley Rose Mehlenbacher", title: "", note: "Inaugural Co-Director" },
+      { name: "Dr. Ashley Rose Mehlenbacher", title: "Canada Research Chair (SSHRC Tier 2)", note: "Inaugural Co-Director" },
       { name: "Dr. Mary Wells", title: "Dean of Engineering", note: "Advisor; Co-Principal Investigator, “TRuST and Innovation”" },
-      { id: "jin-sol-kim", note: "Member, Technology Working Group" },
-      { id: "paula-nunez-de-villavicencio", note: "Past team member" },
+      { id: "jin-sol-kim", title: "U&AI Lab Manager", note: "Member, Technology Working Group" },
+      { id: "paula-nunez-de-villavicencio", title: "Assistant Professor, Communication Studies, Wilfrid Laurier University", note: "Affiliated Faculty" },
       { id: "cynthia-zhang", note: "Past team member" }
     ],
-    partners: ["RCI Science", "Canadian Association of Science Centres", "Ingenium – Canada’s Museums of Science and Innovation", "Let’s Talk Science", "Anthony Morgan, CBC"],
+    partners: [
+      { name: "Royal Canadian Institute for Science", url: "https://www.rciscience.ca/" },
+      { name: "Canadian Association of Science Centres", url: "https://canadiansciencecentres.ca/" },
+      { name: "Ingenium – Canada’s Museums of Science and Innovation", url: "https://ingeniumcanada.org/" },
+      { name: "Let’s Talk Science", url: "https://letstalkscience.ca/" },
+      { name: "Waterloo.AI Institute", url: "https://uwaterloo.ca/artificial-intelligence-institute/" },
+      { name: "Future of Work Institute", url: "https://uwaterloo.ca/future-of-work-institute/" },
+      "Anthony Morgan, CBC"
+    ],
     funding: [
       { name: "University of Waterloo Provost funding (2025–2027)", amount: 200000 },
       { name: "University of Waterloo internal funding: “TRuST and Innovation” (2026–2028)", amount: 183662 }

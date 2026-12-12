@@ -243,11 +243,12 @@
     return `<li class="card person">${link ? `<a href="${esc(link)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
   };
   /* A project's team lists Lab members by id ("jin-sol-kim"), or { id, note } to add a role,
+     or { id, title, note } to show a different title on this project only,
      or { name, title, url, note } for someone outside the Lab. */
   const teamIds = (pr) => list(pr.team).map((x) => (typeof x === "string" ? x : x && x.id)).filter(Boolean);
   const teamCard = (x) => {
     if (typeof x === "string") return people.has(x) ? personCard(people.get(x)) : "";
-    if (x && x.id) return people.has(x.id) ? personCard(people.get(x.id), x.note) : "";
+    if (x && x.id) return people.has(x.id) ? personCard(x.title ? { ...people.get(x.id), title: x.title } : people.get(x.id), x.note) : "";
     return x && x.name ? personCard({ name: x.name, title: x.title || "", photo: "" }, x.note, x.url) : "";
   };
 
@@ -370,7 +371,7 @@
       ["Status", esc(STATUS[p.status] || "")],
       ["Years", esc(p.years)],
       ["Case studies", list(p.themes).map((id) => themes.get(id)).filter(Boolean).map((t) => `<a class="inline-link" href="research.html?theme=${encodeURIComponent(t.id)}#projects">${esc(csName(t))}</a>`).join("<br>")],
-      ["Partners", list(p.partners).map(esc).join("<br>")],
+      ["Partners", list(p.partners).map((c) => (typeof c === "string" ? esc(c) : link(c.url, esc(c.name)))).join("<br>")],
       ["Funding", list(p.funding).map((f) => esc(fundName(f))).join("<br>")]
     ].filter(([, v]) => v);
     return `<article>
@@ -579,7 +580,7 @@
     const out = document.getElementById("search-results");
     const count = document.getElementById("search-count");
     const index = [].concat(
-      D.projects.map((p) => ({ group: "Projects", title: p.title, url: projectHref(p), text: p.summary, hay: [p.title, p.summary, list(p.description).join(" "), list(p.partners).join(" ")] })),
+      D.projects.map((p) => ({ group: "Projects", title: p.title, url: projectHref(p), text: p.summary, hay: [p.title, p.summary, list(p.description).join(" "), list(p.partners).map((c) => (typeof c === "string" ? c : c.name)).join(" ")] })),
       D.people.map((p) => ({ group: "People", title: p.name, url: hasBio(p) ? personHref(p) : "people.html", text: p.title, hay: [p.name, p.title, list(p.bio).join(" "), list(p.interests).join(" "), p.now] })),
       D.outputs.map((o) => ({ group: "Outputs", title: plain(o.title), url: o.url || "outputs.html", text: `${list(o.authors).join(", ")}${o.year ? ` (${o.year})` : ""}. ${plain(o.venue || "")}`, hay: [o.title, list(o.authors).join(" "), o.venue] })),
       D.news.map((n) => ({ group: "News and events", title: plain(n.title), url: n.url || "news.html", text: plain(n.body), hay: [n.title, plain(n.body), n.location] })),
