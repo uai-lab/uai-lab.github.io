@@ -123,7 +123,7 @@
   ];
   const groupIndex = (t) => { const i = OUTPUT_GROUPS.findIndex((g) => g[2].includes(t)); return i < 0 ? OUTPUT_GROUPS.length - 1 : i; };
   const NEWS_KINDS = { event: "Event", news: "News", award: "Award", grant: "Grant" };
-  const GROUPS = ["Director", "Faculty affiliates", "Postdoctoral fellows", "Graduate students", "Undergraduate research assistants", "Staff", "Visiting scholars"];
+  const GROUPS = ["Director and Founder", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students", "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars"];
 
   const setTitle = (t) => { document.title = t ? `${t} | ${S.name}` : S.name; };
 
@@ -355,7 +355,7 @@
         ${groups.map(([g, ps]) => `<section aria-labelledby="${slug(g)}"><h3 id="${slug(g)}" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">${esc(g)}</h3><ul class="grid g4">${ps.map(personCard).join("")}</ul></section>`).join("")}
       </section>` +
       (collaborators.length ? wide("collaborators", "Collaborators", `<ul class="rows">${collaborators.map((p) => `<li><p class="k">${esc(p.years || "Collaborator")}</p><div><h3 class="t">${hasBio(p) ? `<a href="${personHref(p)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p class="sub">${esc(p.title)}</p></div></li>`).join("")}</ul>`) : "") +
-      (alumni.length ? wide("alumni", "Alumni", `<ul class="rows">${alumni.map((p) => `<li><p class="k">${esc(p.years || "Alumni")}</p><div><h3 class="t">${hasBio(p) ? `<a href="${personHref(p)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p class="sub">${esc(p.title)}</p>${p.now ? `<p>Now: ${esc(p.now)}</p>` : ""}</div></li>`).join("")}</ul>`) : "");
+      (alumni.length ? wide("past-members", "Past members", `<ul class="rows">${alumni.map((p) => `<li><p class="k">${esc(p.years || "Past member")}</p><div><h3 class="t">${hasBio(p) ? `<a href="${personHref(p)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p class="sub">${esc(p.title)}</p>${p.now ? `<p>Now: ${esc(p.now)}</p>` : ""}</div></li>`).join("")}</ul>`) : "");
   };
 
   pages.person = () => {
@@ -367,7 +367,7 @@
     const facts = [
       ["Pronouns", esc(p.pronouns)],
       ["Role", esc(p.title)],
-      ["In the Lab", esc(p.years) + (p.status === "alumni" && p.years ? " (alumni)" : "")],
+      ["In the Lab", esc(p.years) + (p.status === "alumni" && p.years ? " (past member)" : "")],
       ["Now", p.status === "alumni" ? esc(p.now) : ""],
       ["Links", list(p.links).map((l) => `<a class="inline-link" href="${esc(l.url)}">${esc(l.label)}</a>`).join("<br>")]
     ].filter(([, v]) => v);
@@ -560,7 +560,7 @@
 
   const MENU = [
     ["Research", [["research.html", "Research Projects"], ["outputs.html", "Outputs"]]],
-    ["People", [["people.html", "People"], ["people.html#collaborators", "Collaborators"], ["people.html#alumni", "Alumni"]].filter(([h]) => h !== "people.html#collaborators" || D.people.some((p) => p.group === "Collaborators" && p.status !== "alumni"))],
+    ["People", [["people.html", "People"], ["people.html#collaborators", "Collaborators"], ["people.html#past-members", "Past members"]].filter(([h]) => h !== "people.html#collaborators" || D.people.some((p) => p.group === "Collaborators" && p.status !== "alumni"))],
     ["Take part", [["news.html", "News and events"], ["resources.html", "Resources"], ["join.html", "Join us"]]],
     ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];

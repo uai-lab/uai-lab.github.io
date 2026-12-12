@@ -15,7 +15,7 @@ It is a static, accessible site with no build step, hosted for free on GitHub Pa
 |---|---|
 | [`data/home.js`](data/home.js) | Home page headline and intro, plus site-wide details: lab name, faculty and university, general email, land acknowledgement, license, footer, last-updated date |
 | [`data/research.js`](data/research.js) | Research Projects page: intro, research themes, and every project (each gets its own page with a citation) |
-| [`data/people.js`](data/people.js) | People page: current members, collaborators, and alumni, with bios |
+| [`data/people.js`](data/people.js) | People page: current members, collaborators, and past members, with bios |
 | [`data/news.js`](data/news.js) | News and events (future-dated events appear as upcoming) |
 | [`data/outputs.js`](data/outputs.js) | Outputs: publications, research-creation, talks, presentations, posters, workshops, and media coverage (filterable) |
 | [`data/resources.js`](data/resources.js) | Resources: tools, methods, and teaching materials |
