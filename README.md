@@ -17,9 +17,9 @@ It is a static, accessible site with no build step, hosted for free on GitHub Pa
 | [`data/research.js`](data/research.js) | Research Projects page: intro, research themes, and every project (each gets its own page with a citation) |
 | [`data/people.js`](data/people.js) | People page: current members, collaborators, and alumni, with bios |
 | [`data/news.js`](data/news.js) | News and events (future-dated events appear as upcoming) |
-| [`data/outputs.js`](data/outputs.js) | Publications and other outputs (filterable) |
-| [`data/resources.js`](data/resources.js) | Tools, data, teaching materials, community partners, media coverage |
-| [`data/about.js`](data/about.js) | About page: mission, history timeline, lab-life photos, funders, affiliations |
+| [`data/outputs.js`](data/outputs.js) | Outputs: publications, research-creation, talks, presentations, posters, workshops, and media coverage (filterable) |
+| [`data/resources.js`](data/resources.js) | Resources: tools, methods, and teaching materials |
+| [`data/about.js`](data/about.js) | About page: mission, history timeline, Lab life photos, funders, affiliations, and community partners |
 | [`data/join.js`](data/join.js) | Join us page: ways to join and open positions (past deadlines hide themselves) |
 
 Each file starts with editing tips. If one file has a typo, only that part of the site goes blank; the rest keeps working.

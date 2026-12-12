@@ -1,6 +1,6 @@
 /*
   ABOUT PAGE (about.html)
-  Mission, history timeline, Lab life photos, funders, and affiliations.
+  Mission, history timeline, Lab life photos, funders, affiliations, and community partners.
 
   Editing tips
   - Keep the punctuation exactly as it is: each entry is wrapped in { }, lists in [ ],
@@ -40,5 +40,9 @@ LAB.about = {
     { name: "Games Institute", url: "https://uwaterloo.ca/games-institute/" },
     { name: "Critical Media Lab", url: "https://criticalmedia.uwaterloo.ca/crimelab/" },
     { name: "TRuST Network", url: "https://uwaterloo.ca/trust-research-undertaken-science-technology-scholarly-network/" }
+  ],
+  partners: [
+    { name: "Sunnyside Middle School, Kitchener", description: "Hosted the Lab’s 2024 workshops on creative and critical prompt engineering with 250 students.", url: "" },
+    { name: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows.", url: "" }
   ]
 };

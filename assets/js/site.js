@@ -101,10 +101,26 @@
 
   const STATUS = { ongoing: "Ongoing", completed: "Completed", development: "In development" };
   const OUTPUT_TYPES = {
-    article: "Journal article", book: "Book", chapter: "Book chapter", conference: "Conference paper",
-    exhibition: "Exhibition", performance: "Performance", creative: "Creative work", podcast: "Podcast",
-    edition: "Digital edition", dataset: "Dataset", software: "Software", report: "Report"
+    book: "Book", issue: "Edited special issue", article: "Journal article", proceedings: "Conference proceedings",
+    chapter: "Book chapter", elit: "Electronic literature", essay: "Essay", entry: "Encyclopedia entry",
+    resource: "Professional resource", interview: "Interview", discussion: "Published discussion", review: "Book review",
+    report: "Report", edition: "Digital edition",
+    creative: "Research-creation", exhibition: "Exhibition", performance: "Performance",
+    talk: "Invited talk", conference: "Conference presentation", poster: "Poster", demo: "Tool demonstration",
+    workshop: "Workshop", media: "Media coverage", podcast: "Podcast", dataset: "Dataset", software: "Software"
   };
+  /* The "Type" filter on the Outputs page groups the types above. */
+  const OUTPUT_GROUPS = [
+    ["publications", "Publications", ["book", "issue", "article", "proceedings", "chapter", "elit", "essay", "entry", "resource", "interview", "discussion", "review", "report", "edition"]],
+    ["research-creation", "Research-creation", ["creative", "exhibition", "performance"]],
+    ["talks", "Invited talks (selected)", ["talk"]],
+    ["presentations", "Conference presentations (selected)", ["conference"]],
+    ["posters", "Posters and tool demonstrations", ["poster", "demo"]],
+    ["workshops", "Workshops", ["workshop"]],
+    ["media", "In the media", ["media"]],
+    ["other", "Other", ["podcast", "dataset", "software"]]
+  ];
+  const groupIndex = (t) => { const i = OUTPUT_GROUPS.findIndex((g) => g[2].includes(t)); return i < 0 ? OUTPUT_GROUPS.length - 1 : i; };
   const NEWS_KINDS = { event: "Event", news: "News", award: "Award", grant: "Grant" };
   const GROUPS = ["Director", "Faculty affiliates", "Postdoctoral fellows", "Graduate students", "Undergraduate research assistants", "Staff", "Visiting scholars"];
 
@@ -158,13 +174,21 @@
   }).join(", ");
 
   /* MLA: articles, chapters, and conference papers go in quotation marks; books and other stand-alone works in italics. */
-  const QUOTED_TYPES = new Set(["article", "chapter", "conference"]);
+  const QUOTED_TYPES = new Set(["issue", "article", "proceedings", "chapter", "elit", "essay", "entry", "resource", "interview", "discussion", "talk", "conference", "poster", "workshop", "media"]);
+  /* Add a period unless the text already ends with one (or with ? or !), even inside closing quotes. */
+  const stop = (v) => (/[.?!][”’")]*$/.test(plain(v).trim()) ? "" : ".");
+  const outputTitle = (o) => {
+    const style = o.titleStyle || (QUOTED_TYPES.has(o.type) ? "quote" : "italic");
+    if (style === "quote") return `“${emph(o.title)}${stop(o.title)}”`;
+    if (style === "plain") return `${emph(o.title)}${stop(o.title)}`;
+    return `<cite>${emph(o.title)}</cite>${stop(o.title)}`;
+  };
   const outputRow = (o) => {
     const projs = list(o.projects).map((id) => projects.get(id)).filter(Boolean);
     return `<li>
-      <p class="k">${esc(OUTPUT_TYPES[o.type] || o.type)}</p>
+      <p class="k">${esc(o.label || OUTPUT_TYPES[o.type] || o.type)}</p>
       <div>
-        <p class="cite-line">${authorsHtml(o.authors)}${o.year ? ` (${esc(o.year)})` : ""}. ${QUOTED_TYPES.has(o.type) ? `“${esc(plain(o.title))}.”` : `<cite>${emph(o.title)}</cite>.`}${o.venue ? ` ${rich(o.venue)}.` : ""}</p>
+        <p class="cite-line">${authorsHtml(o.authors)}${o.year ? ` (${esc(o.year)})` : ""}. ${outputTitle(o)}${o.venue ? ` ${rich(o.venue)}${stop(o.venue)}` : ""}</p>
         ${o.url || projs.length ? `<p class="sub">${o.url ? `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(plain(o.title))}</span></a>` : ""}${o.url && projs.length ? " &nbsp; " : ""}${projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : ""}</p>` : ""}
       </div>
     </li>`;
@@ -246,6 +270,7 @@
       (gallery.length ? wide("lab-life", "Lab life", `<ul class="grid g3">${gallery.map((g) => `<li class="card"><figure style="margin:0"><div class="img">${g.src ? `<img src="${esc(g.src)}" alt="${esc(g.alt)}">` : ""}</div><figcaption class="sub">${esc(g.caption)}</figcaption></figure></li>`).join("")}</ul>`) : "") +
       (list(A.funders).length ? split("funders", "Funders", `<ul class="plain-list">${A.funders.map((f) => `<li><p>${link(f.url, esc(f.name))}</p>${f.detail ? `<p class="sub">${esc(f.detail)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (list(A.affiliations).length ? split("affiliations", "Affiliations", `<ul class="plain-list">${A.affiliations.map((a) => `<li>${link(a.url, esc(a.name))}</li>`).join("")}</ul>`) : "") +
+      (list(A.partners).length ? split("partners", "Community partners", `<ul class="plain-list">${A.partners.map((c) => `<li><p>${link(c.url, esc(c.name))}</p>${c.description ? `<p class="sub">${esc(c.description)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (S.landAcknowledgement ? split("land", "Land acknowledgement", `<p class="prose">${esc(S.landAcknowledgement)}</p>`) : "");
   };
 
@@ -359,18 +384,18 @@
         </div>
       </div></section>
       ${projs.length ? wide("projects", "Projects", `<ul class="grid g3">${projs.map(projectCard).join("")}</ul>`, true) : ""}
-      ${outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.map(outputRow).join("")}</ul>`, true) : ""}
+      ${outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.slice(0, 10).map(outputRow).join("")}</ul>${outs.length > 10 ? `<p class="more-link">${arrow(`outputs.html?q=${encodeURIComponent(bare(p.name))}`, `See all ${outs.length} outputs`)}</p>` : ""}`, true) : ""}
     </article>`;
   };
 
   pages.outputs = () => {
     setTitle("Outputs");
     const years = [...new Set(D.outputs.map((o) => o.year).filter(Boolean))].sort((a, b) => b - a);
-    const types = Object.keys(OUTPUT_TYPES).filter((t) => D.outputs.some((o) => o.type === t));
-    return head("Outputs", "Articles, books, creative works, and tools from the Lab.") +
+    const groups = OUTPUT_GROUPS.filter((g, i) => D.outputs.some((o) => groupIndex(o.type) === i));
+    return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus media coverage. Talks and presentations are a selection.") +
       `<section class="wrap wide-sec" aria-label="Outputs list">
         <form class="filters" id="output-filters" aria-label="Filter outputs">
-          <div><label for="o-type">Type</label><select id="o-type"><option value="">All types</option>${types.map((t) => `<option value="${t}">${esc(OUTPUT_TYPES[t])}</option>`).join("")}</select></div>
+          <div><label for="o-type">Type</label><select id="o-type"><option value="">All types</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
           <div><label for="o-year">Year</label><select id="o-year"><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join("")}</select></div>
           <div><label for="o-project">Project</label><select id="o-project"><option value="">All projects</option>${D.projects.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("")}</select></div>
           <div><label for="o-q">Title or author</label><input id="o-q" type="search" autocomplete="off"></div>
@@ -388,17 +413,21 @@
     const apply = () => {
       const q = f.q.value.trim().toLowerCase();
       const items = D.outputs.filter((o) =>
-        (!f.type.value || o.type === f.type.value) &&
+        (!f.type.value || OUTPUT_GROUPS[groupIndex(o.type)][0] === f.type.value) &&
         (!f.year.value || String(o.year) === f.year.value) &&
         (!f.project.value || list(o.projects).includes(f.project.value)) &&
-        (!q || (o.title + " " + list(o.authors).join(" ") + " " + (o.venue || "")).toLowerCase().includes(q))
-      );
+        (!q || plain(o.title + " " + (o.label || "") + " " + list(o.authors).join(" ") + " " + (o.venue || "")).toLowerCase().includes(q))
+      ).map((o, i) => [o, i]).sort((a, b) => groupIndex(a[0].type) - groupIndex(b[0].type) || a[1] - b[1]).map((x) => x[0]);
       const years = [...new Set(items.map((o) => o.year || "Undated"))].sort((a, b) => (b === "Undated" ? -1 : a === "Undated" ? 1 : b - a));
       out.innerHTML = items.length
         ? years.map((y) => `<section class="year-group" aria-labelledby="y-${y}"><h2 id="y-${y}">${y}</h2><ul class="rows">${items.filter((o) => (o.year || "Undated") === y).map(outputRow).join("")}</ul></section>`).join("")
         : `<p class="empty">No outputs match these filters. Clear a filter to see more.</p>`;
       count.textContent = `Showing ${items.length} of ${D.outputs.length} outputs`;
     };
+    /* outputs.html?q=… (linked from bio pages) pre-fills the search box. */
+    const params = new URLSearchParams(location.search);
+    if (params.get("q")) f.q.value = params.get("q");
+    if (params.get("type") && [...f.type.options].some((x) => x.value === params.get("type"))) f.type.value = params.get("type");
     Object.values(f).forEach((el) => el.addEventListener("input", apply));
     apply();
   };
@@ -416,11 +445,9 @@
     setTitle("Resources");
     const R = D.resources;
     const resRow = (r) => `<li><p class="k">${esc(r.type)}</p><div><h3 class="t">${r.url ? `<a href="${esc(r.url)}">${esc(r.title)}</a>` : esc(r.title)}</h3><p>${rich(r.description)}</p>${r.license ? `<p class="sub">${esc(r.license)}</p>` : ""}</div></li>`;
-    return head("Resources", "Tools, methods, and teaching materials from the Lab, along with our community partners and media coverage.") +
+    return head("Resources", "Tools, methods, and teaching materials from the Lab, for teachers, students, and community groups.") +
       (list(R.tools).length ? wide("tools", "Tools and methods", `<ul class="rows">${R.tools.map(resRow).join("")}</ul>`) : "") +
-      (list(R.teaching).length ? wide("teaching", "Teaching materials", `<ul class="rows">${R.teaching.map(resRow).join("")}</ul>`) : "") +
-      (list(R.community).length ? wide("community", "Community partners", `<ul class="rows">${R.community.map((c) => `<li><p class="k">Partner</p><div><h3 class="t">${c.url ? `<a href="${esc(c.url)}">${esc(c.partner)}</a>` : esc(c.partner)}</h3><p>${esc(c.description)}</p></div></li>`).join("")}</ul>`) : "") +
-      (list(R.media).length ? wide("media", "In the media", `<ul class="rows">${R.media.map((m) => `<li><p class="k">${timeTag(m.date) || emph(m.outlet)}</p><div>${m.date ? `<p class="sub">${emph(m.outlet)}</p>` : ""}<h3 class="t">${m.url ? `<a href="${esc(m.url)}">${esc(m.title)}</a>` : esc(m.title)}</h3>${m.people ? `<p class="sub">${esc(m.people)}</p>` : ""}</div></li>`).join("")}</ul>`) : "");
+      (list(R.teaching).length ? wide("teaching", "Teaching materials", `<ul class="rows">${R.teaching.map(resRow).join("")}</ul>`) : "");
   };
 
   pages.join = () => {
@@ -509,9 +536,9 @@
   /* ---------- header with menu panel ---------- */
 
   const MENU = [
-    ["Research", [["research.html", "Research Projects"], ["outputs.html", "Outputs"], ["resources.html", "Resources"]]],
+    ["Research", [["research.html", "Research Projects"], ["outputs.html", "Outputs"]]],
     ["People", [["people.html", "People"], ["people.html#collaborators", "Collaborators"], ["people.html#alumni", "Alumni"]].filter(([h]) => h !== "people.html#collaborators" || D.people.some((p) => p.group === "Collaborators" && p.status !== "alumni"))],
-    ["Take part", [["news.html", "News and events"], ["join.html", "Join us"]]],
+    ["Take part", [["news.html", "News and events"], ["resources.html", "Resources"], ["join.html", "Join us"]]],
     ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];
   const QUICK = [["research.html", "Research Projects", "research"], ["people.html", "People", "people"], ["news.html", "News and events", "news"], ["outputs.html", "Outputs", "outputs"], ["join.html", "Join us", "join"], ["about.html", "About", "about"]];

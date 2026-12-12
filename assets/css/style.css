@@ -217,6 +217,7 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 .year-group + .year-group { margin-top: 2.5rem; }
 .year-group > h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; letter-spacing: -0.04em; margin-bottom: 1rem; }
 .cite-line cite { font-style: italic; }
+.cite-line cite em { font-style: normal; } /* MLA: a title inside an italic title is set upright */
 
 /* People */
 .person .img { aspect-ratio: 1 / 1; display: grid; place-items: center; }
