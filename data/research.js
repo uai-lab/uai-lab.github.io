@@ -25,7 +25,7 @@ LAB.themes = [
     id: "software",
     number: 1,
     title: "AI assistants and large language models",
-    summary: "How AI assistants are designed around hierarchical models of labour, such as maids and personal assistants, and what that design teaches their users about gender and service.",
+    summary: "How AI assistants and large language models are designed, who they serve, and what they change: from the gendered labour built into technologies since the typewriter, to limits on public access to models such as GPT, to what generative AI means for authorship and creative writing.",
     disciplines: []
   },
   {
@@ -133,7 +133,7 @@ LAB.projects = [
     status: "ongoing",
     years: "",
     featured: false,
-    summary: "How technologies from the typewriter to today’s AI assistants have been designed after hierarchical models of gendered labour.",
+    summary: "How AI assistants are designed around hierarchical models of labour, such as maids and personal assistants, and what that design teaches their users about gender and service.",
     description: [
       "This project traces how technologies have been designed around women’s invisible labour, from typewriters and the “Type-Writer Girl” to today’s AI assistants and large language models. It identifies how AI assistants and their APIs are designed to complete tasks modelled on hierarchical labour, such as maids and personal assistants, and examines reports of users forming romantic, dependent, or verbally abusive relationships with them.",
       "The project’s larger output is a monograph, *Unseen Hands*, funded by Dr. Fan’s 2020–2022 SSHRC Insight Development Grant."
