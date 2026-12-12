@@ -130,7 +130,7 @@ LAB.projects = [
     summary: "Research on racial bias in facial recognition technology, combining technical auditing with critical discourse analysis.",
     description: [
       "This project pairs a decade-long review of facial recognition auditing research, including NIST’s Facial Recognition Vendor Test, with critical discourse analysis of how facial recognition companies describe their systems, and semiotic analysis of how images of faces are labelled as data.",
-      "The team developed a reusable critical discourse analysis template for examining how facial recognition companies represent their own ethical data practices. Dr. Fan presented it to engineers and practitioners at the 2025 IEEE Technology & Ethics symposium and has since adapted it for ethics workshops at Kitchener’s Communitech Hub for co-operative education students in Waterloo Region.",
+      "The team developed a reusable critical discourse analysis template for examining how facial recognition companies represent their own ethical data practices. Dr. Fan presented it to engineers and practitioners at the 2025 IEEE International Symposium on Ethics in Engineering, Science, and Technology (ETHICS) and has since adapted it for ethics workshops at Kitchener’s Communitech Hub for co-operative education students in Waterloo Region.",
       "The Lab’s research tool [PRRISM (Policy Retrieval, Research, and Information Synthesis Model)](project.html?id=prrism) is a direct output of this project."
     ],
     team: [

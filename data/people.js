@@ -175,7 +175,7 @@ LAB.people = [
   },
   {
     id: "tatum-weicker", name: "Tatum Weicker", status: "alumni",
-    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Sociology and Legal Studies", years: "2023–2024",
+    group: "Undergraduate Students", title: "Undergraduate Research Assistant, Sociology, Political Science, and Human Rights", years: "2023–2024",
     now: "",
     bio: [
       "Tatum Weicker studied Sociology at the University of Waterloo, with minors in Political Science and Human Rights, before beginning a Master’s in Sociology at Acadia University.",
