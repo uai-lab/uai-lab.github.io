@@ -107,7 +107,7 @@
     report: "Report", edition: "Digital edition",
     creative: "Research-creation", exhibition: "Exhibition", performance: "Performance",
     talk: "Invited talk", conference: "Conference presentation", poster: "Poster", demo: "Tool demonstration",
-    workshop: "Workshop", media: "Media coverage", podcast: "Podcast", dataset: "Dataset", software: "Software"
+    workshop: "Workshop", media: "Press coverage", podcast: "Podcast", dataset: "Dataset", software: "Software"
   };
   /* The "Type" filter on the Outputs page groups the types above. */
   const OUTPUT_GROUPS = [
@@ -117,7 +117,7 @@
     ["presentations", "Conference presentations (selected)", ["conference"]],
     ["posters", "Posters and tool demonstrations", ["poster", "demo"]],
     ["workshops", "Workshops", ["workshop"]],
-    ["media", "In the media", ["media"]],
+    ["media", "Press and media", ["media"]],
     ["other", "Other", ["podcast", "dataset", "software"]]
   ];
   const groupIndex = (t) => { const i = OUTPUT_GROUPS.findIndex((g) => g[2].includes(t)); return i < 0 ? OUTPUT_GROUPS.length - 1 : i; };
@@ -188,7 +188,7 @@
     return `<li>
       <p class="k">${esc(o.label || OUTPUT_TYPES[o.type] || o.type)}</p>
       <div>
-        <p class="cite-line">${authorsHtml(o.authors)}${o.year ? ` (${esc(o.year)})` : ""}. ${outputTitle(o)}${o.venue ? ` ${rich(o.venue)}${stop(o.venue)}` : ""}</p>
+        <p class="cite-line">${list(o.authors).length ? `${authorsHtml(o.authors)}${o.year ? ` (${esc(o.year)})` : ""}. ` : ""}${outputTitle(o)}${o.venue ? ` ${rich(o.venue)}${stop(o.venue)}` : ""}</p>
         ${o.url || projs.length ? `<p class="sub">${o.url ? `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(plain(o.title))}</span></a>` : ""}${o.url && projs.length ? " &nbsp; " : ""}${projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : ""}</p>` : ""}
       </div>
     </li>`;
@@ -392,10 +392,10 @@
     setTitle("Outputs");
     const years = [...new Set(D.outputs.map((o) => o.year).filter(Boolean))].sort((a, b) => b - a);
     const groups = OUTPUT_GROUPS.filter((g, i) => D.outputs.some((o) => groupIndex(o.type) === i));
-    return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus media coverage. Talks and presentations are a selection.") +
+    return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus press and media coverage. Talks and presentations are a selection. Choose a type to see the list.") +
       `<section class="wrap wide-sec" aria-label="Outputs list">
         <form class="filters" id="output-filters" aria-label="Filter outputs">
-          <div><label for="o-type">Type</label><select id="o-type"><option value="">All types</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
+          <div><label for="o-type">Type</label><select id="o-type"><option value="">Choose a type</option><option value="all">Show all</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
           <div><label for="o-year">Year</label><select id="o-year"><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join("")}</select></div>
           <div><label for="o-project">Project</label><select id="o-project"><option value="">All projects</option>${D.projects.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("")}</select></div>
           <div><label for="o-q">Title or author</label><input id="o-q" type="search" autocomplete="off"></div>
@@ -412,8 +412,14 @@
     const count = document.getElementById("output-count");
     const apply = () => {
       const q = f.q.value.trim().toLowerCase();
+      /* Nothing is listed until a type (or "Show all") is chosen. */
+      if (!f.type.value) {
+        out.innerHTML = `<p class="empty">Choose a type above, or “Show all”, to see the Lab’s outputs.</p>`;
+        count.textContent = "";
+        return;
+      }
       const items = D.outputs.filter((o) =>
-        (!f.type.value || OUTPUT_GROUPS[groupIndex(o.type)][0] === f.type.value) &&
+        (f.type.value === "all" || OUTPUT_GROUPS[groupIndex(o.type)][0] === f.type.value) &&
         (!f.year.value || String(o.year) === f.year.value) &&
         (!f.project.value || list(o.projects).includes(f.project.value)) &&
         (!q || plain(o.title + " " + (o.label || "") + " " + list(o.authors).join(" ") + " " + (o.venue || "")).toLowerCase().includes(q))
@@ -426,7 +432,7 @@
     };
     /* outputs.html?q=… (linked from bio pages) pre-fills the search box. */
     const params = new URLSearchParams(location.search);
-    if (params.get("q")) f.q.value = params.get("q");
+    if (params.get("q")) { f.q.value = params.get("q"); f.type.value = "all"; }
     if (params.get("type") && [...f.type.options].some((x) => x.value === params.get("type"))) f.type.value = params.get("type");
     Object.values(f).forEach((el) => el.addEventListener("input", apply));
     apply();
