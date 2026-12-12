@@ -109,12 +109,13 @@
     talk: "Invited talk", conference: "Conference presentation", poster: "Poster", demo: "Tool demonstration",
     workshop: "Workshop", media: "Press coverage", podcast: "Podcast", dataset: "Dataset", software: "Software"
   };
-  /* The "Type" filter on the Outputs page groups the types above. */
+  /* The "Type" filter on the Outputs page groups the types above. A type may sit in more than one group:
+     conference proceedings are listed under both Publications and Conference presentations. */
   const OUTPUT_GROUPS = [
     ["publications", "Publications", ["book", "issue", "article", "proceedings", "chapter", "elit", "essay", "entry", "resource", "interview", "discussion", "review", "report", "edition"]],
     ["research-creation", "Research-creation", ["creative", "exhibition", "performance"]],
     ["talks", "Invited talks (selected)", ["talk"]],
-    ["presentations", "Conference presentations (selected)", ["conference"]],
+    ["presentations", "Conference presentations (selected)", ["conference", "proceedings"]],
     ["posters", "Posters and tool demonstrations", ["poster", "demo"]],
     ["workshops", "Workshops", ["workshop"]],
     ["media", "Media coverage and interviews", ["media"]],
@@ -429,7 +430,7 @@
         return;
       }
       const items = D.outputs.filter((o) =>
-        (f.type.value === "all" || OUTPUT_GROUPS[groupIndex(o.type)][0] === f.type.value) &&
+        (f.type.value === "all" || OUTPUT_GROUPS.some((g) => g[0] === f.type.value && g[2].includes(o.type))) &&
         (!f.year.value || String(o.year) === f.year.value) &&
         (!f.project.value || list(o.projects).includes(f.project.value)) &&
         (!f.author.value || byAuthor(o, f.author.value)) &&

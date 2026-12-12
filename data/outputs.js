@@ -18,7 +18,7 @@
     interview, discussion, review, report, edition
   - Research-creation: creative, exhibition, performance
   - Invited talks: talk
-  - Conference presentations: conference
+  - Conference presentations: conference (proceedings are listed here too, as well as under Publications)
   - Posters and tool demonstrations: poster, demo
   - Workshops: workshop
   - Media coverage and interviews: media (newspaper, radio, and podcast interviews, features, op-eds, and news coverage)
