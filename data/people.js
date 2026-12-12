@@ -26,7 +26,7 @@ window.LAB = window.LAB || {};
 LAB.people = [
   {
     id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", status: "current", showOutputs: false,
-    group: "Director and Founder", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor, School of Social, Political and Historical Research and School of Critical and Creative Humanities", years: "2023–present",
+    group: "Director and Founder", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor", years: "2023–present",
     bio: [
       "Lai-Tze Fan is an interdisciplinary researcher who combines media studies, science and technology studies, science communication, interactive storytelling, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks.",
       "Her awards include the Canadian Society for Digital Humanities’ Outstanding Early Career Award (2026), Waterloo’s Arts Award for Excellence in Research (2023), the Electronic Literature Organization’s N. Katherine Hayles Award for Criticism (2022), and the Alliance of Digital Humanities Organizations’ Young Scholar Prize (2015).",
@@ -64,7 +64,7 @@ LAB.people = [
       "Ambreesh Parthasarathy is a Master’s student in Electrical and Computer Engineering at the University of Waterloo. Before coming to Waterloo, he was a Post-Baccalaureate Fellow at the Centre for Responsible AI (CeRAI) at IIT Madras, where he co-authored papers with the Vidhi Centre for Legal Policy on participatory approaches to AI development and governance.",
       "His research also examines how well large language models design reward functions for resource allocation across languages. He holds an undergraduate degree in Computer Science, with a minor in Sociology, from the Shiv Nadar Institute of Eminence."
     ],
-    caseStudy: "",
+    caseStudy: "Case Study 2",
     interests: ["Responsible AI", "Participatory AI governance", "Large language models", "AI for social good"], links: [], photo: ""
   },
   {
