@@ -15,7 +15,7 @@
   need("site", { name: "U&AI Lab" });
   need("about", {});
   need("researchIntro", "");
-  need("themes", []);
+  need("caseStudies", []);
   need("projects", []);
   need("people", []);
   need("outputs", []);
@@ -37,7 +37,7 @@
   D.join.openings = D.join.openings || [];
 
   /* Contributors type an em dash as "--". Show it as "—" in all text, but leave links, emails, ids, and file paths alone. */
-  const RAW_KEYS = /^(id|url|universityUrl|email|contactEmail|directorEmail|photo|image|src|project|projects|themes|team|date|endDate|deadline|kind|status)$/;
+  const RAW_KEYS = /^(id|url|universityUrl|email|contactEmail|directorEmail|photo|image|src|project|projects|caseStudies|caseStudy|team|date|endDate|deadline|kind|status)$/;
   const dashes = (v, key) => {
     if (typeof v === "string") return RAW_KEYS.test(key) ? v : v.replace(/--/g, "—");
     if (Array.isArray(v)) return v.map((x) => dashes(x, key));
@@ -116,7 +116,7 @@
 
   const people = new Map(D.people.map((p) => [p.id, p]));
   const projects = new Map(D.projects.map((p) => [p.id, p]));
-  const themes = new Map(D.themes.map((t) => [t.id, t]));
+  const caseStudyMap = new Map(D.caseStudies.map((t) => [t.id, t]));
   /* "Case Study 1: Title" when the case study has a number. */
   const csName = (t) => (t.number ? `Case Study ${t.number}: ${t.title}` : t.title);
   const personByName = new Map(D.people.map((p) => [bare(p.name), p]));
@@ -241,8 +241,8 @@
   };
   const outputRow = (o) => {
     const projs = list(o.projects).map((id) => projects.get(id)).filter(Boolean);
-    const cs = list(o.caseStudies).map((id) => themes.get(id)).filter(Boolean);
-    const where = projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : cs.length ? `${cs.map((t) => `<a class="inline-link" href="research.html#theme-${esc(t.id)}">${esc(csName(t))}</a>`).join(", ")}` : "";
+    const cs = list(o.caseStudies).map((id) => caseStudyMap.get(id)).filter(Boolean);
+    const where = projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : cs.length ? `${cs.map((t) => `<a class="inline-link" href="research.html#case-study-${esc(t.id)}">${esc(csName(t))}</a>`).join(", ")}` : "";
     return `<li>
       <p class="k">${esc(o.label || OUTPUT_TYPES[o.type] || o.type)}</p>
       <div>
@@ -293,10 +293,10 @@
       <h1 id="intro-title"><span class="visually-hidden">${esc(S.name)}. </span>${emph(S.tagline)}</h1>
       <p>${esc(S.intro)}</p>
     </section>
-    ${D.themes.length ? `<section class="wrap sec" aria-labelledby="s-research">
+    ${D.caseStudies.length ? `<section class="wrap sec" aria-labelledby="s-research">
       <h2 class="sec-title" id="s-research">Our research</h2>
-      <ul class="grid g4">${D.themes.map((t) => `
-        <li class="card"><a href="research.html#theme-${esc(t.id)}">
+      <ul class="grid g4">${D.caseStudies.map((t) => `
+        <li class="card"><a href="research.html#case-study-${esc(t.id)}">
           <div class="img">${visual("", "cs-" + t.id)}</div>
           ${t.number ? `<p class="when">Case Study ${esc(t.number)}</p>` : ""}
           <h3 class="t">${esc(t.title)}</h3>
@@ -346,38 +346,38 @@
 
   pages.research = () => {
     setTitle("Research and projects");
-    const themeRows = D.themes.map((t) => {
-      const count = D.projects.filter((p) => list(p.themes).includes(t.id)).length;
-      return `<li id="theme-${esc(t.id)}">
+    const caseStudyRows = D.caseStudies.map((t) => {
+      const count = D.projects.filter((p) => list(p.caseStudies).includes(t.id)).length;
+      return `<li id="case-study-${esc(t.id)}">
         <p class="k">${t.number ? `Case Study ${esc(t.number)}<br>` : ""}${count} project${count === 1 ? "" : "s"}</p>
         <div><h3 class="t">${t.number ? `<span class="visually-hidden">Case Study ${esc(t.number)}: </span>` : ""}${esc(t.title)}</h3>${t.subtitle ? `<p class="cs-sub">${esc(t.subtitle)}</p>` : ""}<p>${esc(t.summary)}</p>
         ${list(t.disciplines).length ? `<p class="sub">${esc(t.disciplines.join(", "))}</p>` : ""}
-        ${count ? `<p style="margin-top:0.5rem">${arrow(`research.html?theme=${encodeURIComponent(t.id)}#projects`, "See projects").replace('class="arrow"', 'class="arrow" style="margin-top:0;font-size:1rem"')}</p>` : ""}</div>
+        ${count ? `<p style="margin-top:0.5rem">${arrow(`research.html?cs=${encodeURIComponent(t.id)}#projects`, "See projects").replace('class="arrow"', 'class="arrow" style="margin-top:0;font-size:1rem"')}</p>` : ""}</div>
       </li>`;
     }).join("");
     const filters = `
       <form class="filters" id="project-filters" aria-label="Filter projects">
-        <div><label for="f-theme">Case study</label><select id="f-theme"><option value="">All case studies</option>${D.themes.map((t) => `<option value="${esc(t.id)}">${esc(csName(t))}</option>`).join("")}</select></div>
+        <div><label for="f-case-study">Case study</label><select id="f-case-study"><option value="">All case studies</option>${D.caseStudies.map((t) => `<option value="${esc(t.id)}">${esc(csName(t))}</option>`).join("")}</select></div>
         <div><label for="f-status">Status</label><select id="f-status"><option value="">All</option>${Object.entries(STATUS).filter(([k]) => D.projects.some((p) => p.status === k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
       </form>
       <p class="result-count" id="project-count" role="status" aria-live="polite"></p>
       <ul class="grid g3" id="project-list"></ul>`;
-    return head("Research and projects", D.researchIntro) + wide("themes", "Case studies", `<ul class="rows">${themeRows}</ul>`) + wide("projects", "Projects", filters);
+    return head("Research and projects", D.researchIntro) + wide("case-studies", "Case studies", `<ul class="rows">${caseStudyRows}</ul>`) + wide("projects", "Projects", filters);
   };
 
   const initResearch = () => {
-    const theme = document.getElementById("f-theme");
+    const csSel = document.getElementById("f-case-study");
     const status = document.getElementById("f-status");
     const out = document.getElementById("project-list");
     const count = document.getElementById("project-count");
-    const initial = param("theme");
-    if (initial && themes.has(initial)) theme.value = initial;
+    const initial = param("cs");
+    if (initial && caseStudyMap.has(initial)) csSel.value = initial;
     const apply = () => {
-      const items = D.projects.filter((p) => (!theme.value || list(p.themes).includes(theme.value)) && (!status.value || p.status === status.value));
+      const items = D.projects.filter((p) => (!csSel.value || list(p.caseStudies).includes(csSel.value)) && (!status.value || p.status === status.value));
       out.innerHTML = items.length ? items.map(projectCard).join("") : `<li class="empty">No projects match these filters. Try choosing “All case studies.”</li>`;
       count.textContent = `Showing ${items.length} of ${D.projects.length} projects`;
     };
-    theme.addEventListener("change", apply);
+    csSel.addEventListener("change", apply);
     status.addEventListener("change", apply);
     apply();
   };
@@ -391,7 +391,7 @@
     const facts = [
       ["Status", esc(STATUS[p.status] || "")],
       ["Years", esc(p.years)],
-      ["Case studies", list(p.themes).map((id) => themes.get(id)).filter(Boolean).map((t) => `<a class="inline-link" href="research.html?theme=${encodeURIComponent(t.id)}#projects">${esc(csName(t))}</a>`).join("<br>")],
+      ["Case studies", list(p.caseStudies).map((id) => caseStudyMap.get(id)).filter(Boolean).map((t) => `<a class="inline-link" href="research.html?cs=${encodeURIComponent(t.id)}#projects">${esc(csName(t))}</a>`).join("<br>")],
       ["Partners", arrows(list(p.partners).map((c) => (typeof c === "string" ? esc(c) : link(c.url, esc(c.name)))))],
       ["Funding", arrows(list(p.funding).map((f) => esc(fundName(f))))]
     ].filter(([, v]) => v);
@@ -471,7 +471,7 @@
         <form class="filters" id="output-filters" aria-label="Filter outputs">
           <div><label for="o-type">Type</label><select id="o-type"><option value="">Choose a type</option><option value="all">Show all</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
           <div><label for="o-year">Year</label><select id="o-year"><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join("")}</select></div>
-          <div><label for="o-cs">Case study</label><select id="o-cs"><option value="">All case studies</option>${D.themes.map((t) => `<option value="${esc(t.id)}">${esc(csName(t))}</option>`).join("")}</select></div>
+          <div><label for="o-cs">Case study</label><select id="o-cs"><option value="">All case studies</option>${D.caseStudies.map((t) => `<option value="${esc(t.id)}">${esc(csName(t))}</option>`).join("")}</select></div>
           <div><label for="o-project">Project</label><select id="o-project"><option value="">All projects</option>${D.projects.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("")}</select></div>
           <div><label for="o-author">Author</label><select id="o-author"><option value="">All authors</option>${authors.map((a) => `<option value="${esc(a.name)}">${esc(a.label || a.name)}</option>`).join("")}</select></div>
           <div><label for="o-q">Search title or keywords</label><input id="o-q" type="search" autocomplete="off"></div>
@@ -510,7 +510,7 @@
       const items = D.outputs.filter((o) =>
         (!f.type.value || f.type.value === "all" || OUTPUT_GROUPS.some((g) => g[0] === f.type.value && g[2].includes(o.type))) &&
         (!f.year.value || String(o.year) === f.year.value) &&
-        (!f.cs.value || list(o.caseStudies).includes(f.cs.value) || list(o.projects).some((id) => projects.has(id) && list(projects.get(id).themes).includes(f.cs.value))) &&
+        (!f.cs.value || list(o.caseStudies).includes(f.cs.value) || list(o.projects).some((id) => projects.has(id) && list(projects.get(id).caseStudies).includes(f.cs.value))) &&
         (!f.project.value || list(o.projects).includes(f.project.value)) &&
         (!f.author.value || byAuthor(o, f.author.value)) &&
         (!q || plain(`${o.title} ${o.venue || ""} ${o.label || ""}`).toLowerCase().includes(q))
@@ -527,7 +527,7 @@
     if (params.get("q")) { f.q.value = params.get("q"); f.type.value = "all"; }
     /* outputs.html?project=… or ?cs=… (linked from the Research pages) shows everything from that project or case study. */
     if (params.get("project") && projects.has(params.get("project"))) { f.project.value = params.get("project"); f.type.value = "all"; }
-    if (params.get("cs") && themes.has(params.get("cs"))) { f.cs.value = params.get("cs"); f.type.value = "all"; }
+    if (params.get("cs") && caseStudyMap.has(params.get("cs"))) { f.cs.value = params.get("cs"); f.type.value = "all"; }
     if (params.get("type") && [...f.type.options].some((x) => x.value === params.get("type"))) f.type.value = params.get("type");
     Object.values(f).forEach((el) => el.addEventListener("input", apply));
     apply();
@@ -550,12 +550,12 @@
     const recRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h4 class="t">${esc(r.title)}</h4>
       ${r.venue ? `<p class="prose">${rich(r.venue)}</p>` : ""}
       ${(() => { const pl = playerFor(r.url); return pl ? `<div class="player player-${pl.h}" data-src="${esc(pl.src)}" data-title="${esc(plain(r.title))}"><button type="button" class="play-btn"><span aria-hidden="true">▶</span> Play here<span class="visually-hidden">: ${esc(plain(r.title))}</span></button><p class="player-note">Loads the ${esc(pl.host)} player, which may set cookies.</p></div>` : ""; })()}
-      <p class="sub">${r.url ? `<a class="inline-link" href="${esc(r.url)}">${r.kind === "audio" ? "Listen" : "Watch"}<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}${r.transcript ? ` &nbsp; <a class="inline-link" href="${esc(r.transcript)}">Read the transcript<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}</p></div></li>`;
+      <p class="sub">${r.url ? `<a class="inline-link" href="${esc(r.url)}">${r.kind === "audio" ? "Listen" : "Watch"}<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}${r.transcript ? ` &nbsp; <a class="inline-link" href="${esc(r.transcript)}">Read the transcript<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}${list(r.more).map((m) => ` &nbsp; <a class="inline-link" href="${esc(m.url)}">${esc(m.label)}<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>`).join("")}</p></div></li>`;
     return head("Resources", "Tools, methods, teaching materials, and recordings of talks and interviews for teachers, students, and community groups.") +
       (list(R.tools).length ? wide("tools", "Tools and methods", `<ul class="rows">${R.tools.map(resRow).join("")}</ul>`) : "") +
       (list(R.teaching).length ? wide("teaching", "Teaching materials", `<ul class="rows">${R.teaching.map(resRow).join("")}</ul>`) : "") +
-      (recs.length ? wide("recordings", "Talks and interviews", D.themes.filter((t) => recs.some((r) => r.caseStudy === t.id)).map((t) =>
-        `<h3 class="res-group"><a href="research.html#theme-${esc(t.id)}">${esc(csName(t))}</a></h3><ul class="rows">${recs.filter((r) => r.caseStudy === t.id).map(recRow).join("")}</ul>`).join("")) : "");
+      (recs.length ? wide("recordings", "Talks and interviews", D.caseStudies.filter((t) => recs.some((r) => r.caseStudy === t.id)).map((t) =>
+        `<h3 class="res-group"><a href="research.html#case-study-${esc(t.id)}">Case Study ${esc(t.number)}: ${esc(t.subtitle || t.title)}</a></h3><ul class="rows">${recs.filter((r) => r.caseStudy === t.id).map(recRow).join("")}</ul>`).join("")) : "");
   };
 
   pages.join = () => {
@@ -617,7 +617,7 @@
       D.news.map((n) => ({ group: "News and events", title: unlink(n.title), url: n.url || "news.html", text: unlink(n.body), hay: [n.title, plain(n.body), n.location] })),
       [].concat(list(D.resources.tools), list(D.resources.teaching)).map((r) => ({ group: "Resources", title: r.title, url: r.url || "resources.html", text: r.description, hay: [r.title, r.description, r.type] })),
       list(D.resources.recordings).map((r) => ({ group: "Resources", title: r.title, url: "resources.html#recordings", text: r.venue, hay: [r.title, r.venue, r.type] })),
-      D.themes.map((t) => ({ group: "Case studies", title: csName(t), url: `research.html#theme-${t.id}`, text: t.summary, hay: [t.title, t.subtitle, t.summary] }))
+      D.caseStudies.map((t) => ({ group: "Case studies", title: csName(t), url: `research.html#case-study-${t.id}`, text: t.summary, hay: [t.title, t.subtitle, t.summary] }))
     ).map((r) => Object.assign(r, { hay: r.hay.filter(Boolean).join(" ").toLowerCase() }));
 
     const run = () => {

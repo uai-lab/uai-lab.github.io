@@ -22,11 +22,11 @@ window.LAB = window.LAB || {};
 LAB.researchIntro = "Our research follows AI through its software, its data, and its hardware, and turns what we find into publications, presentations, tools, interactive artwork and games, and workshops.";
 
 /*
-  CASE STUDIES (listed as LAB.themes). number shows as “Case Study 1” and so on.
+  CASE STUDIES (listed as LAB.caseStudies). number shows as “Case Study 1” and so on.
   title is the short name; subtitle says plainly what the case study covers.
-  A project joins a case study by listing its id in the project’s themes, e.g. themes: ["data"].
+  A project joins a case study by listing its id in the project’s caseStudies, e.g. caseStudies: ["data"].
 */
-LAB.themes = [
+LAB.caseStudies = [
   {
     id: "software",
     number: 1,
@@ -52,7 +52,7 @@ LAB.themes = [
     disciplines: []
   },
   {
-    id: "literacy",
+    id: "public",
     number: 4,
     title: "Making AI Visible",
     subtitle: "Responsible AI and public trust",
@@ -66,7 +66,7 @@ LAB.projects = [
   {
     id: "hands-in-the-stack",
     title: "*Hands in the Stack*",
-    themes: ["hardware"],
+    caseStudies: ["hardware"],
     status: "ongoing",
     years: "2024–present",
     featured: true,
@@ -88,7 +88,7 @@ LAB.projects = [
     id: "prrism",
     hidden: true, /* HIDDEN while a grant is under review. Delete this line to publish. */
     title: "PRRISM",
-    themes: ["data"],
+    caseStudies: ["data"],
     status: "ongoing",
     years: "2026–present",
     featured: true,
@@ -115,7 +115,7 @@ LAB.projects = [
     id: "ai-image-literacy",
     hidden: true, /* DRAFT: not yet public. Delete this line to publish. */
     title: "Youth AI literacy toolkit",
-    themes: ["literacy"],
+    caseStudies: ["public"],
     status: "development",
     years: "",
     featured: false,
@@ -132,7 +132,7 @@ LAB.projects = [
   {
     id: "responsible-frt",
     title: "Interdisciplinary Approaches toward Responsible Facial Recognition AI",
-    themes: ["data"],
+    caseStudies: ["data"],
     status: "ongoing",
     years: "2025–present",
     featured: false,
@@ -163,7 +163,7 @@ LAB.projects = [
   {
     id: "unseen-hands",
     title: "Unseen Hands: The Gendered Design of Technology from Typewriters to AI Assistants",
-    themes: ["software"],
+    caseStudies: ["software"],
     status: "ongoing",
     years: "2017–present",
     featured: false,
@@ -183,7 +183,7 @@ LAB.projects = [
   {
     id: "ai-writing-creativity",
     title: "AI, Writing, and Creativity",
-    themes: ["software"],
+    caseStudies: ["software"],
     status: "ongoing",
     years: "2019–present",
     featured: false,
@@ -199,7 +199,7 @@ LAB.projects = [
   {
     id: "trust",
     title: "TRuST Scholarly Network",
-    themes: ["literacy"],
+    caseStudies: ["public"],
     status: "ongoing",
     years: "2023–present",
     featured: false,
@@ -236,7 +236,7 @@ LAB.projects = [
   {
     id: "future-of-work",
     title: "Future of Work Institute: Ethics, Equity, and Responsibility Stream",
-    themes: ["literacy"],
+    caseStudies: ["public"],
     status: "ongoing",
     years: "2025–present",
     featured: false,
@@ -256,7 +256,7 @@ LAB.projects = [
   {
     id: "arts-ai-taskforce",
     title: "Arts AI Task Force",
-    themes: ["literacy"],
+    caseStudies: ["public"],
     status: "ongoing",
     years: "2025–present",
     featured: false,
