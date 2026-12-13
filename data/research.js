@@ -243,7 +243,7 @@ LAB.projects = [
     summary: "Dr. Fan co-leads the Ethics, Equity, and Responsibility stream of the University of Waterloo’s Future of Work Institute.",
     description: [
       "The [Future of Work Institute](https://uwaterloo.ca/future-of-work-institute/) is a University of Waterloo initiative partnered with Google and led by Dr. Edith Law (Computer Science) as Principal Investigator, with $450,000 in internal University of Waterloo funding (2025–2028). Dr. Fan is a Co-PI and co-leads one of the Institute’s streams, on ethics, equity, and responsibility. This page covers that stream, not the Institute as a whole.",
-      "Dr. Kim works with the Institute as Dr. Fan’s postdoctoral fellow. Dr. Fan and Dr. Kim do this work as part of the Communitech Hub’s [AI@Work program](https://www.communitech.ca/programs/ai-at-work/). Together, they created the [Responsible Consultant-in-Training Notebook](assets/docs/fan-kim-responsible-consultant-in-training-notebook.pdf), a workbook now available on the [Resources](resources.html) page."
+      "Dr. Kim works with the Institute as Dr. Fan’s postdoctoral fellow. Dr. Fan and Dr. Kim do this work as part of the Communitech Hub’s [AI@Work program](https://www.communitech.ca/programs/ai-at-work/). Together, they created the [Responsible Consultant-in-Training Notebook](assets/docs/fan-kim-responsible-consultant-in-training-notebook.pdf), a notebook now available on the [Resources](resources.html) page."
     ],
     team: [
       { id: "lai-tze-fan", note: "Co-Principal Investigator; Co-Lead, Ethics, Equity, and Responsibility Stream" },
