@@ -13,6 +13,7 @@
   - showOutputs: false hides the Outputs list on that person’s page (used for Dr. Fan, whose list is too long).
   - caseStudy names the Lab case study the person works on. It shows on their page once filled in.
   - supervision names a postdoc’s or student’s supervisors, if other than (or in addition to) Dr. Fan.
+  - pronunciation (optional) is a link to a name-pronunciation page, shown under the person’s name.
   - Each person’s page also lists the projects they’re on, from the team lists in research.js.
 */
 
@@ -30,9 +31,11 @@ window.LAB = window.LAB || {};
 LAB.people = [
   {
     id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", status: "current", showOutputs: false,
+    pronunciation: "https://www.name-coach.com/lai-tze-fan",
     group: "Director and Founder", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor", years: "2023–present",
     bio: [
       "Lai-Tze Fan is an interdisciplinary researcher who combines media studies, science and technology studies, science communication, interactive storytelling, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks.",
+      "She is the Canada Research Chair (SSHRC Tier 2) in Technology and Social Change at the University of Waterloo, Canada, where she is an Associate Professor in the School of Social, Political and Historical Research and the School of Critical and Creative Humanities. She is also an Associate Professor II in the Center for Digital Narrative at the University of Bergen, Norway.",
       "Her awards include the Canadian Society for Digital Humanities’ Outstanding Early Career Award (2026), Waterloo’s Arts Award for Excellence in Research (2023), the Electronic Literature Organization’s N. Katherine Hayles Award for Criticism (2022), and the Alliance of Digital Humanities Organizations’ Young Scholar Prize (2015).",
       "She is Co-Director of the TRuST Network, an Editor of *electronic book review*, and co-founder of *the digital review*."
     ],

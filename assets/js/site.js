@@ -190,9 +190,9 @@
 
   /* ---------- building blocks ---------- */
 
-  const head = (title, lede, extra) => `
+  const head = (title, lede, extra, after) => `
     <header class="wrap page-head">${extra || ""}
-      <h1>${esc(title)}</h1>${lede ? `<p class="lede">${rich(lede)}</p>` : ""}
+      <h1>${esc(title)}</h1>${after || ""}${lede ? `<p class="lede">${rich(lede)}</p>` : ""}
     </header>`;
   const split = (id, title, body) => `<section class="wrap"><div class="split"><h2 id="${id}">${esc(title)}</h2><div>${body}</div></div></section>`;
   const wide = (id, title, body, small) => `<section class="wrap wide-sec" aria-labelledby="${id}"><h2 id="${id}"${small ? ' class="small"' : ""}>${esc(title)}</h2>${body}</section>`;
@@ -453,7 +453,7 @@
       ["Links", list(p.links).map((l) => `<a class="inline-link" href="${esc(l.url)}">${esc(l.label)}</a>`).join("<br>")]
     ].filter(([, v]) => v);
     return `<article>
-      ${head(p.name, "", `<a class="back" href="people.html"><span aria-hidden="true">←</span> All people</a>`)}
+      ${head(p.name, "", `<a class="back" href="people.html"><span aria-hidden="true">←</span> All people</a>`, p.pronunciation ? `<p class="pronounce">${extLink(p.pronunciation, "Hear how to pronounce this name", p.name)}</p>` : "")}
       <section class="wrap"><div class="split">
         <div>
           <div class="portrait">${p.photo ? `<img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}">` : art(p.name)}</div>
