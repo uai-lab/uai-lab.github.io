@@ -174,7 +174,7 @@
 
   const head = (title, lede, extra) => `
     <header class="wrap page-head">${extra || ""}
-      <h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}
+      <h1>${esc(title)}</h1>${lede ? `<p class="lede">${rich(lede)}</p>` : ""}
     </header>`;
   const split = (id, title, body) => `<section class="wrap"><div class="split"><h2 id="${id}">${esc(title)}</h2><div>${body}</div></div></section>`;
   const wide = (id, title, body, small) => `<section class="wrap wide-sec" aria-labelledby="${id}"><h2 id="${id}"${small ? ' class="small"' : ""}>${esc(title)}</h2>${body}</section>`;
