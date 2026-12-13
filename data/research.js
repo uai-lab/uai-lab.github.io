@@ -39,14 +39,14 @@ LAB.themes = [
     id: "data",
     number: 2,
     title: "Unseen Faces",
-    subtitle: "Data, biases, and facial recognition",
+    subtitle: "AI facial recognition, data, and biases",
     summary: "How facial recognition systems trained on data that lacks racial diversity can produce discrimination, and how institutions use AI to collect and act on citizen data.",
     disciplines: []
   },
   {
     id: "hardware",
     number: 3,
-    title: "Unseen Matter",
+    title: "Unseen Matters",
     subtitle: "AI hardware and the environment",
     summary: "The natural resources, unsustainable computing practices, and unethical labour behind AI hardware, and the planned obsolescence and obfuscation that hide them from users.",
     disciplines: []

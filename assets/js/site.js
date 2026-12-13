@@ -542,7 +542,7 @@
     const J = D.join;
     const open = list(J.openings).filter((o) => !o.deadline || parseDate(o.deadline) >= today);
     /* Escapes text, then turns email addresses into mailto links. */
-    const linkMail = (v) => esc(v).replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, (m) => `<a class="inline-link" href="mailto:${m}">${m}</a>`);
+    const linkMail = (v) => rich(v).replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, (m) => `<a class="inline-link" href="mailto:${m}">${m}</a>`);
     const opening = (o) => `<li><p class="k">${o.deadline ? `Apply by ${timeTag(o.deadline)}` : ""}</p><div>
         <h3 class="t">${o.url ? `<a href="${esc(o.url)}">${esc(o.title)}</a>` : esc(o.title)}</h3>
         ${list(o.description).map((t) => `<p style="margin-top:0.75rem">${linkMail(t)}</p>`).join("")}
@@ -551,18 +551,17 @@
     const notes = list(J.notes).map((n) => `<li><p>${linkMail(n)}</p></li>`).join("");
     const ask = J.contactEmail ? `<p style="margin-top:1rem">For further inquiries, email Dr. Fan at ${linkMail(J.contactEmail)}.</p>` : "";
     return head("Join us", J.intro) +
-      wide("ways", "Ways to join", `<ul class="rows">${J.paths.map((p) => `<li><p class="k">${esc(p.title)}</p><div><p class="prose" style="font-size:1.15rem">${esc(p.text)}</p></div></li>`).join("")}</ul>`) +
+      (notes || ask ? split("good-to-know", "Good to know", `<div class="prose">${notes ? `<ul class="plain-list">${notes}</ul>` : ""}${ask}</div>`) : "") +
       wide("openings", "Open positions", open.length
         ? `<ul class="rows">${open.map(opening).join("")}</ul>`
-        : `<p class="empty">There are no open positions right now.${S.email ? ` You can still email ${mail} to introduce yourself.` : ""}</p>`) +
-      (notes || ask ? split("good-to-know", "Good to know", `<div class="prose">${notes ? `<ul class="plain-list">${notes}</ul>` : ""}${ask}</div>`) : "");
+        : `<p class="empty">There are no open positions right now.${S.email ? ` You can still email ${mail} to introduce yourself.` : ""}</p>`);
   };
 
   pages.contact = () => {
     setTitle("Contact");
     return head("Contact", "") +
       split("email", "Email", S.email
-        ? `<p><a class="big-link" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p><p class="prose" style="margin-top:1rem">Use this address for all inquiries, including research collaborations, media requests, and questions about joining the Lab.</p>${S.directorEmail ? `<p class="prose" style="margin-top:1rem">If you have questions for Dr. Fan specifically, email her at <a class="inline-link" href="mailto:${esc(S.directorEmail)}">${esc(S.directorEmail)}</a>.</p>` : ""}`
+        ? `<p><a class="big-link" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p><p class="prose" style="margin-top:1rem">Use this address for all inquiries, including research collaborations, media requests, and questions about working with the Lab.</p>${S.directorEmail ? `<p class="prose" style="margin-top:1rem">If you have questions for Dr. Fan specifically, email her at <a class="inline-link" href="mailto:${esc(S.directorEmail)}">${esc(S.directorEmail)}</a>.</p>` : ""}`
         : `<p class="empty">Contact details are coming soon.</p>`);
   };
 
@@ -628,6 +627,8 @@
     ["Take part", [["news.html", "News and events"], ["resources.html", "Resources"], ["join.html", "Join us"]]],
     ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];
+  /* The footer's "Explore" list, in this order. */
+  const FOOTER_LINKS = [["about.html", "About"], ["people.html", "People"], ["research.html", "Research and projects"], ["outputs.html", "Outputs"], ["resources.html", "Resources"], ["news.html", "News and events"], ["join.html", "Join us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]];
   const QUICK = [["about.html", "About", "about"], ["people.html", "People", "people"], ["research.html", "Research and projects", "research"], ["outputs.html", "Outputs", "outputs"], ["news.html", "News and events", "news"]];
   const navKey = { project: "research", person: "people" }[page] || page;
   const nameParts = S.name.split(" ");
@@ -673,10 +674,10 @@
     <div class="wrap ft-grid">
       <div>
         <h2>${esc(S.faculty)}, ${esc(S.university)}</h2>
-        <p class="big">${esc(S.name)}</p>
+        <p class="big ft-logo">${logoHtml}</p>
         ${S.email ? `<p style="margin-top:1rem"><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>` : ""}
       </div>
-      <nav aria-labelledby="ft-nav"><h2 id="ft-nav">Explore</h2><ul>${MENU.flatMap(([, l]) => l).filter(([h]) => !h.includes("#")).map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></nav>
+      <nav aria-labelledby="ft-nav"><h2 id="ft-nav">Explore</h2><ul>${FOOTER_LINKS.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></nav>
       ${funders.length ? `<div><h2>Supported by</h2><ul class="arrow-list">${funders.map((f) => `<li>${f.url ? `<a href="${esc(f.url)}">${esc(f.name)}</a>` : esc(f.name)}</li>`).join("")}</ul></div>` : ""}
       ${S.landAcknowledgement ? `<div><h2>Land acknowledgement</h2><p class="land-ack">${esc(S.landAcknowledgement)}</p></div>` : ""}
     </div>

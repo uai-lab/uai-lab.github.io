@@ -321,3 +321,7 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 
 /* File-type tag after a resource link, such as “PDF”. */
 .file-tag { font-family: var(--font); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; border: 1px solid currentColor; border-radius: 3px; padding: 0.05rem 0.3rem; vertical-align: middle; }
+
+/* The Lab wordmark in the footer, larger than the masthead. */
+.ft .ft-logo { font-size: clamp(2.2rem, 4.6vw, 3.4rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1; white-space: nowrap; }
+.ft .ft-logo span { font-weight: 400; }

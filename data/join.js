@@ -1,6 +1,6 @@
 /*
   JOIN US (join.html)
-  Ways to join the Lab and open positions. Openings whose deadline has passed hide themselves.
+  The Lab’s intro, good-to-know notes, and open positions. Openings whose deadline has passed hide themselves.
 
   Editing tips
   - Keep the punctuation exactly as it is: each entry is wrapped in { }, lists in [ ],
@@ -13,12 +13,7 @@
 window.LAB = window.LAB || {};
 
 LAB.join = {
-  intro: "We train undergraduate students, graduate students, and postdoctoral fellows from multiple Faculties across the University of Waterloo--most especially in Arts, Engineering, and Math. Members gain hands-on experience across the full research cycle, from literature reviews and data analysis to game design and public workshops.",
-  paths: [
-    { title: "Undergraduate students", text: "Undergraduates help facilitate and analyze workshops, contribute to toolkit and game design, and co-author conference presentations and publications." },
-    { title: "Graduate students", text: "Graduate students co-develop research tools and methods, help lead sessions with industry, policy, and community partners, and co-organize conference panels and workshops." },
-    { title: "Postdoctoral fellows", text: "Postdoctoral fellows coordinate partnerships across sectors, lead Lab research projects, and provide mentorship to students." }
-  ],
+  intro: "While the U&AI Lab is located in the Faculty of Arts, we train undergraduate students, graduate students, and postdoctoral fellows from all six Faculties across the University of Waterloo. Members gain hands-on experience across the full research cycle, from literature reviews and data analysis to game design and public workshops.",
   /*
     Each opening has a title, a deadline ("YYYY-MM-DD"; the opening hides itself after that day),
     an optional url, a description (one or more paragraphs), and details (label and text pairs).
@@ -45,8 +40,8 @@ LAB.join = {
 
   /* Shown on the Join us page under “Good to know”. */
   notes: [
-    "All positions with Dr. Fan are paid. She does not accept volunteers or interns.",
-    "Dr. Fan is not currently accepting international graduate students (Master’s or PhD)."
+    "All student positions with Dr. Fan are paid or offered through study- or course-based opportunities. She does not accept interns or volunteers.",
+    "Dr. Fan is currently *not* accepting international applicants for entry in graduate programs (Master’s or PhD)."
   ],
   contactEmail: "lychee@uwaterloo.ca"
 };
