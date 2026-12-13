@@ -318,3 +318,6 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 
 /* Links that jump to a section stop below the sticky header. */
 [id] { scroll-margin-top: 7.5rem; }
+
+/* File-type tag after a resource link, such as “PDF”. */
+.file-tag { font-family: var(--font); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; border: 1px solid currentColor; border-radius: 3px; padding: 0.05rem 0.3rem; vertical-align: middle; }
