@@ -23,8 +23,8 @@ LAB.about = {
     { year: "2022", text: "Dr. Fan is appointed as the SSHRC Tier II Canada Research Chair (CRC) in Technology and Social Change." },
     { year: "2023", text: "The U&AI Lab opens at the University of Waterloo (UW) with funding from the Canada Foundation for Innovation’s John R. Evans Leaders Fund, in association with Dr. Fan’s CRC." },
     { year: "2024", text: "Dr. Fan is selected as a delegate for the Canadian Science Policy Centre’s Science Meets Parliament program and for the International Science Council’s Global Roster of Experts." },
-    { year: "2025", text: "Dr. Fan becomes Co-Director of the TRuST Scholarly Network with Nobel Laureate Donna Strickland and joins UW’s Arts AI Task Force. The Lab partners with UW Engineering’s SEMI Lab for Case Study 2 on facial recognition, and Dr. Fan partners with the Future of Work Institute and Google as a Co-PI of Ethics and Equity." },
-    { year: "2026", text: "Dr. Fan receives internal University of Waterloo funding for TRuST, with Nobel Laureate Donna Strickland." }
+    { year: "2025", text: "Dr. Fan becomes Co-Director of the TRuST Scholarly Network with Nobel Laureate Donna Strickland and joins UW’s Arts AI Task Force. The Lab partners with UW Engineering’s SEMI Lab for its [Case Study 2](research.html#theme-data) on facial recognition, and Dr. Fan partners with the Future of Work Institute and Google as a Co-PI of Ethics and Equity." },
+    { year: "2026", text: "Dr. Fan receives internal UW funding to launch “TRuST and Innovation” through the TRuST Network, part of the Lab’s [Case Study 4](research.html#theme-literacy)." }
   ],
   gallery: [],
   funders: [
