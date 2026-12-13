@@ -320,9 +320,11 @@
     setTitle("About");
     const A = D.about;
     const gallery = list(A.gallery);
+    const profiles = D.outputs.filter((o) => o.labProfile);
     return head("About us", A.lede) +
       (list(A.mission).length ? split("mission", "What we do", `<div class="prose">${paras(A.mission)}</div>`) : "") +
       (list(A.history).length ? split("history", "History", `<ol class="timeline">${A.history.map((h) => `<li><span class="year">${esc(h.year)}</span><span>${rich(h.text)}</span></li>`).join("")}</ol>`) : "") +
+      (profiles.length ? split("in-the-media", "The Lab in the media", `<ul class="plain-list arrow-list">${profiles.map((o) => `<li><p>${link(o.url, outputTitle(o))}</p>${o.venue ? `<p class="sub">${rich(o.venue)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (gallery.length ? wide("lab-life", "Lab life", `<ul class="grid g3">${gallery.map((g) => `<li class="card"><figure style="margin:0"><div class="img">${g.src ? `<img src="${esc(g.src)}" alt="${esc(g.alt)}">` : ""}</div><figcaption class="sub">${esc(g.caption)}</figcaption></figure></li>`).join("")}</ul>`) : "") +
       (list(A.funders).length ? split("funders", "Funders", `<ul class="plain-list arrow-list">${A.funders.map((f) => `<li><p>${link(f.url, esc(f.name))}</p>${f.detail ? `<p class="sub">${esc(f.detail)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (list(A.affiliations).length ? split("affiliations", "Affiliations", `<ul class="plain-list arrow-list">${A.affiliations.map((a) => `<li>${link(a.url, esc(a.name))}</li>`).join("")}</ul>`) : "") +
