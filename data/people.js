@@ -26,7 +26,8 @@ window.LAB = window.LAB || {};
   group is one of: "Director", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students",
   "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars", "Affiliated researchers".
   Affiliated researchers are listed by name and title only, linked to url if given; they get no page of their own.
-  A past member can also be listed under Affiliated researchers: add affiliated: { title: "…", url: "…" } to their entry.
+  A past member can also be listed under Affiliated researchers: add affiliated: { title: "…", url: "…", years: "…" } to their entry.
+  The years show on their page under “In the Lab” as “(affiliated researcher)”.
   Groups with nobody in them are hidden on the page.
   status is "current" or "alumni". People with status "alumni" are listed under “Past members”,
   in the order they appear in this file. For past members, "now" says where they went next.
@@ -197,7 +198,7 @@ LAB.people = [
   },
   {
     id: "cecilia-martin", name: "Cecilia A.W. Martin", status: "alumni",
-    affiliated: { title: "Master’s Student, Environment and Future Cities, University of Waterloo", url: "https://www.linkedin.com/in/cecilia-martin-/" },
+    affiliated: { title: "Master’s Student, Environment and Future Cities, University of Waterloo", url: "person.html?id=cecilia-martin", years: "2024–present" },
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Sociology and Legal Studies", years: "2022–2024",
     now: "",
     bio: [
@@ -205,7 +206,7 @@ LAB.people = [
       "While with the Lab as an undergraduate student in Sociology and Legal Studies, she co-presented research at Congress 2024 on the limits to accessing GPT’s data and design in the API economy."
     ],
     caseStudy: "Case Study 1",
-    interests: ["Large language models", "Access to AI systems", "Platform economies", "Future of work"], links: [], photo: ""
+    interests: ["Large language models", "Access to AI systems", "Platform economies", "Future of work"], links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/cecilia-martin-/" }], photo: ""
   },
   {
     id: "elliot-creager", name: "Dr. Elliot Creager", status: "current",
