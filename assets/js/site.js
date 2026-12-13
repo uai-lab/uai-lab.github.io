@@ -397,16 +397,16 @@
 
   pages.people = () => {
     setTitle("People");
-    const current = D.people.filter((p) => p.status !== "alumni" && p.group !== "Collaborators");
+    const current = D.people.filter((p) => p.status !== "alumni" && p.group !== "Affiliated researchers");
     const groups = GROUPS.map((g) => [g, current.filter((p) => p.group === g)]).filter(([, ps]) => ps.length);
-    const collaborators = D.people.filter((p) => p.group === "Collaborators" && p.status !== "alumni");
+    const affiliated = D.people.filter((p) => p.group === "Affiliated researchers" && p.status !== "alumni");
     const alumni = D.people.filter((p) => p.status === "alumni");
     const slug = (g) => "g-" + g.toLowerCase().replace(/[^a-z]+/g, "-");
     return head("People", "The researchers, students, and collaborators of the U&AI Lab, past and present.") +
       `<section class="wrap wide-sec" aria-labelledby="current-members"><h2 id="current-members" class="visually-hidden">Current members</h2>
         ${groups.map(([g, ps]) => `<section aria-labelledby="${slug(g)}"><h3 id="${slug(g)}" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">${esc(g)}</h3><ul class="grid g4">${ps.map((x) => personCard(x)).join("")}</ul></section>`).join("")}
       </section>` +
-      (collaborators.length ? wide("collaborators", "Collaborators", `<ul class="rows">${collaborators.map((p) => `<li><p class="k">${esc(p.years || "Collaborator")}</p><div><h3 class="t">${hasBio(p) ? `<a href="${personHref(p)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p class="sub">${esc(p.title)}</p></div></li>`).join("")}</ul>`) : "") +
+      (affiliated.length ? wide("affiliated", "Affiliated researchers", `<ul class="plain-list arrow-list">${affiliated.map((p) => `<li><p>${link(p.url, esc(p.name))}</p>${p.title ? `<p class="sub">${esc(p.title)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (alumni.length ? wide("past-members", "Past members", `<ul class="rows">${alumni.map((p) => `<li><p class="k">${esc(p.years || "Past member")}</p><div><h3 class="t">${hasBio(p) ? `<a href="${personHref(p)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p class="sub">${esc(p.title)}</p>${p.now ? `<p>Now: ${esc(p.now)}</p>` : ""}</div></li>`).join("")}</ul>`) : "");
   };
 
@@ -449,7 +449,7 @@
     const years = [...new Set(D.outputs.map((o) => o.year).filter(Boolean))].sort((a, b) => b - a);
     const groups = OUTPUT_GROUPS.filter((g, i) => D.outputs.some((o) => groupIndex(o.type) === i));
     const authors = outputAuthors();
-    return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus media coverage and interviews. Talks and presentations are a selection. Choose a type, author, case study, or project to see the list.") +
+    return head("Outputs", "Publications, research-creation, invited talks, conference presentations, posters, and workshops by Dr. Fan and Lab members, plus media coverage and interviews. Talks and presentations are a selection.") +
       `<section class="wrap wide-sec" aria-label="Outputs list">
         <form class="filters" id="output-filters" aria-label="Filter outputs">
           <div><label for="o-type">Type</label><select id="o-type"><option value="">Choose a type</option><option value="all">Show all</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
@@ -457,7 +457,7 @@
           <div><label for="o-cs">Case study</label><select id="o-cs"><option value="">All case studies</option>${D.themes.map((t) => `<option value="${esc(t.id)}">${esc(csName(t))}</option>`).join("")}</select></div>
           <div><label for="o-project">Project</label><select id="o-project"><option value="">All projects</option>${D.projects.map((p) => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("")}</select></div>
           <div><label for="o-author">Author</label><select id="o-author"><option value="">All authors</option>${authors.map((a) => `<option value="${esc(a.name)}">${esc(a.label || a.name)}</option>`).join("")}</select></div>
-          <div><label for="o-q">Title</label><input id="o-q" type="search" autocomplete="off"></div>
+          <div><label for="o-q">Search title or keywords</label><input id="o-q" type="search" autocomplete="off"></div>
         </form>
         <p class="result-count" id="output-count" role="status" aria-live="polite"></p>
         <div id="output-list"></div>
@@ -496,7 +496,7 @@
         (!f.cs.value || list(o.projects).some((id) => projects.has(id) && list(projects.get(id).themes).includes(f.cs.value))) &&
         (!f.project.value || list(o.projects).includes(f.project.value)) &&
         (!f.author.value || byAuthor(o, f.author.value)) &&
-        (!q || plain(o.title).toLowerCase().includes(q))
+        (!q || plain(`${o.title} ${o.venue || ""} ${o.label || ""}`).toLowerCase().includes(q))
       ).map((o, i) => [o, i]).sort((a, b) => groupIndex(a[0].type) - groupIndex(b[0].type) || a[1] - b[1]).map((x) => x[0]);
       const years = [...new Set(items.map((o) => o.year || "Undated"))].sort((a, b) => (b === "Undated" ? -1 : a === "Undated" ? 1 : b - a));
       out.innerHTML = items.length
@@ -621,7 +621,7 @@
 
   const MENU = [
     ["Research and projects", [["research.html", "Research and projects"], ["outputs.html", "Outputs"]]],
-    ["People", [["people.html", "People"], ["people.html#collaborators", "Collaborators"], ["people.html#past-members", "Past members"]].filter(([h]) => h !== "people.html#collaborators" || D.people.some((p) => p.group === "Collaborators" && p.status !== "alumni"))],
+    ["People", [["people.html", "People"], ["people.html#affiliated", "Affiliated researchers"], ["people.html#past-members", "Past members"]].filter(([h]) => h !== "people.html#affiliated" || D.people.some((p) => p.group === "Affiliated researchers" && p.status !== "alumni"))],
     ["Take part", [["news.html", "News and events"], ["resources.html", "Resources"], ["join.html", "Join us"]]],
     ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];
