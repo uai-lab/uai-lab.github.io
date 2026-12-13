@@ -14,6 +14,7 @@
   - partners can be plain names, or { name, url } to link to the partner’s website.
   - hidden: true keeps a draft project in this file but off the site (no page, card, search result, or link).
     Hidden now: Youth AI literacy toolkit (ai-image-literacy) and PRRISM (prrism). Delete a hidden line to publish it.
+  - fullTitle (optional) is a longer name shown in the Outputs page’s Project menu, when the short title isn’t clear on its own.
   - To add a project image, put it in assets/img/ and set image: "assets/img/filename.jpg".
 */
 
@@ -66,6 +67,7 @@ LAB.projects = [
   {
     id: "hands-in-the-stack",
     title: "*Hands in the Stack*",
+    fullTitle: "*Hands in the Stack: A VR Journey through AI’s Hardware Supply Chain*",
     caseStudies: ["hardware"],
     status: "ongoing",
     years: "2024–present",
