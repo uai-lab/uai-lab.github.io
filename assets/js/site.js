@@ -71,6 +71,10 @@
     if ((m = u.match(/^https:\/\/echo360\.ca\/media\/([\w-]+)\/public/))) return { src: `https://echo360.ca/media/${m[1]}/public`, host: "Echo360", h: "video" };
     return null;
   };
+  /* The “Play here” box for a recording, or "" if its site has no embeddable player. */
+  const playerHtml = (url, title) => { const pl = playerFor(url); return pl ? `<div class="player player-${pl.h}" data-src="${esc(pl.src)}" data-title="${esc(plain(title))}"><button type="button" class="play-btn"><span aria-hidden="true">▶</span> Play here<span class="visually-hidden">: ${esc(plain(title))}</span></button><p class="player-note">Loads the ${esc(pl.host)} player, which may set cookies.</p></div>` : ""; };
+  /* A link to an outside site: opens in a new tab, followed by a ↗ that is not part of the link. */
+  const extLink = (url, label, title) => `<a class="inline-link" href="${esc(url)}" target="_blank" rel="noopener">${label}<span class="visually-hidden">: ${esc(plain(title))} (opens in a new tab)</span></a><span class="ext-mark" aria-hidden="true"> ↗</span>`;
   const plain = (v) => String(v == null ? "" : v).replace(LINK, "$1").replace(ITAL, "$1");
   /* The same text with links removed but *italics* kept (italicize() below shows them). */
   const unlink = (v) => String(v == null ? "" : v).replace(LINK, "$1");
@@ -247,7 +251,8 @@
       <p class="k">${esc(o.label || OUTPUT_TYPES[o.type] || o.type)}</p>
       <div>
         <p class="cite-line">${list(o.authors).length ? `${authorsHtml(o.authors)}${o.year ? ` (${esc(o.year)})` : ""}. ` : ""}${outputTitle(o)}${o.venue ? ` ${rich(o.venue)}${stop(o.venue)}` : ""}</p>
-        ${o.url || where ? `<p class="sub">${o.url ? `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(unlink(o.title))}</span></a>` : ""}${o.url && where ? " &nbsp; " : ""}${where}</p>` : ""}
+        ${o.url ? playerHtml(o.url, o.title) : ""}
+        ${o.url || where ? `<p class="sub">${o.url ? (/^https?:/.test(o.url) ? extLink(o.url, "View", o.title) : `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(unlink(o.title))}</span></a>`) : ""}${o.url && where ? " &nbsp; " : ""}${where}</p>` : ""}
       </div>
     </li>`;
   };
@@ -547,11 +552,10 @@
     const R = D.resources;
     const resRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h3 class="t">${r.url ? (/\.pdf$/i.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}<span class="visually-hidden"> (opens in a new tab)</span></a> <span class="file-tag">PDF</span>` : `<a href="${esc(r.url)}">${esc(r.title)}</a>`) : esc(r.title)}</h3><p>${rich(r.description)}</p>${r.license ? `<p class="sub">${esc(r.license)}</p>` : ""}</div></li>`;
     const recs = list(R.recordings);
-    /* Links to outside recordings open in a new tab, marked with ↗. */
-    const ext = (url, label, title) => `<a class="inline-link" href="${esc(url)}" target="_blank" rel="noopener">${label}<span class="visually-hidden">: ${esc(plain(title))} (opens in a new tab)</span></a><span class="ext-mark" aria-hidden="true"> ↗</span>`;
+    const ext = extLink;
     const recRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h4 class="t">${esc(r.title)}</h4>
       ${r.venue ? `<p class="prose">${rich(r.venue)}</p>` : ""}
-      ${(() => { const pl = playerFor(r.url); return pl ? `<div class="player player-${pl.h}" data-src="${esc(pl.src)}" data-title="${esc(plain(r.title))}"><button type="button" class="play-btn"><span aria-hidden="true">▶</span> Play here<span class="visually-hidden">: ${esc(plain(r.title))}</span></button><p class="player-note">Loads the ${esc(pl.host)} player, which may set cookies.</p></div>` : ""; })()}
+      ${playerHtml(r.url, r.title)}
       <p class="sub">${r.url ? ext(r.url, r.kind === "audio" ? "Listen" : "Watch", r.title) : ""}${r.transcript ? ` &nbsp; ${ext(r.transcript, "Read the transcript", r.title)}` : ""}${list(r.more).map((m) => ` &nbsp; ${ext(m.url, esc(m.label), r.title)}`).join("")}</p></div></li>`;
     return head("Resources", "Tools, methods, teaching materials, and recordings of talks and interviews for teachers, students, and community groups.") +
       (list(R.tools).length ? wide("tools", "Tools and methods", `<ul class="rows">${R.tools.map(resRow).join("")}</ul>`) : "") +
