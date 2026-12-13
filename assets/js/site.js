@@ -243,10 +243,12 @@
     if (style === "plain") return `${emph(o.title)}${stop(o.title)}`;
     return `<cite>${emph(o.title)}</cite>${stop(o.title)}`;
   };
-  const outputRow = (o) => {
+  /* skip: the id of the project whose page shows the row, so the row doesn’t link back to it. */
+  const outputRow = (o, skip) => {
     const projs = list(o.projects).map((id) => projects.get(id)).filter(Boolean);
     const cs = list(o.caseStudies).map((id) => caseStudyMap.get(id)).filter(Boolean);
-    const where = projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : cs.length ? `${cs.map((t) => `<a class="inline-link" href="research.html#case-study-${esc(t.id)}">${esc(csName(t))}</a>`).join(", ")}` : "";
+    const shown = projs.filter((p) => p.id !== skip);
+    const where = shown.length ? `Project: ${shown.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : !projs.length && cs.length ? `${cs.map((t) => `<a class="inline-link" href="research.html#case-study-${esc(t.id)}">${esc(csName(t))}</a>`).join(", ")}` : "";
     return `<li>
       <p class="k">${esc(o.label || OUTPUT_TYPES[o.type] || o.type)}</p>
       <div>
@@ -410,8 +412,8 @@
         <div class="prose">${list(p.description).length ? paras(p.description) : `<p>${esc(p.summary)}</p>`}</div>
       </div></section>
       ${team.length ? wide("team", "Team", `<ul class="grid g4">${team.join("")}</ul>`, true) : ""}
-      ${outs.length <= 5 && outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.map(outputRow).join("")}</ul>`, true) : ""}
-      ${outs.length > 5 ? wide("outputs", "Selected outputs", `<ul class="rows">${highlights(outs, 5).map(outputRow).join("")}</ul><p class="more-link">${arrow(`outputs.html?project=${encodeURIComponent(p.id)}`, `See all ${outs.length} outputs from this project`)}</p>`, true) : ""}
+      ${outs.length <= 5 && outs.length ? wide("outputs", "Outputs", `<ul class="rows">${outs.map((o) => outputRow(o, p.id)).join("")}</ul>`, true) : ""}
+      ${outs.length > 5 ? wide("outputs", "Selected outputs", `<ul class="rows">${highlights(outs, 5).map((o) => outputRow(o, p.id)).join("")}</ul><p class="more-link">${arrow(`outputs.html?project=${encodeURIComponent(p.id)}`, `See all ${outs.length} outputs from this project`)}</p>`, true) : ""}
     </article>`;
   };
 
