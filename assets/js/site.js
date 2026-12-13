@@ -123,6 +123,8 @@
   const caseStudyMap = new Map(D.caseStudies.map((t) => [t.id, t]));
   /* "Case Study 1: Title" when the case study has a number. */
   const csName = (t) => (t.number ? `Case Study ${t.number}: ${t.title}` : t.title);
+  /* Menus use the descriptive subtitle: “Case Study 3: AI hardware and the environment”. */
+  const csLong = (t) => (t.number ? `Case Study ${t.number}: ${plain(t.subtitle || t.title)}` : plain(t.subtitle || t.title));
   const personByName = new Map(D.people.map((p) => [bare(p.name), p]));
 
   const personHref = (p) => `person.html?id=${encodeURIComponent(p.id)}`;
@@ -364,7 +366,7 @@
     }).join("");
     const filters = `
       <form class="filters" id="project-filters" aria-label="Filter projects">
-        <div><label for="f-case-study">Case study</label><select id="f-case-study"><option value="">All case studies</option>${D.caseStudies.map((t) => `<option value="${esc(t.id)}">${esc(csName(t))}</option>`).join("")}</select></div>
+        <div><label for="f-case-study">Case study</label><select id="f-case-study"><option value="">All case studies</option>${D.caseStudies.map((t) => `<option value="${esc(t.id)}">${esc(csLong(t))}</option>`).join("")}</select></div>
         <div><label for="f-status">Status</label><select id="f-status"><option value="">All</option>${Object.entries(STATUS).filter(([k]) => D.projects.some((p) => p.status === k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
       </form>
       <p class="result-count" id="project-count" role="status" aria-live="polite"></p>
@@ -478,7 +480,7 @@
         <form class="filters" id="output-filters" aria-label="Filter outputs">
           <div><label for="o-type">Type</label><select id="o-type"><option value="">Choose a type</option><option value="all">Show all</option>${groups.map((g) => `<option value="${g[0]}">${esc(g[1])}</option>`).join("")}</select></div>
           <div><label for="o-year">Year</label><select id="o-year"><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join("")}</select></div>
-          <div><label for="o-cs">Case study</label><select id="o-cs"><option value="">All case studies</option>${D.caseStudies.map((t) => `<option value="${esc(t.id)}">${esc(csName(t))}</option>`).join("")}</select></div>
+          <div><label for="o-cs">Case study</label><select id="o-cs"><option value="">All case studies</option>${D.caseStudies.map((t) => `<option value="${esc(t.id)}">${esc(csLong(t))}</option>`).join("")}</select></div>
           <div><label for="o-project">Project</label><select id="o-project"><option value="">All projects</option>${D.projects.map((p) => `<option value="${esc(p.id)}">${esc(plain(p.fullTitle || p.title))}</option>`).join("")}</select></div>
           <div><label for="o-author">Author</label><select id="o-author"><option value="">All authors</option>${authors.map((a) => `<option value="${esc(a.name)}">${esc(a.label || a.name)}</option>`).join("")}</select></div>
           <div><label for="o-q">Search title or keywords</label><input id="o-q" type="search" autocomplete="off"></div>
