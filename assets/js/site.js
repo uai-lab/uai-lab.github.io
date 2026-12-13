@@ -321,7 +321,7 @@
     const A = D.about;
     const gallery = list(A.gallery);
     const profiles = D.outputs.filter((o) => o.labProfile);
-    return head("About us", A.lede) +
+    return head("About", A.lede) +
       (list(A.mission).length ? split("mission", "What we do", `<div class="prose">${paras(A.mission)}</div>`) : "") +
       (list(A.history).length ? split("history", "History", `<ol class="timeline">${A.history.map((h) => `<li><span class="year">${esc(h.year)}</span><span>${rich(h.text)}</span></li>`).join("")}</ol>`) : "") +
       (profiles.length ? split("in-the-media", "The Lab in the media", `<ul class="plain-list arrow-list">${profiles.map((o) => `<li><p>${link(o.url, outputTitle(o))}</p>${o.venue ? `<p class="sub">${rich(o.venue)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
@@ -627,7 +627,7 @@
     ["Research and projects", [["research.html", "Research and projects"], ["outputs.html", "Outputs"]]],
     ["People", [["people.html", "People"], ["people.html#affiliated", "Affiliated researchers"], ["people.html#past-members", "Past members"]].filter(([h]) => h !== "people.html#affiliated" || D.people.some((p) => p.affiliated) || D.people.some((p) => p.group === "Affiliated researchers" && p.status !== "alumni"))],
     ["Take part", [["news.html", "News and events"], ["resources.html", "Resources"], ["join.html", "Join us"]]],
-    ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
+    ["The Lab", [["about.html", "About"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];
   /* The footer's "Explore" list, in this order. */
   const FOOTER_LINKS = [["about.html", "About"], ["people.html", "People"], ["research.html", "Research and projects"], ["outputs.html", "Outputs"], ["resources.html", "Resources"], ["news.html", "News and events"], ["join.html", "Join us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]];
