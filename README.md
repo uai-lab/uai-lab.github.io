@@ -50,7 +50,7 @@ Then go to http://localhost:8000.
 
 - Hosted by GitHub Pages from the `main` branch, root folder (`Settings → Pages`).
 - `.nojekyll` tells GitHub to serve the files as-is.
-- The site uses no cookies, tracking, analytics, or third-party scripts. A Content-Security-Policy tag in each page only allows the site's own files to load. If you ever need an outside resource (for example an embedded video), the policy in every `.html` file must be updated.
+- The site uses no cookies, tracking, analytics, or third-party scripts. A Content-Security-Policy tag in each page only allows the site's own files to load. The one exception is click-to-load players on the Resources page: YouTube (no-cookie), Vimeo (do-not-track), Spotify, SoundCloud, and Echo360 players load only after a visitor selects “Play here”. Their hosts are listed in `frame-src` in every `.html` file; to add another player host, update that list in every file and in `playerFor()` in `assets/js/site.js`.
 
 ## Accessibility
 

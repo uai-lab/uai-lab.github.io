@@ -30,6 +30,8 @@ LAB.resources = {
     Talks and interviews: recordings of Lab talks, panels, and interviews, grouped by case study.
     caseStudy is one of: software (Case Study 1), data (2), hardware (3), literacy (4).
     kind is "audio" (shows “Listen”) or "video" (shows “Watch”). transcript is an optional second link.
+    Links from YouTube, Vimeo, Spotify, SoundCloud, and Echo360 also get a “Play here” button that loads the player on the page;
+    other sites (such as PIRSA) open as links only.
   */
   recordings: [
     { title: "AI and Human-Centered Design", type: "Interview", kind: "video", year: "2026", caseStudy: "software", venue: "Ontario Council of University Libraries, Beyond the Algorithm Reading Club, 25 March 2026.", url: "https://ocul.on.ca/may-2026-ai-ethics-reading-club-human-centered-design" },
@@ -38,6 +40,7 @@ LAB.resources = {
     { title: "How worried should we be about ChatGPT?", type: "Podcast interview", kind: "audio", year: "2023", caseStudy: "software", venue: "*Big Thinking* podcast, Federation for the Humanities and Social Sciences, 19 April 2023.", url: "https://www.federationhss.ca/en/how-worried-should-we-be-about-chatgpt" },
     { title: "E.Q. vs. I.Q.: Testing Gendered Artificial Intelligence in Apple’s Siri", type: "Speaker series lecture", kind: "video", year: "2023", caseStudy: "software", venue: "Sherman Centre for Digital Scholarship, McMaster University, Canada, 21 March 2023.", url: "https://echo360.ca/media/0cb01c76-d32d-436a-99a2-762746722966/public" },
     { title: "Unseen Hands: On the Gendered Design of Virtual Assistants and the Limits of Creative AI", type: "Keynote", kind: "video", year: "2021", caseStudy: "software", venue: "2021 Meeting of the Electronic Literature Organization, University of Bergen, Norway, and Aarhus University, Denmark, 26 May 2021.", url: "https://vimeo.com/555311411" },
+    { title: "Establishing/Regaining Trust Through Science Communication", type: "Panel", kind: "video", year: "2026", caseStudy: "literacy", venue: "Sci Comm Collider, Perimeter Institute for Theoretical Physics, Waterloo, Canada, 21 October 2026.", url: "https://pirsa.org/26100118" },
     { title: "Trust Issues: Science, Skepticism, & Showing Up", type: "Panel", kind: "video", year: "2025", caseStudy: "literacy", venue: "Royal Canadian Institute for Science and the Gairdner Foundation, 9 October 2025.", url: "https://www.youtube.com/watch?v=H7-NrDum03M" },
     { title: "AI: Friend or Foe? Dr. Lai-Tze Fan (U Waterloo) versus Dr. Makhan Virdi (NASA)", type: "Debate", kind: "video", year: "2024", caseStudy: "literacy", venue: "Inaugural Groarke Debate, Trent University, Canada, 10 October 2024.", url: "https://www.youtube.com/watch?v=uZ_7qeOaqow" },
     { title: "Artificial Intelligence: Should it be Trusted?", type: "Panel", kind: "video", year: "2024", caseStudy: "literacy", venue: "TRuST Scholarly Network Lecture Series, University of Waterloo, at the Perimeter Institute, Waterloo, Canada, 17 January 2024.", url: "https://www.youtube.com/watch?v=NXZnX5k2m3A" },

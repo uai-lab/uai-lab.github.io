@@ -18,7 +18,7 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 
 1. **Privacy.** Never add personal contact details (personal emails, phone numbers, home addresses), student numbers, grades, unpublished grant text, or internal documents. Only list a person on the site if they have agreed to be listed. Do not commit files from grant applications, HR, or ethics files.
 2. **No secrets.** Never commit API keys, tokens, passwords, or `.env` files. This repo is public.
-3. **No tracking.** No analytics, cookies, trackers, tracking pixels, or third-party scripts, fonts, or CDNs. The site promises this on every page.
+3. **No tracking.** No analytics, cookies, trackers, tracking pixels, or third-party scripts, fonts, or CDNs. The site promises this on every page. The only exception, approved by the maintainer, is click-to-load audio and video players on the Resources page: they load only after a visitor selects “Play here”, and their hosts are the only ones listed in `frame-src`.
 4. **Content-Security-Policy.** Every `.html` file has a CSP `<meta>` tag that only allows the site's own files. Do not weaken it, and do not add inline `<script>` blocks or `on…=` event handlers. If an outside resource is truly needed, ask a maintainer first and update the policy in every `.html` file.
 5. **Escape all content.** In `site.js`, wrap every value from the `data/` files or the URL in `esc()` before inserting it into HTML.
 6. **Accessibility (WCAG 2.1 AA).** Keep one `h1` per page, semantic landmarks, visible focus, and keyboard operation. Every meaningful image needs `alt` text; decorative images use `alt=""`. Keep contrast at AA in light and dark mode. Respect reduced motion.

@@ -329,3 +329,13 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 /* Case study headings inside Resources > Talks and interviews. */
 .res-group { font-family: var(--display); font-weight: 500; font-size: 1.35rem; letter-spacing: -0.01em; margin: 2rem 0 0.25rem; }
 .res-group:first-child { margin-top: 0; }
+
+/* Click-to-load players (Resources > Talks and interviews). */
+.player { margin-top: 0.9rem; max-width: 40rem; }
+.player:not(.is-loaded) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.9rem 1rem; background: var(--pale); border-radius: 6px; }
+.play-btn { font: inherit; font-weight: 700; min-height: 2.75rem; padding: 0.45rem 1.1rem; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; }
+.play-btn:hover { opacity: 0.85; }
+.player-note { margin: 0; font-size: 0.85rem; color: var(--grey); }
+.player iframe { display: block; width: 100%; border: 0; border-radius: 6px; background: var(--pale); }
+.player-video iframe { aspect-ratio: 16 / 9; height: auto; }
+.player-audio iframe { height: 160px; }

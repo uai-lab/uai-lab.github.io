@@ -59,6 +59,18 @@
   /* Text with *italics* (MLA: titles of books, journals, and newspapers) and [text](https://...) links. */
   const rich = (v) => esc(v).replace(LINK, (m, t, u) => (/\.pdf$/.test(u) ? `<a class="inline-link" href="${u}" target="_blank" rel="noopener">${t}<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>` : `<a class="inline-link" href="${u}">${t}</a>`)).replace(ITAL, "<em>$1</em>");
   /* The same text with the markup removed, for search and short previews. */
+  /* Click-to-load players: turns a recording's url into an embeddable player address, or null if the site has none.
+     The players load only when a visitor clicks “Play here”. Each host must also be listed in frame-src in every .html file. */
+  const playerFor = (url) => {
+    const u = String(url || ""); let m;
+    if ((m = u.match(/youtube\.com\/watch\?v=([\w-]{6,})/) || u.match(/youtu\.be\/([\w-]{6,})/))) return { src: `https://www.youtube-nocookie.com/embed/${m[1]}`, host: "YouTube", h: "video" };
+    if ((m = u.match(/vimeo\.com\/(\d+)/))) return { src: `https://player.vimeo.com/video/${m[1]}?dnt=1`, host: "Vimeo", h: "video" };
+    if ((m = u.match(/open\.spotify\.com\/episode\/(\w+)/))) return { src: `https://open.spotify.com/embed/episode/${m[1]}`, host: "Spotify", h: "audio" };
+    if ((m = u.match(/creators\.spotify\.com\/pod\/profile\/([\w-]+)\/episodes\/([\w-]+)/))) return { src: `https://creators.spotify.com/pod/profile/${m[1]}/embed/episodes/${m[2]}`, host: "Spotify", h: "audio" };
+    if (/^https:\/\/soundcloud\.com\//.test(u)) return { src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(u)}&visual=false`, host: "SoundCloud", h: "audio" };
+    if ((m = u.match(/^https:\/\/echo360\.ca\/media\/([\w-]+)\/public/))) return { src: `https://echo360.ca/media/${m[1]}/public`, host: "Echo360", h: "video" };
+    return null;
+  };
   const plain = (v) => String(v == null ? "" : v).replace(LINK, "$1").replace(ITAL, "$1");
   /* The same text with links removed but *italics* kept (italicize() below shows them). */
   const unlink = (v) => String(v == null ? "" : v).replace(LINK, "$1");
@@ -537,6 +549,7 @@
     const recs = list(R.recordings);
     const recRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h4 class="t">${esc(r.title)}</h4>
       ${r.venue ? `<p class="prose">${rich(r.venue)}</p>` : ""}
+      ${(() => { const pl = playerFor(r.url); return pl ? `<div class="player player-${pl.h}" data-src="${esc(pl.src)}" data-title="${esc(plain(r.title))}"><button type="button" class="play-btn"><span aria-hidden="true">▶</span> Play here<span class="visually-hidden">: ${esc(plain(r.title))}</span></button><p class="player-note">Loads the ${esc(pl.host)} player, which may set cookies.</p></div>` : ""; })()}
       <p class="sub">${r.url ? `<a class="inline-link" href="${esc(r.url)}">${r.kind === "audio" ? "Listen" : "Watch"}<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}${r.transcript ? ` &nbsp; <a class="inline-link" href="${esc(r.transcript)}">Read the transcript<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}</p></div></li>`;
     return head("Resources", "Tools, methods, teaching materials, and recordings of talks and interviews for teachers, students, and community groups.") +
       (list(R.tools).length ? wide("tools", "Tools and methods", `<ul class="rows">${R.tools.map(resRow).join("")}</ul>`) : "") +
@@ -576,7 +589,7 @@
   pages.accessibility = () => {
     setTitle("Accessibility");
     return head("Accessibility", "We want everyone to be able to use this website.") +
-      split("standard", "Our approach", `<div class="prose"><p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. It works with keyboards and screen readers, respects your device’s reduced-motion setting, and keeps text readable when you zoom to 200 percent or more.</p><p>It also has a dark mode. If your device or browser is set to dark mode, the site switches to light text on a dark background automatically, with the same level AA colour contrast as the light version.</p><p>Images on this site are decorative placeholders unless they have a text description.</p></div>`) +
+      split("standard", "Our approach", `<div class="prose"><p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. It works with keyboards and screen readers, respects your device’s reduced-motion setting, and keeps text readable when you zoom to 200 percent or more.</p><p>It also has a dark mode. If your device or browser is set to dark mode, the site switches to light text on a dark background automatically, with the same level AA colour contrast as the light version.</p><p>Images on this site are decorative placeholders unless they have a text description.</p><p>This site does not use cookies, tracking, or analytics. Some recordings on the Resources page can play on the page, using players from YouTube, Vimeo, Spotify, SoundCloud, or Echo360. These players load only after you select “Play here”, and those services may then set their own cookies. Every recording also has a link to watch or listen on the original site.</p></div>`) +
       split("report", "Report a problem", `<p class="prose">If something on this site is hard to use, or you need content in another format, ${S.email ? `email ${mail} and tell us the page and what went wrong.` : "please contact the Lab."}</p>`);
   };
 
@@ -730,3 +743,20 @@
     if (target) target.scrollIntoView();
   }
 })();
+
+/* Click-to-load players on Resources: the outside player is added only after a click. */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest && e.target.closest(".play-btn");
+  if (!btn) return;
+  const box = btn.closest(".player");
+  const f = document.createElement("iframe");
+  f.src = box.dataset.src;
+  f.title = `Player: ${box.dataset.title}`;
+  f.loading = "lazy";
+  f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  box.replaceChildren(f);
+  box.classList.add("is-loaded");
+  f.focus();
+});

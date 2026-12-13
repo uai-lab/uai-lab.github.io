@@ -30,5 +30,5 @@ LAB.site = {
   copyrightHolder: "U&AI Lab",
   contentLicense: { name: "", url: "" },
   accessNote: "",
-  privacyNote: "This site does not use cookies, tracking, or analytics."
+  privacyNote: "This site does not use cookies, tracking, or analytics. Outside video and audio players load only if you choose to play them."
 };
