@@ -229,11 +229,13 @@
   };
   const outputRow = (o) => {
     const projs = list(o.projects).map((id) => projects.get(id)).filter(Boolean);
+    const cs = list(o.caseStudies).map((id) => themes.get(id)).filter(Boolean);
+    const where = projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : cs.length ? `${cs.map((t) => `<a class="inline-link" href="research.html#theme-${esc(t.id)}">${esc(csName(t))}</a>`).join(", ")}` : "";
     return `<li>
       <p class="k">${esc(o.label || OUTPUT_TYPES[o.type] || o.type)}</p>
       <div>
         <p class="cite-line">${list(o.authors).length ? `${authorsHtml(o.authors)}${o.year ? ` (${esc(o.year)})` : ""}. ` : ""}${outputTitle(o)}${o.venue ? ` ${rich(o.venue)}${stop(o.venue)}` : ""}</p>
-        ${o.url || projs.length ? `<p class="sub">${o.url ? `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(unlink(o.title))}</span></a>` : ""}${o.url && projs.length ? " &nbsp; " : ""}${projs.length ? `Project: ${projs.map((p) => `<a class="inline-link" href="${projectHref(p)}">${esc(p.title)}</a>`).join(", ")}` : ""}</p>` : ""}
+        ${o.url || where ? `<p class="sub">${o.url ? `<a class="inline-link" href="${esc(o.url)}">View<span class="visually-hidden">: ${esc(unlink(o.title))}</span></a>` : ""}${o.url && where ? " &nbsp; " : ""}${where}</p>` : ""}
       </div>
     </li>`;
   };
@@ -492,7 +494,7 @@
       const items = D.outputs.filter((o) =>
         (!f.type.value || f.type.value === "all" || OUTPUT_GROUPS.some((g) => g[0] === f.type.value && g[2].includes(o.type))) &&
         (!f.year.value || String(o.year) === f.year.value) &&
-        (!f.cs.value || list(o.projects).some((id) => projects.has(id) && list(projects.get(id).themes).includes(f.cs.value))) &&
+        (!f.cs.value || list(o.caseStudies).includes(f.cs.value) || list(o.projects).some((id) => projects.has(id) && list(projects.get(id).themes).includes(f.cs.value))) &&
         (!f.project.value || list(o.projects).includes(f.project.value)) &&
         (!f.author.value || byAuthor(o, f.author.value)) &&
         (!q || plain(`${o.title} ${o.venue || ""} ${o.label || ""}`).toLowerCase().includes(q))

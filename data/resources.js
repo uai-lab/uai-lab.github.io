@@ -19,7 +19,6 @@ LAB.resources = {
     { title: "Critical discourse analysis template", type: "Method", description: "A reusable template for examining how facial recognition companies represent their own ethical data practices.", url: "", license: "" }
   ],
   teaching: [
-    { title: "Teaching resources for creative digital models", type: "Repository", description: "A repository of teaching resources, forthcoming in the open-access collection *EnTwine* (November 2026).", url: "", license: "" },
     { title: "Youth AI literacy toolkit", hidden: true /* DRAFT: delete to publish */, type: "Toolkit (early development)", description: "A free, bilingual toolkit for reading AI-synthesized images critically.", url: "", license: "" }
   ]
 };

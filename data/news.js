@@ -13,7 +13,7 @@
     endDate: "YYYY-MM-DD". A month-only date ("2027-06") stays upcoming until that month ends.
   - "project" can be a project id from research.js to link the item to that project.
   - "url" links the item’s title. To link words inside the body, write [the words](https://...).
-  - Italicize titles of books, journals, newspapers, and dissertations (MLA) with asterisks: *EnTwine*.
+  - Italicize titles of books, journals, newspapers, and dissertations (MLA) with asterisks: *Globe and Mail*.
     Articles, chapters, and conference papers go in “curly quotes” instead.
 */
 
@@ -26,7 +26,6 @@ LAB.news = [
   { kind: "event", date: "2027-01-19", title: "Lecture: “How AI Disproportionately Affects Women”", time: "", location: "Virtual talk", body: "Dr. Fan speaks to the Canadian Federation of University Women.", url: "", project: "unseen-hands" },
   { kind: "event", date: "2027-01-07", endDate: "2027-01-11", title: "Conference paper: “Beyond Ethics: Redefining the Arts within the AI Boom” at IAFOR", time: "", location: "Honolulu, Hawaii", body: "Dr. Fan, Dr. Jin Sol Kim, and Dr. Leah Govia of the Arts AI Task Force present at IAFOR’s International Conference on Arts & Humanities.", url: "", project: "arts-ai-taskforce" },
   { kind: "event", date: "2027-04", title: "Responsible AI symposium", time: "", location: "", body: "Dr. Fan co-organizes a symposium on responsible AI with the Arts AI Task Force and the Waterloo.AI Institute.", url: "", project: "arts-ai-taskforce" },
-  { kind: "news", date: "2026-11", title: "*EnTwine* is published", time: "", location: "", body: "*EnTwine: A Critical and Creative Companion to Teaching with Twine*, co-edited by Emily Christina Murphy and Dr. Fan, is published open access by Amherst College Press and Fulcrum.", url: "https://www.fulcrum.org/concern/monographs/gh93h2880" },
   { kind: "event", date: "2026-10", title: "The Lab presents its research and *Hands in the Stack* at 4S", time: "", location: "Toronto", body: "At the 2026 meeting of the Society for Social Studies of Science (4S), Dr. Jin Sol Kim, Alisha Anat, Caroline Huang, Deacon Sham, Dr. Elliot Creager, and Dr. Fan present “From RAGs to Informational Riches,” on using a context-based LLM to inform policymaking for facial recognition systems. At the conference’s “Making and Doing” event, Caroline Huang and Haotian Mo demonstrate the VR game *Hands in the Stack*.", url: "", project: "responsible-frt" },
   { kind: "news", date: "2026-09-16", title: "Dr. Fan in the *Globe and Mail*’s “A Skeptic’s Guide to AI”", time: "", location: "", body: "Dr. Fan is featured in the *Globe and Mail*’s guide to thinking critically about artificial intelligence.", url: "https://www.theglobeandmail.com/life/article-a-skeptics-guide-to-ai-artificial-intelligence/", project: "trust" },
   { kind: "news", date: "2026", title: "Dr. Jin Sol Kim joins the Arts AI Task Force", time: "", location: "", body: "Dr. Kim joins Dr. Fan on the Arts AI Task Force, which shapes the Faculty’s plans for AI research and curricula.", url: "", project: "arts-ai-taskforce" },
