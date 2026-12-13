@@ -270,21 +270,25 @@
 
   pages.home = () => {
     setTitle("");
-    const ongoing = D.projects.filter((p) => p.status !== "completed").sort((a, b) => (b.featured === true) - (a.featured === true)).slice(0, 2);
     const upcoming = D.news.filter(isUpcoming).sort((a, b) => parseDate(a.date) - parseDate(b.date));
     const soon = upcoming[0];
     const later = upcoming.slice(1);
     const latest = D.news.filter((n) => !isUpcoming(n)).sort(byDateDesc).slice(0, 4);
-    const more = D.projects.filter((p) => !ongoing.includes(p)).slice(0, 4);
     return `
     <section class="wrap intro" aria-labelledby="intro-title">
       <h1 id="intro-title"><span class="visually-hidden">${esc(S.name)}. </span>${emph(S.tagline)}</h1>
       <p>${esc(S.intro)}</p>
     </section>
-    ${ongoing.length ? `<section class="wrap sec" aria-labelledby="s-ongoing">
-      <h2 class="sec-title" id="s-ongoing">Current work</h2>
-      <ul class="grid g2">${ongoing.map(projectCard).join("")}</ul>
-      ${arrow("research.html#projects", "All projects")}
+    ${D.themes.length ? `<section class="wrap sec" aria-labelledby="s-research">
+      <h2 class="sec-title" id="s-research">Our research</h2>
+      <ul class="grid g4">${D.themes.map((t) => `
+        <li class="card"><a href="research.html#theme-${esc(t.id)}">
+          <div class="img">${visual("", "cs-" + t.id)}</div>
+          ${t.number ? `<p class="when">Case Study ${esc(t.number)}</p>` : ""}
+          <h3 class="t">${esc(t.title)}</h3>
+          ${t.subtitle ? `<p class="sub"><strong>${esc(t.subtitle)}</strong></p>` : ""}
+        </a></li>`).join("")}</ul>
+      ${arrow("research.html", "All research and projects")}
     </section>` : ""}
     ${soon ? `<section class="wrap sec" aria-labelledby="s-soon"><div class="soon">
       <h2 id="s-soon">Coming soon</h2>
@@ -303,16 +307,11 @@
     ${D.outputs.length ? `<section class="wrap sec" aria-labelledby="s-outputs"><div class="promo">
       <div>
         <h2 class="sec-title" id="s-outputs">Our outputs</h2>
-        <p>Articles, books, games, installations, and tools from the Lab.</p>
+        <p>Publications, research-creation, invited talks, conference presentations, posters and demos, workshops, and media coverage and interviews from the Lab.</p>
         ${arrow("outputs.html", "Browse all outputs")}
       </div>
       <div class="img">${art("outputs-archive-promo")}</div>
-    </div></section>` : ""}
-    ${more.length ? `<section class="wrap sec" aria-labelledby="s-projects">
-      <h2 class="sec-title" id="s-projects">Projects</h2>
-      <ul class="grid g4">${more.map(projectCard).join("")}</ul>
-      ${arrow("research.html#projects", "All projects")}
-    </section>` : ""}`;
+    </div></section>` : ""}`;
   };
 
   pages.about = () => {
