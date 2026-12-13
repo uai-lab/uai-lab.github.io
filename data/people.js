@@ -12,6 +12,8 @@
   - A person gets their own page only when they have a bio.
   - showOutputs: false hides the Outputs list on that person’s page (used for Dr. Fan, whose list is too long).
   - showProjects: false hides the person’s projects on their page (used for Dr. Fan, who is on every project).
+  - labLine replaces the “In the Lab” years on a person’s page with a sentence, such as “Founded the Lab in 2023”.
+  - On a person’s page, a title with several roles separated by “; ” shows one role per line.
   - caseStudy names the Lab case study the person works on. It shows on their page once filled in.
   - supervision names a postdoc’s or student’s supervisors, if other than (or in addition to) Dr. Fan.
   - pronunciation (optional) is a link to a name-pronunciation page, shown under the person’s name.
@@ -32,6 +34,7 @@ window.LAB = window.LAB || {};
 LAB.people = [
   {
     id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", status: "current", showOutputs: false, showProjects: false,
+    labLine: "Founded the Lab in 2023",
     pronunciation: "https://www.name-coach.com/lai-tze-fan",
     group: "Director and Founder", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor", years: "2023–present",
     bio: [

@@ -444,8 +444,8 @@
     const outs = D.outputs.filter((o) => list(o.authors).some((a) => bare(a).startsWith(bare(p.name)) || sameName(a, p.name))).sort((a, b) => (b.year || 0) - (a.year || 0));
     const authorKey = (list(D.outputAuthors).find((a) => a && sameName(a.name, p.name)) || { name: bare(p.name) }).name;
     const facts = [
-      ["Role", esc(p.title)],
-      ["In the Lab", esc(p.years) + (p.status === "alumni" && p.years ? " (past member)" : "")],
+      ["Role", String(p.title || "").includes("; ") ? p.title.split("; ").map(esc).join("<br>") : esc(p.title)],
+      [p.labLine ? '<span class="visually-hidden">In the Lab</span>' : "In the Lab", p.labLine ? esc(p.labLine) : esc(p.years) + (p.status === "alumni" && p.years ? " (past member)" : "")],
       ["Case study", esc(p.caseStudy)],
       ["Supervision", esc(p.supervision)],
       ["Projects", p.showProjects === false ? "" : arrows(D.projects.filter((pr) => teamIds(pr).includes(p.id)).map((pr) => `<a class="inline-link" href="${projectHref(pr)}">${esc(pr.title)}</a>`))],
