@@ -37,7 +37,7 @@
   D.join.openings = D.join.openings || [];
 
   /* Contributors type an em dash as "--". Show it as "—" in all text, but leave links, emails, ids, and file paths alone. */
-  const RAW_KEYS = /^(id|url|universityUrl|email|contactEmail|photo|image|src|project|projects|themes|team|date|endDate|deadline|kind|status)$/;
+  const RAW_KEYS = /^(id|url|universityUrl|email|contactEmail|directorEmail|photo|image|src|project|projects|themes|team|date|endDate|deadline|kind|status)$/;
   const dashes = (v, key) => {
     if (typeof v === "string") return RAW_KEYS.test(key) ? v : v.replace(/--/g, "—");
     if (Array.isArray(v)) return v.map((x) => dashes(x, key));
@@ -559,14 +559,14 @@
     setTitle("Contact");
     return head("Contact", "") +
       split("email", "Email", S.email
-        ? `<p><a class="big-link" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p><p class="prose" style="margin-top:1rem">Use this address for all inquiries, including research collaborations, media requests, and questions about joining the Lab.</p>`
+        ? `<p><a class="big-link" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p><p class="prose" style="margin-top:1rem">Use this address for all inquiries, including research collaborations, media requests, and questions about joining the Lab.</p>${S.directorEmail ? `<p class="prose" style="margin-top:1rem">If you have questions for Dr. Fan specifically, email her at <a class="inline-link" href="mailto:${esc(S.directorEmail)}">${esc(S.directorEmail)}</a>.</p>` : ""}`
         : `<p class="empty">Contact details are coming soon.</p>`);
   };
 
   pages.accessibility = () => {
     setTitle("Accessibility");
     return head("Accessibility", "We want everyone to be able to use this website.") +
-      split("standard", "Our approach", `<div class="prose"><p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. It works with keyboards and screen readers, respects your device’s reduced-motion setting, and keeps text readable when you zoom to 200 percent or more.</p><p>Images on this site are decorative placeholders unless they have a text description.</p></div>`) +
+      split("standard", "Our approach", `<div class="prose"><p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. It works with keyboards and screen readers, respects your device’s reduced-motion setting, and keeps text readable when you zoom to 200 percent or more.</p><p>It also has a dark mode. If your device or browser is set to dark mode, the site switches to light text on a dark background automatically, with the same level AA colour contrast as the light version.</p><p>Images on this site are decorative placeholders unless they have a text description.</p></div>`) +
       split("report", "Report a problem", `<p class="prose">If something on this site is hard to use, or you need content in another format, ${S.email ? `email ${mail} and tell us the page and what went wrong.` : "please contact the Lab."}</p>`);
   };
 
