@@ -234,6 +234,29 @@ LAB.projects = [
     image: ""
   },
   {
+    id: "ai-literacy",
+    title: "AI Literacy and Public Education",
+    caseStudies: ["public"],
+    status: "ongoing",
+    years: "2023–present",
+    featured: false,
+    summary: "Helping students, educators, and the public understand how AI works, where it falls short, and how to use it critically.",
+    description: [
+      "This project brings together the Lab’s teaching and public education on AI: workshops, talks, interviews, and classroom conversations that help students, educators, and the public understand how AI systems work, what they can and cannot do, and how to use them critically.",
+      "In 2024, Lab workshops on creative and critical prompt engineering at Sunnyside Middle School in Kitchener brought together 250 students. Their work led to a public art exhibition, “Dreaming Ourselves Forward: The Sunnyside Wisdom Project,” and to an article of the same name, co-authored with the students and Tatum Weicker in [*the digital review*](https://thedigitalreview.com/issue04/sunnyside-wisdom/index.html).",
+      "Dr. Fan also speaks with educators and the public about AI, from teaching with generative AI at the University of Waterloo’s Centre for Teaching Excellence and on the *Podagogies* podcast to public events such as the Inaugural Groarke Debate at Trent University and the Ontario Council of University Libraries’ Beyond the Algorithm Reading Club."
+    ],
+    team: [
+      { id: "lai-tze-fan", note: "Principal Investigator" },
+      { id: "tatum-weicker", note: "Past team member" }
+    ],
+    partners: [
+      { name: "Sunnyside Middle School, Kitchener" }
+    ],
+    funding: [],
+    image: ""
+  },
+  {
     id: "future-of-work",
     title: "Future of Work Institute: Ethics, Equity, and Responsibility Stream",
     caseStudies: ["public"],
