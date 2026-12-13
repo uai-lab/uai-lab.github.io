@@ -198,15 +198,15 @@ LAB.people = [
   },
   {
     id: "cecilia-martin", name: "Cecilia A.W. Martin", status: "alumni",
-    affiliated: { title: "Master’s Student, Environment and Future Cities, University of Waterloo", url: "person.html?id=cecilia-martin", years: "2024–present" },
+    affiliated: { title: "Master’s Student, Future Cities, Faculty of Environment, University of Waterloo", url: "person.html?id=cecilia-martin", years: "2024–present" },
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Sociology and Legal Studies", years: "2022–2024",
     now: "",
     bio: [
-      "Cecilia A.W. Martin is a Master’s student at the University of Waterloo, where she is also involved with the Future of Work Institute.",
+      "Cecilia A.W. Martin is a Master’s student in the Future Cities program in the Faculty of Environment at the University of Waterloo.",
       "While with the Lab as an undergraduate student in Sociology and Legal Studies, she co-presented research at Congress 2024 on the limits to accessing GPT’s data and design in the API economy."
     ],
     caseStudy: "Case Study 1",
-    interests: ["Large language models", "Access to AI systems", "Platform economies", "Future of work"], links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/cecilia-martin-/" }], photo: ""
+    interests: ["Large language models", "Access to AI systems", "Platform economies"], links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/cecilia-martin-/" }], photo: ""
   },
   {
     id: "elliot-creager", name: "Dr. Elliot Creager", status: "current",
