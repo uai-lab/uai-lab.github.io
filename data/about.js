@@ -42,7 +42,7 @@ LAB.about = {
     { name: "TRuST Network", url: "https://uwaterloo.ca/trust-research-undertaken-science-technology-scholarly-network/" }
   ],
   partners: [
-    { name: "Royal Canadian Institute for Science", description: "Collaborates with the Lab on public engagement, bringing its research on AI to audiences across Canada.", url: "https://www.rciscience.ca/" },
+    { name: "Royal Canadian Institute for Science", description: "Collaborates with the Lab on public engagement.", url: "https://www.rciscience.ca/" },
     { name: "Sunnyside Middle School, Kitchener", description: "Hosted the Lab’s 2024 workshops on creative and critical prompt engineering with 250 students.", url: "" },
     { name: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows.", url: "https://www.communitech.ca/" }
   ]
