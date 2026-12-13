@@ -18,7 +18,7 @@ window.LAB = window.LAB || {};
 LAB.site = {
   name: "U&AI Lab",
   tagline: "The social side of AI, made *visible*.",
-  intro: "The U&AI Lab (pronounced “you and AI”) at the University of Waterloo uncovers the bias and harm built into AI software, data, and hardware, and turns that research into scholarly papers, interactive tools, educational games, and workshops.",
+  intro: "The U&AI Lab (pronounced “you and AI”) at the University of Waterloo uncovers the biases and harms built into AI software, data, and hardware, and turns that research into scholarly papers, interactive tools, educational games, and workshops.",
   disciplines: ["Media studies", "Science and technology studies", "Critical AI studies", "Interactive storytelling", "Critical design", "Research-creation"],
   faculty: "Faculty of Arts",
   university: "University of Waterloo",
