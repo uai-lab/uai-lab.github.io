@@ -209,5 +209,10 @@ LAB.people = [
     id: "makhan-virdi", name: "Dr. Makhan Virdi", status: "current",
     group: "Affiliated researchers", title: "Lead Research Scientist, NASA", url: "https://www.linkedin.com/in/mlvirdi/",
     years: "", now: "", bio: [], caseStudy: "", interests: [], links: [], photo: ""
+  },
+  {
+    id: "renee-downey", name: "Renee Downey", status: "current",
+    group: "Affiliated researchers", title: "U&AI Lab Project Coordinator, University of Waterloo; J.D. Candidate, Faculty of Law, University of Windsor", url: "https://www.linkedin.com/in/renee-downey-395a7b207/",
+    years: "", now: "", bio: [], caseStudy: "", interests: [], links: [], photo: ""
   }
 ];
