@@ -17,6 +17,7 @@
   - caseStudy names the Lab case study the person works on. It shows on their page once filled in.
   - supervision names a postdoc’s or student’s supervisors, if other than (or in addition to) Dr. Fan.
   - pronunciation (optional) is a link to a name-pronunciation page, shown under the person’s name.
+    pronunciationAudio (optional) is a recording in assets/audio/; the button then plays it on the page instead.
   - Each person’s page also lists the projects they’re on, from the team lists in research.js.
 */
 
@@ -36,7 +37,7 @@ LAB.people = [
   {
     id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", status: "current", showOutputs: false, showProjects: false,
     labLine: "Founded the Lab in 2023",
-    pronunciation: "https://www.name-coach.com/lai-tze-fan",
+    pronunciation: "https://www.name-coach.com/lai-tze-fan", pronunciationAudio: "assets/audio/lai-tze-fan-name.mp3",
     group: "Director", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor", years: "2023–present",
     bio: [
       "Lai-Tze Fan is an interdisciplinary researcher who combines media studies, science and technology studies, science communication, interactive storytelling, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks.",
