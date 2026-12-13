@@ -12,6 +12,8 @@
   - A person gets their own page only when they have a bio.
   - showOutputs: false hides the Outputs list on that person’s page (used for Dr. Fan, whose list is too long).
   - caseStudy names the Lab case study the person works on. It shows on their page once filled in.
+  - supervision names a postdoc’s or student’s supervisors, if other than (or in addition to) Dr. Fan.
+  - Each person’s page also lists the projects they’re on, from the team lists in research.js.
 */
 
 window.LAB = window.LAB || {};
@@ -43,7 +45,7 @@ LAB.people = [
       "Collaborating with Dr. Fan (Sociology and Legal Studies) and Dr. Elliot Creager (Electrical and Computer Engineering), Jin Sol is the Manager of the U&AI Lab in Sociology and the lead social sciences and humanities researcher at the SEMI Lab in Electrical and Computer Engineering. She is the Research Lead of the Lab’s Case Study 2, the SSHRC-funded project [Interdisciplinary Approaches toward Responsible Facial Recognition AI](project.html?id=responsible-frt). She is also a member of the Arts AI Task Force and a member of the Trust in Research Undertaken in Science and Technology (TRuST) Network at the University of Waterloo.",
       "Jin Sol holds a PhD in English (Digital Media Studies) from the University of Waterloo."
     ],
-    caseStudy: "Case Study 2 (Research Lead)",
+    caseStudy: "Case Study 2 (Research Lead)", supervision: "Co-supervisor: Dr. Elliot Creager",
     interests: ["AI ethics and governance", "Facial recognition technologies", "Synthetic images", "Digital media studies"],
     links: [], photo: ""
   },
@@ -54,7 +56,7 @@ LAB.people = [
       "Kiera Obbard is a SSHRC Postdoctoral Fellow in the U&AI Lab. She studies the feminization of women’s writing, cultural labour, and publishing technologies, drawing on feminist media and literary studies, science and technology studies, and digital humanities.",
       "She holds a PhD in Literary Studies from the University of Guelph, where her research brought together contemporary Canadian poetry, social media, and digital humanities. She is also a poet."
     ],
-    caseStudy: "",
+    caseStudy: "", supervision: "Co-supervisor: Dr. Brianna Wiens",
     interests: ["Feminist media studies", "Women’s writing", "Publishing technologies", "Digital humanities", "Contemporary Canadian poetry"], links: [], photo: ""
   },
   {
@@ -64,7 +66,7 @@ LAB.people = [
       "Ambreesh Parthasarathy is a Master’s student in Electrical and Computer Engineering at the University of Waterloo. Before coming to Waterloo, he was a Post-Baccalaureate Fellow at the Centre for Responsible AI (CeRAI) at IIT Madras, where he co-authored papers with the Vidhi Centre for Legal Policy on participatory approaches to AI development and governance.",
       "His research also examines how well large language models design reward functions for resource allocation across languages. He holds an undergraduate degree in Computer Science, with a minor in Sociology, from the Shiv Nadar Institute of Eminence."
     ],
-    caseStudy: "Case Study 2",
+    caseStudy: "Case Study 2", supervision: "Main supervisor: Dr. Elliot Creager",
     interests: ["Responsible AI", "Participatory AI governance", "Large language models", "AI for social good"], links: [], photo: ""
   },
   {
@@ -129,7 +131,7 @@ LAB.people = [
       "Michael Iantorno studies videogame history, games industry labour, and intellectual property law, including how worker co-operatives, unions, game jams, and incubators shape game development. He is an Assistant Professor in Creative and Cultural Industries at University College Dublin.",
       "As a Postdoctoral Fellow in the U&AI Lab, he researched economically sustainable game studios in Canada through the Longplay project. He is an alumnus of Concordia University’s Communication Studies program."
     ],
-    caseStudy: "",
+    caseStudy: "", supervision: "Main supervisor: Dr. Jennifer Whitson",
     interests: ["Game studies", "Games industry labour", "Intellectual property", "Videogame history"], links: [], photo: ""
   },
   {
@@ -140,7 +142,7 @@ LAB.people = [
       "Paula Nuñez de Villavicencio was the TRuST Network’s first postdoctoral scholar, supported by the University of Waterloo’s Provost’s Program for Interdisciplinary Postdoctoral Scholars. Her research examines how people come to trust or distrust wearable technologies, including AI in everyday devices.",
       "She completed her PhD at the University of Toronto’s Faculty of Information, with a dissertation on optical media from the Middle Ages to AI."
     ],
-    caseStudy: "",
+    caseStudy: "", supervision: "Main supervisors: Dr. Ashley Rose Mehlenbacher and Dr. Mary Wells",
     interests: ["Trust in technology", "Wearable technologies", "Media history", "Rhetoric of science"], links: [], photo: ""
   },
   {

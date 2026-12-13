@@ -330,7 +330,7 @@
   };
 
   pages.research = () => {
-    setTitle("Research and Projects");
+    setTitle("Research and projects");
     const themeRows = D.themes.map((t) => {
       const count = D.projects.filter((p) => list(p.themes).includes(t.id)).length;
       return `<li id="theme-${esc(t.id)}">
@@ -347,7 +347,7 @@
       </form>
       <p class="result-count" id="project-count" role="status" aria-live="polite"></p>
       <ul class="grid g3" id="project-list"></ul>`;
-    return head("Research and Projects", D.researchIntro) + wide("themes", "Case studies", `<ul class="rows">${themeRows}</ul>`) + wide("projects", "Projects", filters);
+    return head("Research and projects", D.researchIntro) + wide("themes", "Case studies", `<ul class="rows">${themeRows}</ul>`) + wide("projects", "Projects", filters);
   };
 
   const initResearch = () => {
@@ -421,6 +421,8 @@
       ["Role", esc(p.title)],
       ["In the Lab", esc(p.years) + (p.status === "alumni" && p.years ? " (past member)" : "")],
       ["Case study", esc(p.caseStudy)],
+      ["Supervision", esc(p.supervision)],
+      ["Projects", arrows(D.projects.filter((pr) => teamIds(pr).includes(p.id)).map((pr) => `<a class="inline-link" href="${projectHref(pr)}">${esc(pr.title)}</a>`))],
       ["Now", p.status === "alumni" ? esc(p.now) : ""],
       ["Links", list(p.links).map((l) => `<a class="inline-link" href="${esc(l.url)}">${esc(l.label)}</a>`).join("<br>")]
     ].filter(([, v]) => v);
@@ -618,12 +620,12 @@
   /* ---------- header with menu panel ---------- */
 
   const MENU = [
-    ["Research and Projects", [["research.html", "Research and Projects"], ["outputs.html", "Outputs"]]],
+    ["Research and projects", [["research.html", "Research and projects"], ["outputs.html", "Outputs"]]],
     ["People", [["people.html", "People"], ["people.html#collaborators", "Collaborators"], ["people.html#past-members", "Past members"]].filter(([h]) => h !== "people.html#collaborators" || D.people.some((p) => p.group === "Collaborators" && p.status !== "alumni"))],
     ["Take part", [["news.html", "News and events"], ["resources.html", "Resources"], ["join.html", "Join us"]]],
     ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];
-  const QUICK = [["people.html", "People", "people"], ["about.html", "About", "about"], ["research.html", "Research and Projects", "research"], ["outputs.html", "Outputs", "outputs"], ["news.html", "News and events", "news"]];
+  const QUICK = [["about.html", "About", "about"], ["people.html", "People", "people"], ["research.html", "Research and projects", "research"], ["outputs.html", "Outputs", "outputs"], ["news.html", "News and events", "news"]];
   const navKey = { project: "research", person: "people" }[page] || page;
   const nameParts = S.name.split(" ");
   const logoLast = nameParts.length > 1 ? nameParts.pop() : "";
