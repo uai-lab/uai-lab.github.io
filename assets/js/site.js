@@ -402,7 +402,9 @@
     setTitle("People");
     const current = D.people.filter((p) => p.status !== "alumni" && p.group !== "Affiliated researchers");
     const groups = GROUPS.map((g) => [g, current.filter((p) => p.group === g)]).filter(([, ps]) => ps.length);
-    const affiliated = D.people.filter((p) => p.group === "Affiliated researchers" && p.status !== "alumni");
+    /* Affiliated researchers: their own entries, plus past members who also have an "affiliated" title and link. */
+    const affiliated = D.people.filter((p) => p.group === "Affiliated researchers" && p.status !== "alumni")
+      .concat(D.people.filter((p) => p.affiliated).map((p) => ({ name: p.name, title: p.affiliated.title, url: p.affiliated.url })));
     const alumni = D.people.filter((p) => p.status === "alumni");
     const slug = (g) => "g-" + g.toLowerCase().replace(/[^a-z]+/g, "-");
     return head("People", "The researchers, students, and collaborators of the U&AI Lab, past and present.") +
@@ -623,7 +625,7 @@
 
   const MENU = [
     ["Research and projects", [["research.html", "Research and projects"], ["outputs.html", "Outputs"]]],
-    ["People", [["people.html", "People"], ["people.html#affiliated", "Affiliated researchers"], ["people.html#past-members", "Past members"]].filter(([h]) => h !== "people.html#affiliated" || D.people.some((p) => p.group === "Affiliated researchers" && p.status !== "alumni"))],
+    ["People", [["people.html", "People"], ["people.html#affiliated", "Affiliated researchers"], ["people.html#past-members", "Past members"]].filter(([h]) => h !== "people.html#affiliated" || D.people.some((p) => p.affiliated) || D.people.some((p) => p.group === "Affiliated researchers" && p.status !== "alumni"))],
     ["Take part", [["news.html", "News and events"], ["resources.html", "Resources"], ["join.html", "Join us"]]],
     ["The Lab", [["about.html", "About us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]]]
   ];

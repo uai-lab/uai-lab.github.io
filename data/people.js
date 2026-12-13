@@ -22,6 +22,7 @@ window.LAB = window.LAB || {};
   group is one of: "Director and Founder", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students",
   "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars", "Affiliated researchers".
   Affiliated researchers are listed by name and title only, linked to url if given; they get no page of their own.
+  A past member can also be listed under Affiliated researchers: add affiliated: { title: "…", url: "…" } to their entry.
   Groups with nobody in them are hidden on the page.
   status is "current" or "alumni". People with status "alumni" are listed under “Past members”,
   in the order they appear in this file. For past members, "now" says where they went next.
@@ -189,6 +190,7 @@ LAB.people = [
   },
   {
     id: "cecilia-martin", name: "Cecilia A.W. Martin", status: "alumni",
+    affiliated: { title: "Master’s Student, Environment and Future Cities, University of Waterloo", url: "https://www.linkedin.com/in/cecilia-martin-/" },
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Sociology and Legal Studies", years: "2022–2024",
     now: "",
     bio: [
@@ -200,7 +202,7 @@ LAB.people = [
   },
   {
     id: "elliot-creager", name: "Dr. Elliot Creager", status: "current",
-    group: "Affiliated researchers", title: "Assistant Professor, University of Waterloo", url: "https://ece.uwaterloo.ca/~ecreager/",
+    group: "Affiliated researchers", title: "Assistant Professor, Electrical and Computer Engineering, University of Waterloo", url: "https://ece.uwaterloo.ca/~ecreager/",
     years: "", now: "", bio: [], caseStudy: "", interests: [], links: [], photo: ""
   },
   {
