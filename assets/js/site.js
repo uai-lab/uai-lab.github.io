@@ -448,12 +448,12 @@
       ["In the Lab", esc(p.years) + (p.status === "alumni" && p.years ? " (past member)" : "")],
       ["Case study", esc(p.caseStudy)],
       ["Supervision", esc(p.supervision)],
-      ["Projects", arrows(D.projects.filter((pr) => teamIds(pr).includes(p.id)).map((pr) => `<a class="inline-link" href="${projectHref(pr)}">${esc(pr.title)}</a>`))],
+      ["Projects", p.showProjects === false ? "" : arrows(D.projects.filter((pr) => teamIds(pr).includes(p.id)).map((pr) => `<a class="inline-link" href="${projectHref(pr)}">${esc(pr.title)}</a>`))],
       ["Now", p.status === "alumni" ? esc(p.now) : ""],
       ["Links", list(p.links).map((l) => `<a class="inline-link" href="${esc(l.url)}">${esc(l.label)}</a>`).join("<br>")]
     ].filter(([, v]) => v);
     return `<article>
-      ${head(p.name, "", `<a class="back" href="people.html"><span aria-hidden="true">←</span> All people</a>`, p.pronunciation ? `<p class="pronounce">${extLink(p.pronunciation, "Hear how to pronounce this name", p.name)}</p>` : "")}
+      ${head(p.name, "", `<a class="back" href="people.html"><span aria-hidden="true">←</span> All people</a>`, p.pronunciation ? `<p class="pronounce"><a class="pron-pill" href="${esc(p.pronunciation)}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Pronunciation<span class="visually-hidden"> of ${esc(plain(p.name))} (opens in a new tab)</span></a></p>` : "")}
       <section class="wrap"><div class="split">
         <div>
           <div class="portrait">${p.photo ? `<img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}">` : art(p.name)}</div>
@@ -465,7 +465,7 @@
           ${list(p.interests).length ? `<h3 style="font-size:1.1rem;font-weight:600;margin-top:2rem">Research interests</h3><ul class="chips">${p.interests.map((i) => `<li class="chip">${esc(i)}</li>`).join("")}</ul>` : ""}
         </div>
       </div></section>
-      ${projs.length ? wide("projects", "Projects", `<ul class="grid g3">${projs.map(projectCard).join("")}</ul>`, true) : ""}
+      ${projs.length && p.showProjects !== false ? wide("projects", "Projects", `<ul class="grid g3">${projs.map(projectCard).join("")}</ul>`, true) : ""}
       ${outs.length && p.showOutputs !== false ? wide("outputs", "Outputs", `<ul class="rows">${outs.slice(0, 10).map(outputRow).join("")}</ul>${outs.length > 10 ? `<p class="more-link">${arrow(`outputs.html?author=${encodeURIComponent(authorKey)}`, `See all ${outs.length} outputs`)}</p>` : ""}`, true) : ""}
     </article>`;
   };
