@@ -54,10 +54,10 @@
   /* Escapes text, then turns *word* into italics (used for the homepage tagline). */
   const emph = (v) => esc(v).replace(/\*([^*]+)\*/g, "<em>$1</em>");
   /* News bodies can include links written as [text](https://...). rich() makes them links; plain() keeps only the text. */
-  const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|[a-z0-9-]+\.html(?:[?#][^)\s]*)?)\)/g;
+  const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|[a-z0-9-]+\.html(?:[?#][^)\s]*)?|assets\/docs\/[a-z0-9-]+\.pdf)\)/g;
   const ITAL = /\*([^*]+)\*/g;
   /* Text with *italics* (MLA: titles of books, journals, and newspapers) and [text](https://...) links. */
-  const rich = (v) => esc(v).replace(LINK, (m, t, u) => `<a class="inline-link" href="${u}">${t}</a>`).replace(ITAL, "<em>$1</em>");
+  const rich = (v) => esc(v).replace(LINK, (m, t, u) => (/\.pdf$/.test(u) ? `<a class="inline-link" href="${u}" target="_blank" rel="noopener">${t}<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>` : `<a class="inline-link" href="${u}">${t}</a>`)).replace(ITAL, "<em>$1</em>");
   /* The same text with the markup removed, for search and short previews. */
   const plain = (v) => String(v == null ? "" : v).replace(LINK, "$1").replace(ITAL, "$1");
   /* The same text with links removed but *italics* kept (italicize() below shows them). */
@@ -328,7 +328,7 @@
       (gallery.length ? wide("lab-life", "Lab life", `<ul class="grid g3">${gallery.map((g) => `<li class="card"><figure style="margin:0"><div class="img">${g.src ? `<img src="${esc(g.src)}" alt="${esc(g.alt)}">` : ""}</div><figcaption class="sub">${esc(g.caption)}</figcaption></figure></li>`).join("")}</ul>`) : "") +
       (list(A.funders).length ? split("funders", "Funders", `<ul class="plain-list arrow-list">${A.funders.map((f) => `<li><p>${link(f.url, esc(f.name))}</p>${f.detail ? `<p class="sub">${esc(f.detail)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (list(A.affiliations).length ? split("affiliations", "Affiliations", `<ul class="plain-list arrow-list">${A.affiliations.map((a) => `<li>${link(a.url, esc(a.name))}</li>`).join("")}</ul>`) : "") +
-      (list(A.partners).length ? split("partners", "Community partners", `<ul class="plain-list arrow-list">${A.partners.map((c) => `<li><p>${link(c.url, esc(c.name))}</p>${c.description ? `<p class="sub">${esc(c.description)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
+      (list(A.partners).length ? split("partners", "Community partners", `<ul class="plain-list arrow-list">${A.partners.map((c) => `<li><p>${link(c.url, esc(c.name))}</p>${c.description ? `<p class="sub">${rich(c.description)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (S.landAcknowledgement ? split("land", "Land acknowledgement", `<p class="prose land-ack">${esc(S.landAcknowledgement)}</p>`) : "");
   };
 

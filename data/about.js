@@ -44,6 +44,6 @@ LAB.about = {
   partners: [
     { name: "Royal Canadian Institute for Science", description: "Collaborates with the Lab on public engagement.", url: "https://www.rciscience.ca/" },
     { name: "Sunnyside Middle School, Kitchener", description: "Hosted the Lab’s 2024 workshops on creative and critical prompt engineering with 250 students.", url: "" },
-    { name: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows.", url: "https://www.communitech.ca/" }
+    { name: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows, through its [AI@Work program](https://www.communitech.ca/programs/ai-at-work/).", url: "https://www.communitech.ca/" }
   ]
 };

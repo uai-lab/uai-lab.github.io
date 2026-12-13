@@ -21,7 +21,7 @@ LAB.resources = {
   ],
   teaching: [
     { title: "Responsible Consultant-in-Training Notebook", type: "Workbook", description: "By Dr. Lai-Tze Fan and Dr. Jin Sol Kim. A fill-in workbook that guides consultants-in-training through diagnosing a client’s problem, mapping power, making defensible and ethical recommendations, and reflecting on the results.", url: "assets/docs/fan-kim-responsible-consultant-in-training-notebook.pdf", license: "" },
-    { title: "*EnTwine* Collection teaching resources", type: "Repository", description: "Open teaching materials for critical and creative digital storytelling with Twine, from the *EnTwine* collection.", url: "https://entwine-collection.github.io/EnTwineCollectionResources/", license: "" },
+    { title: "*EnTwine: A Critical and Creative Companion to Teaching with Twine*: teaching resources", type: "Repository", description: "Open teaching materials for critical and creative digital storytelling with Twine, from Dr. Fan’s 2026 edited collection *EnTwine: A Critical and Creative Companion to Teaching with Twine*, co-edited with Emily Christina Murphy.", url: "https://entwine-collection.github.io/EnTwineCollectionResources/", license: "" },
     { title: "Youth AI literacy toolkit", hidden: true /* DRAFT: delete to publish */, type: "Toolkit (early development)", description: "A free, bilingual toolkit for reading AI-synthesized images critically.", url: "", license: "" }
   ]
 };
