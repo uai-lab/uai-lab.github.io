@@ -218,13 +218,13 @@ LAB.people = [
     years: "", now: "", bio: [], caseStudy: "", interests: [], links: [], photo: ""
   },
   {
-    id: "renee-downey", name: "Renee Downey", status: "current",
-    group: "Affiliated researchers", title: "U&AI Lab Project Coordinator, University of Waterloo; J.D. Candidate, Faculty of Law, University of Windsor", url: "https://www.linkedin.com/in/renee-downey-395a7b207/",
+    id: "anthony-morgan", name: "Anthony Morgan", status: "current",
+    group: "Affiliated researchers", title: "Host, *The Nature of Things*, CBC", url: "https://www.anthonymorganscience.com/",
     years: "", now: "", bio: [], caseStudy: "", interests: [], links: [], photo: ""
   },
   {
-    id: "anthony-morgan", name: "Anthony Morgan", status: "current",
-    group: "Affiliated researchers", title: "Host, *The Nature of Things*, CBC", url: "https://www.anthonymorganscience.com/",
+    id: "renee-downey", name: "Renee Downey", status: "current",
+    group: "Affiliated researchers", title: "U&AI Lab Project Coordinator, University of Waterloo; J.D. Candidate, Faculty of Law, University of Windsor", url: "https://www.linkedin.com/in/renee-downey-395a7b207/",
     years: "", now: "", bio: [], caseStudy: "", interests: [], links: [], photo: ""
   }
 ];
