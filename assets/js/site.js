@@ -28,7 +28,7 @@
   const drafts = [];
   const keep = (label) => (x) => !(x && x.hidden && drafts.push(`${label} “${x.title}”`));
   D.projects = (Array.isArray(D.projects) ? D.projects : []).filter(keep("project"));
-  ["tools", "teaching"].forEach((k) => { if (Array.isArray(D.resources[k])) D.resources[k] = D.resources[k].filter(keep("resource")); });
+  ["tools", "teaching", "recordings"].forEach((k) => { if (Array.isArray(D.resources[k])) D.resources[k] = D.resources[k].filter(keep("resource")); });
   D.outputs = (Array.isArray(D.outputs) ? D.outputs : []).filter(keep("output"));
   D.news = (Array.isArray(D.news) ? D.news : []).filter(keep("news item"));
   if (drafts.length) console.info(`U&AI Lab: ${drafts.length} hidden item(s) in the data files are not shown on the site. Search the data files for "hidden: true" to find them.`);
@@ -534,9 +534,15 @@
     setTitle("Resources");
     const R = D.resources;
     const resRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h3 class="t">${r.url ? (/\.pdf$/i.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}<span class="visually-hidden"> (opens in a new tab)</span></a> <span class="file-tag">PDF</span>` : `<a href="${esc(r.url)}">${esc(r.title)}</a>`) : esc(r.title)}</h3><p>${rich(r.description)}</p>${r.license ? `<p class="sub">${esc(r.license)}</p>` : ""}</div></li>`;
-    return head("Resources", "Tools, methods, and teaching materials for teachers, students, and community groups.") +
+    const recs = list(R.recordings);
+    const recRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h4 class="t">${esc(r.title)}</h4>
+      ${r.venue ? `<p class="prose">${rich(r.venue)}</p>` : ""}
+      <p class="sub">${r.url ? `<a class="inline-link" href="${esc(r.url)}">${r.kind === "audio" ? "Listen" : "Watch"}<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}${r.transcript ? ` &nbsp; <a class="inline-link" href="${esc(r.transcript)}">Read the transcript<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}</p></div></li>`;
+    return head("Resources", "Tools, methods, teaching materials, and recordings of talks and interviews for teachers, students, and community groups.") +
       (list(R.tools).length ? wide("tools", "Tools and methods", `<ul class="rows">${R.tools.map(resRow).join("")}</ul>`) : "") +
-      (list(R.teaching).length ? wide("teaching", "Teaching materials", `<ul class="rows">${R.teaching.map(resRow).join("")}</ul>`) : "");
+      (list(R.teaching).length ? wide("teaching", "Teaching materials", `<ul class="rows">${R.teaching.map(resRow).join("")}</ul>`) : "") +
+      (recs.length ? wide("recordings", "Talks and interviews", D.themes.filter((t) => recs.some((r) => r.caseStudy === t.id)).map((t) =>
+        `<h3 class="res-group"><a href="research.html#theme-${esc(t.id)}">${esc(csName(t))}</a></h3><ul class="rows">${recs.filter((r) => r.caseStudy === t.id).map(recRow).join("")}</ul>`).join("")) : "");
   };
 
   pages.join = () => {
@@ -597,6 +603,7 @@
       D.outputs.map((o) => ({ group: "Outputs", title: unlink(o.title), url: o.url || "outputs.html", text: `${list(o.authors).join(", ")}${o.year ? ` (${o.year})` : ""}. ${unlink(o.venue || "")}`, hay: [o.title, list(o.authors).join(" "), o.venue] })),
       D.news.map((n) => ({ group: "News and events", title: unlink(n.title), url: n.url || "news.html", text: unlink(n.body), hay: [n.title, plain(n.body), n.location] })),
       [].concat(list(D.resources.tools), list(D.resources.teaching)).map((r) => ({ group: "Resources", title: r.title, url: r.url || "resources.html", text: r.description, hay: [r.title, r.description, r.type] })),
+      list(D.resources.recordings).map((r) => ({ group: "Resources", title: r.title, url: "resources.html#recordings", text: r.venue, hay: [r.title, r.venue, r.type] })),
       D.themes.map((t) => ({ group: "Case studies", title: csName(t), url: `research.html#theme-${t.id}`, text: t.summary, hay: [t.title, t.subtitle, t.summary] }))
     ).map((r) => Object.assign(r, { hay: r.hay.filter(Boolean).join(" ").toLowerCase() }));
 
