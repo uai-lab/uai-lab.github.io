@@ -23,7 +23,7 @@
 window.LAB = window.LAB || {};
 
 /*
-  group is one of: "Director and Founder", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students",
+  group is one of: "Director", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students",
   "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars", "Affiliated researchers".
   Affiliated researchers are listed by name and title only, linked to url if given; they get no page of their own.
   A past member can also be listed under Affiliated researchers: add affiliated: { title: "…", url: "…" } to their entry.
@@ -36,7 +36,7 @@ LAB.people = [
     id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", status: "current", showOutputs: false, showProjects: false,
     labLine: "Founded the Lab in 2023",
     pronunciation: "https://www.name-coach.com/lai-tze-fan",
-    group: "Director and Founder", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor", years: "2023–present",
+    group: "Director", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor", years: "2023–present",
     bio: [
       "Lai-Tze Fan is an interdisciplinary researcher who combines media studies, science and technology studies, science communication, interactive storytelling, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks.",
       "She is the Canada Research Chair (SSHRC Tier 2) in Technology and Social Change at the University of Waterloo, Canada, where she is an Associate Professor in the School of Social, Political and Historical Research and the School of Critical and Creative Humanities. She is also an Associate Professor II in the Center for Digital Narrative at the University of Bergen, Norway.",

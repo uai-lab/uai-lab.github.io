@@ -184,7 +184,7 @@
   };
   const groupIndex = (t) => { const i = OUTPUT_GROUPS.findIndex((g) => g[2].includes(t)); return i < 0 ? OUTPUT_GROUPS.length - 1 : i; };
   const NEWS_KINDS = { event: "Event", news: "News", award: "Award", grant: "Grant" };
-  const GROUPS = ["Director and Founder", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students", "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars"];
+  const GROUPS = ["Director", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students", "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars"];
 
   const setTitle = (t) => { document.title = t ? `${plain(t)} | ${S.name}` : S.name; };
 
