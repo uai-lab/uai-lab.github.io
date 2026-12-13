@@ -548,7 +548,7 @@
     const resRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h3 class="t">${r.url ? (/\.pdf$/i.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}<span class="visually-hidden"> (opens in a new tab)</span></a> <span class="file-tag">PDF</span>` : `<a href="${esc(r.url)}">${esc(r.title)}</a>`) : esc(r.title)}</h3><p>${rich(r.description)}</p>${r.license ? `<p class="sub">${esc(r.license)}</p>` : ""}</div></li>`;
     const recs = list(R.recordings);
     /* Links to outside recordings open in a new tab, marked with ↗. */
-    const ext = (url, label, title) => `<a class="inline-link" href="${esc(url)}" target="_blank" rel="noopener">${label}<span aria-hidden="true"> ↗</span><span class="visually-hidden">: ${esc(plain(title))} (opens in a new tab)</span></a>`;
+    const ext = (url, label, title) => `<a class="inline-link" href="${esc(url)}" target="_blank" rel="noopener">${label}<span class="visually-hidden">: ${esc(plain(title))} (opens in a new tab)</span></a><span class="ext-mark" aria-hidden="true"> ↗</span>`;
     const recRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h4 class="t">${esc(r.title)}</h4>
       ${r.venue ? `<p class="prose">${rich(r.venue)}</p>` : ""}
       ${(() => { const pl = playerFor(r.url); return pl ? `<div class="player player-${pl.h}" data-src="${esc(pl.src)}" data-title="${esc(plain(r.title))}"><button type="button" class="play-btn"><span aria-hidden="true">▶</span> Play here<span class="visually-hidden">: ${esc(plain(r.title))}</span></button><p class="player-note">Loads the ${esc(pl.host)} player, which may set cookies.</p></div>` : ""; })()}
