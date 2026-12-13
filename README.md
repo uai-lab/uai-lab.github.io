@@ -83,7 +83,7 @@ assets/fonts/          Fraunces and Public Sans fonts (SIL OFL)
 
 ## Hidden drafts
 
-A project or resource marked `hidden: true` in `data/` stays in the file but is left off every page, search result, filter, and link. The browser console lists hidden drafts on every page load. To publish one, delete its `hidden: true`.
+A project or resource marked `hidden: true` in `data/` stays in the file but is left off every page, search result, filter, and link. The browser console notes how many items are hidden on every page load. To publish one, delete its `hidden: true`.
 
 Hidden drafts are not secret: the `data/` files are public in this repository, so anyone reading the code can see them.
 

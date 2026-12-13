@@ -23,13 +23,15 @@
   need("resources", {});
   need("join", { paths: [], openings: [] });
   if (missing.length) console.error("U&AI Lab: content missing for " + missing.join(", ") + ". Check the matching file in data/ for a typo.");
-  /* Drafts: projects or resources marked hidden: true stay in the data files but appear nowhere on the site
-     (no page, card, search result, filter, or link). The browser console lists them as a reminder. */
+  /* Drafts: projects, resources, outputs, or news items marked hidden: true stay in the data files but appear nowhere on the site
+     (no page, card, search result, filter, or link). The browser console gives only a count, so it doesn't name them. */
   const drafts = [];
   const keep = (label) => (x) => !(x && x.hidden && drafts.push(`${label} “${x.title}”`));
   D.projects = (Array.isArray(D.projects) ? D.projects : []).filter(keep("project"));
   ["tools", "teaching"].forEach((k) => { if (Array.isArray(D.resources[k])) D.resources[k] = D.resources[k].filter(keep("resource")); });
-  if (drafts.length) console.info("U&AI Lab: hidden drafts, not shown on the site: " + drafts.join(", ") + ". Remove hidden: true to publish.");
+  D.outputs = (Array.isArray(D.outputs) ? D.outputs : []).filter(keep("output"));
+  D.news = (Array.isArray(D.news) ? D.news : []).filter(keep("news item"));
+  if (drafts.length) console.info(`U&AI Lab: ${drafts.length} hidden item(s) in the data files are not shown on the site. Search the data files for "hidden: true" to find them.`);
   D.site.name = D.site.name || "U&AI Lab";
   D.join.paths = D.join.paths || [];
   D.join.openings = D.join.openings || [];

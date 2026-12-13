@@ -1,7 +1,7 @@
 /*
   RESOURCES (resources.html)
   Tools, methods, and teaching materials from the Lab.
-  Entries with hidden: true are drafts: kept here but not shown on the site. Hidden now: Youth AI literacy toolkit.
+  Entries with hidden: true are drafts: kept here but not shown on the site. Hidden now: Youth AI literacy toolkit and PRRISM.
   (Media coverage is listed in outputs.js; community partners are in about.js.)
 
   Editing tips
@@ -15,7 +15,7 @@ window.LAB = window.LAB || {};
 
 LAB.resources = {
   tools: [
-    { title: "PRRISM", type: "Research tool", description: "A bilingual RAG research tool synthesizing ethical benchmarks and frameworks for institutional AI.", url: "", license: "" },
+    { title: "PRRISM", hidden: true /* HIDDEN while a grant is under review */, type: "Research tool", description: "A bilingual RAG research tool synthesizing ethical benchmarks and frameworks for institutional AI.", url: "", license: "" },
     { title: "Critical discourse analysis template", type: "Method", description: "A reusable template for examining how facial recognition companies represent their own ethical data practices.", url: "", license: "" }
   ],
   teaching: [

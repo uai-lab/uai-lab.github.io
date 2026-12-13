@@ -13,7 +13,7 @@
     For someone outside the Lab, write { name: "...", title: "...", url: "...", note: "Collaborator" }.
   - partners can be plain names, or { name, url } to link to the partner’s website.
   - hidden: true keeps a draft project in this file but off the site (no page, card, search result, or link).
-    Hidden now: Youth AI literacy toolkit (ai-image-literacy). Delete its hidden line to publish it.
+    Hidden now: Youth AI literacy toolkit (ai-image-literacy) and PRRISM (prrism). Delete a hidden line to publish it.
   - To add a project image, put it in assets/img/ and set image: "assets/img/filename.jpg".
 */
 
@@ -86,6 +86,7 @@ LAB.projects = [
   },
   {
     id: "prrism",
+    hidden: true, /* HIDDEN while a grant is under review. Delete this line to publish. */
     title: "PRRISM",
     themes: ["data"],
     status: "ongoing",
@@ -139,7 +140,7 @@ LAB.projects = [
     description: [
       "This project pairs a decade-long review of facial recognition auditing research, including NIST’s Facial Recognition Vendor Test, with critical discourse analysis of how facial recognition companies describe their systems, and semiotic analysis of how images of faces are labelled as data.",
       "The team developed a reusable critical discourse analysis template for examining how facial recognition companies represent their own ethical data practices. Dr. Fan presented it to engineers and practitioners at the 2025 IEEE International Symposium on Ethics in Engineering, Science, and Technology (ETHICS) and has since adapted it for ethics workshops at Kitchener’s Communitech Hub for co-operative education students in Waterloo Region.",
-      "The Lab’s research tool [PRRISM (Policy Retrieval, Research, and Information Synthesis Model)](project.html?id=prrism) is a direct output of this project."
+      "In 2026, the Lab ran early research comparing retrieval-augmented generation (RAG) with AI agent methods for synthesizing research on ethical AI frameworks. A custom-built RAG system, which searches and cites source material rather than generating prescriptive answers, was tested against an off-the-shelf AI agent chatbot on the primary-resource collection from the Lab’s earlier Case Study 2 work (2022–2026). The custom-built RAG system produced more precise and relevant results."
     ],
     team: [
       { id: "lai-tze-fan", note: "Principal Investigator" },

@@ -82,7 +82,7 @@ LAB.people = [
     group: "Undergraduate Students", title: "Undergraduate Research Assistant, Computer Engineering", years: "2026–present",
     bio: [
       "Alisha Anat is a Computer Engineering student at the University of Waterloo and has worked as a co-op undergraduate research assistant in Dr. Elliot Creager’s SEMI Lab in Electrical and Computer Engineering.",
-      "In the Lab, Alisha co-develops PRRISM, a retrieval-augmented generation (RAG) tool that synthesizes research and policy on facial recognition systems, and co-presented the project at the Society for Social Studies of Science (4S) in 2026."
+      "In the Lab, Alisha contributes to early research comparing retrieval-augmented generation (RAG) and AI agent methods for synthesizing research on ethical AI frameworks, and co-presented the Lab’s work at the Society for Social Studies of Science (4S) in 2026."
     ],
     caseStudy: "Case Study 2",
     interests: ["Applied machine learning", "Retrieval-augmented generation", "AI policy"], links: [], photo: ""
