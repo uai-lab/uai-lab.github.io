@@ -339,3 +339,5 @@ a.chip:hover { background: var(--ink); color: var(--paper); }
 .player iframe { display: block; width: 100%; border: 0; border-radius: 6px; background: var(--pale); }
 .player-video iframe { aspect-ratio: 16 / 9; height: auto; }
 .player-audio iframe { height: 160px; }
+
+.res-note { margin: 0 0 1.5rem; color: var(--grey); }

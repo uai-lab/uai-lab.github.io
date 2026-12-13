@@ -547,14 +547,16 @@
     const R = D.resources;
     const resRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h3 class="t">${r.url ? (/\.pdf$/i.test(r.url) ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}<span class="visually-hidden"> (opens in a new tab)</span></a> <span class="file-tag">PDF</span>` : `<a href="${esc(r.url)}">${esc(r.title)}</a>`) : esc(r.title)}</h3><p>${rich(r.description)}</p>${r.license ? `<p class="sub">${esc(r.license)}</p>` : ""}</div></li>`;
     const recs = list(R.recordings);
+    /* Links to outside recordings open in a new tab, marked with ↗. */
+    const ext = (url, label, title) => `<a class="inline-link" href="${esc(url)}" target="_blank" rel="noopener">${label}<span aria-hidden="true"> ↗</span><span class="visually-hidden">: ${esc(plain(title))} (opens in a new tab)</span></a>`;
     const recRow = (r) => `<li><p class="k">${esc(r.type)}${r.year ? `<br>${esc(r.year)}` : ""}</p><div><h4 class="t">${esc(r.title)}</h4>
       ${r.venue ? `<p class="prose">${rich(r.venue)}</p>` : ""}
       ${(() => { const pl = playerFor(r.url); return pl ? `<div class="player player-${pl.h}" data-src="${esc(pl.src)}" data-title="${esc(plain(r.title))}"><button type="button" class="play-btn"><span aria-hidden="true">▶</span> Play here<span class="visually-hidden">: ${esc(plain(r.title))}</span></button><p class="player-note">Loads the ${esc(pl.host)} player, which may set cookies.</p></div>` : ""; })()}
-      <p class="sub">${r.url ? `<a class="inline-link" href="${esc(r.url)}">${r.kind === "audio" ? "Listen" : "Watch"}<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}${r.transcript ? ` &nbsp; <a class="inline-link" href="${esc(r.transcript)}">Read the transcript<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>` : ""}${list(r.more).map((m) => ` &nbsp; <a class="inline-link" href="${esc(m.url)}">${esc(m.label)}<span class="visually-hidden">: ${esc(plain(r.title))}</span></a>`).join("")}</p></div></li>`;
+      <p class="sub">${r.url ? ext(r.url, r.kind === "audio" ? "Listen" : "Watch", r.title) : ""}${r.transcript ? ` &nbsp; ${ext(r.transcript, "Read the transcript", r.title)}` : ""}${list(r.more).map((m) => ` &nbsp; ${ext(m.url, esc(m.label), r.title)}`).join("")}</p></div></li>`;
     return head("Resources", "Tools, methods, teaching materials, and recordings of talks and interviews for teachers, students, and community groups.") +
       (list(R.tools).length ? wide("tools", "Tools and methods", `<ul class="rows">${R.tools.map(resRow).join("")}</ul>`) : "") +
       (list(R.teaching).length ? wide("teaching", "Teaching materials", `<ul class="rows">${R.teaching.map(resRow).join("")}</ul>`) : "") +
-      (recs.length ? wide("recordings", "Talks and interviews", D.caseStudies.filter((t) => recs.some((r) => r.caseStudy === t.id)).map((t) =>
+      (recs.length ? wide("recordings", "Talks and interviews", `<p class="res-note">Links marked <span aria-hidden="true">↗</span><span class="visually-hidden">with an arrow</span> open the original site in a new tab.</p>` + D.caseStudies.filter((t) => recs.some((r) => r.caseStudy === t.id)).map((t) =>
         `<h3 class="res-group"><a href="research.html#case-study-${esc(t.id)}">Case Study ${esc(t.number)}: ${esc(t.subtitle || t.title)}</a></h3><ul class="rows">${recs.filter((r) => r.caseStudy === t.id).map(recRow).join("")}</ul>`).join("")) : "");
   };
 
