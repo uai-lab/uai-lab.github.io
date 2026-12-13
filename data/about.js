@@ -21,7 +21,7 @@ LAB.about = {
   ],
   history: [
     { year: "2022", text: "Dr. Fan is appointed as the SSHRC Tier II Canada Research Chair (CRC) in Technology and Social Change, endowed by the Government of Canada." },
-    { year: "2023", text: "The U&AI Lab opens at the University of Waterloo (UW) with funding from the Canada Foundation for Innovation’s John R. Evans Leaders Fund, in association with Dr. Fan’s CRC." },
+    { year: "2023", text: "The U&AI Lab opens at the University of Waterloo (UW) with funding from the Canada Foundation for Innovation’s John R. Evans Leaders Fund, in association with Dr. Fan’s CRC. Dr. Jin Sol Kim becomes Lab Manager." },
     { year: "2024", text: "Dr. Fan is selected as a delegate for the Canadian Science Policy Centre’s Science Meets Parliament program and for the International Science Council’s Global Roster of Experts." },
     { year: "2025", text: "Dr. Fan becomes Co-Director of the TRuST Scholarly Network with Nobel Laureate Donna Strickland. The U&AI Lab partners with UW Engineering’s SEMI Lab for its [Case Study 2](research.html#theme-data) on facial recognition, and Dr. Fan partners with the Future of Work Institute and Google as a Co-PI." },
     { year: "2026", text: "Dr. Fan receives internal UW funding to launch “TRuST and Innovation” through the TRuST Network, part of the Lab’s [Case Study 4](research.html#theme-literacy)." }
@@ -44,6 +44,6 @@ LAB.about = {
   partners: [
     { name: "Royal Canadian Institute for Science", description: "Collaborates with the Lab on public engagement.", url: "https://www.rciscience.ca/" },
     { name: "Sunnyside Middle School, Kitchener", description: "Hosted the Lab’s 2024 workshops on creative and critical prompt engineering with 250 students.", url: "" },
-    { name: "Communitech", description: "Hosts Dr. Fan’s ethics workshops for co-op students integrating AI into company workflows, through its [AI@Work program](https://www.communitech.ca/programs/ai-at-work/).", url: "https://www.communitech.ca/" }
+    { name: "Communitech Hub", description: "Hosts Dr. Fan and Dr. Kim’s ethics workshops for co-op students integrating AI into company workflows, through its [AI@Work program](https://www.communitech.ca/programs/ai-at-work/).", url: "https://www.communitech.ca/" }
   ]
 };
