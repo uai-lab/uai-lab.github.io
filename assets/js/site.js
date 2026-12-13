@@ -629,7 +629,7 @@
   ];
   /* The footer's "Explore" list, in this order. */
   const FOOTER_LINKS = [["about.html", "About"], ["people.html", "People"], ["research.html", "Research and projects"], ["outputs.html", "Outputs"], ["resources.html", "Resources"], ["news.html", "News and events"], ["join.html", "Join us"], ["contact.html", "Contact"], ["accessibility.html", "Accessibility"]];
-  const QUICK = [["about.html", "About", "about"], ["people.html", "People", "people"], ["research.html", "Research and projects", "research"], ["outputs.html", "Outputs", "outputs"], ["news.html", "News and events", "news"]];
+  const QUICK = [["about.html", "About", "about"], ["people.html", "People", "people"], ["research.html", "Research and projects", "research"], ["outputs.html", "Outputs", "outputs"], ["resources.html", "Resources", "resources"], ["news.html", "News and events", "news"]];
   const navKey = { project: "research", person: "people" }[page] || page;
   const nameParts = S.name.split(" ");
   const logoLast = nameParts.length > 1 ? nameParts.pop() : "";
