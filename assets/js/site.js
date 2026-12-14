@@ -299,7 +299,7 @@
     const latest = D.news.filter((n) => !isUpcoming(n)).sort(byDateDesc).slice(0, 4);
     return `
     <section class="wrap intro" aria-labelledby="intro-title">
-      <h1 id="intro-title"><span class="visually-hidden">${esc(S.name)}. </span>${emph(S.tagline)}</h1>
+      <h1 id="intro-title"><span class="visually-hidden">${esc(S.name)}. </span>${S.tagline.split("\n").map((l) => emph(l).replace(/ (\S+)$/, "&nbsp;$1")).join("<br>")}</h1>
       <p>${esc(S.intro)}</p>
     </section>
     ${D.caseStudies.length ? `<section class="wrap sec" aria-labelledby="s-research">

@@ -9,7 +9,7 @@
     text in "double quotes", and items are separated by commas. One missing comma or quote
     hides this section on the site. If text needs quotation marks, use curly ones: “like this”.
   - Empty text ("") or empty lists ([]) are simply hidden on the site. Fill them in when you can.
-  - In the tagline, wrap a word in *asterisks* to show it in italics.
+  - In the tagline, wrap a word in *asterisks* to show it in italics, and write \n to start a new line.
   - Update lastUpdated whenever you change any content file.
 */
 
@@ -17,7 +17,7 @@ window.LAB = window.LAB || {};
 
 LAB.site = {
   name: "U&AI Lab",
-  tagline: "The social side of AI, made *visible*.",
+  tagline: "The social side of AI,\nmade *visible*.",
   intro: "The U&AI Lab (pronounced “you and AI”) at the University of Waterloo uncovers the biases and harms built into AI software, data, and hardware, and turns that research into scholarly papers, interactive tools, educational games, and workshops.",
   disciplines: ["Media studies", "Science and technology studies", "Critical AI studies", "Interactive storytelling", "Critical design", "Research-creation"],
   faculty: "Faculty of Arts",
