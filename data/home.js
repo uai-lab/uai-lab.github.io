@@ -26,7 +26,7 @@ LAB.site = {
   email: "unseen.ai.lab@gmail.com",
   directorEmail: "lychee@uwaterloo.ca", /* Dr. Fan’s university email, shown on the Contact page */
   landAcknowledgement: "The U&AI Lab and its members work on the traditional territory of the Attawandaron (Neutral), Anishnaabeg, and Haudenosaunee peoples. The University of Waterloo is situated on the Haldimand Tract, land promised and given to Six Nations, which includes six miles on each side of the Grand River.",
-  lastUpdated: "2026-12-12",
+  lastUpdated: "2026-12-13",
   copyrightHolder: "U&AI Lab",
   contentLicense: { name: "", url: "" },
   accessNote: "",
