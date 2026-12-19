@@ -335,8 +335,8 @@ LAB.projects = [
   },
   {
     id: "arts-ai-taskforce",
-    image: "assets/img/projects/arts-ai-task-force/main.jpg",
-    imageAlt: "Arts AI Task Force banner",
+    image: "assets/img/projects/arts-ai-task-force/arts-ai.jpg",
+    imageAlt: "Arts AI: Innovative. Responsible. Creative.",
     title: "Arts AI Task Force",
     caseStudies: ["public"],
     status: "ongoing",
