@@ -25,11 +25,17 @@
 
 window.LAB = window.LAB || {};
 
-/* The photo at the top of the People page. Set src to "" to hide it. */
-LAB.peoplePhoto = {
-  src: "assets/img/people/uai-lab-group.jpg",
-  alt: "Dr. Fan with Lab members and colleagues around a restaurant table"
-};
+/* The scrolling row of photos at the top of the People page, in this order. Files go in assets/img/projects/uai-lab-people/.
+   alt says what the photo shows, for people who can’t see it. An empty list hides the row. */
+LAB.peoplePhotos = [
+  { src: "assets/img/projects/uai-lab-people/uai-lab-group.jpg", alt: "Dr. Fan with Lab members and colleagues around a restaurant table" },
+  { src: "assets/img/projects/uai-lab-people/01.jpg", alt: "Dr. Fan and three Lab members in front of a Lab research poster at a conference" },
+  { src: "assets/img/projects/uai-lab-people/02.jpg", alt: "Dr. Fan and three colleagues at a conference reception" },
+  { src: "assets/img/projects/uai-lab-people/03.jpg", alt: "Dr. Fan and five colleagues wearing conference badges in front of an indoor garden" },
+  { src: "assets/img/projects/uai-lab-people/04.jpg", alt: "Dr. Fan and her co-presenter in front of their title slide, “The Evolution of Siri’s Sexism & Apple’s Corporate Social Responsibility”" },
+  { src: "assets/img/projects/uai-lab-people/05.jpg", alt: "Dr. Fan and three Lab members beside the Lab’s poster on synthetic data marketing" },
+  { src: "assets/img/projects/uai-lab-people/06.jpg", alt: "Dr. Fan beside the Lab’s poster, “Analyzing Technosolutionism in Image-Based Synthetic Data Marketing”" }
+];
 
 /*
   group is one of: "Director", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students",

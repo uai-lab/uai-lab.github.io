@@ -6,9 +6,12 @@
 .logo, .ft .ft-logo { font-weight: 600; }
 .logo span, .ft .ft-logo span { font-weight: 400; }
 
-/* People: the group photo above the Director. */
-.people-photo { margin-block: clamp(1.5rem, 4vw, 2.5rem); }
-.people-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 816; }
+/* People: the scrolling photos above the Director. The heading is for screen readers only. */
+.people-photos { margin-block: clamp(1rem, 3vw, 1.75rem); }
+.people-photos .photo-group { margin-top: 0; }
+.people-photos .type-top { justify-content: flex-end; }
+.people-photos .type-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 48.01rem) { .people-photos .photo-strip img { height: 20rem; } }
 
 /* Home: the next event's photo, under the Coming soon heading. */
 .soon-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 1rem; }
