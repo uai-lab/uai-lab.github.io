@@ -311,7 +311,7 @@
     const outs = D.outputs.filter((o) => list(o.authors).some((a) => bare(a).startsWith(bare(p.name)) || sameName(a, p.name))).sort((a, b) => (b.year || 0) - (a.year || 0));
     const authorKey = (list(D.outputAuthors).find((a) => a && sameName(a.name, p.name)) || { name: bare(p.name) }).name;
     /* Roles, under the photo: the roles list if there is one; otherwise the title, split at its first comma into role and place. */
-    const roles = list(p.roles).length ? p.roles : String(p.title || "").split("; ").filter(Boolean).map((t) => {
+    const roles = p.showRoles === false ? [] : list(p.roles).length ? p.roles : String(p.title || "").split("; ").filter(Boolean).map((t) => {
       const i = t.indexOf(", ");
       return i < 0 ? { title: t } : { title: t.slice(0, i), place: t.slice(i + 2) };
     });
@@ -323,8 +323,13 @@
       ["Now", p.status === "alumni" ? esc(p.now) : ""],
       ["Links", list(p.links).length ? `<ul class="arrow-list">${p.links.map((l) => linkItem({ ...l, icon: iconFor(l.url) })).join("")}</ul>` : ""]
     ].filter(([, v]) => v);
+    /* Under the name: a button to the person's own website (with a line above it) and the pronunciation button. */
+    const site = p.website && p.website.url ? p.website : null;
+    const siteBtn = site ? `<a class="site-btn" href="${esc(site.url)}" target="_blank" rel="noopener">${esc(site.label)}<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true">↗︎</span></a>` : "";
+    const pron = p.pronunciation ? (p.pronunciationAudio ? `<button type="button" class="pron-pill" data-audio="${esc(p.pronunciationAudio)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Pronunciation<span class="visually-hidden">: play how to say ${esc(plain(p.name))}</span></button>` : `<a class="pron-pill" href="${esc(p.pronunciation)}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Pronunciation<span class="visually-hidden"> of ${esc(plain(p.name))} (opens in a new tab)</span></a>`) : "";
+    const under = (site && site.note ? `<p class="lede">${esc(site.note)}</p>` : "") + (siteBtn || pron ? `<p class="pronounce">${siteBtn}${pron}</p>` : "");
     return `<article>
-      ${head(p.name, "", `<a class="back" href="people.html"><span aria-hidden="true">←</span> All people</a>`, p.pronunciation ? (p.pronunciationAudio ? `<p class="pronounce"><button type="button" class="pron-pill" data-audio="${esc(p.pronunciationAudio)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Pronunciation<span class="visually-hidden">: play how to say ${esc(plain(p.name))}</span></button></p>` : `<p class="pronounce"><a class="pron-pill" href="${esc(p.pronunciation)}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Pronunciation<span class="visually-hidden"> of ${esc(plain(p.name))} (opens in a new tab)</span></a></p>`) : "")}
+      ${head(p.name, "", `<a class="back" href="people.html"><span aria-hidden="true">←</span> All people</a>`, under)}
       <section class="wrap"><div class="split">
         <div>
           <div class="portrait">${p.photo ? `<img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}">` : art(p.name)}</div>

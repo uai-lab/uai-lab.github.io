@@ -26,3 +26,8 @@
 /* Profiles: roles under the photo. */
 .appt-side { margin-bottom: 1.5rem; }
 .appt-side .appt-head { margin-top: 0; }
+
+/* Profiles: the button under the name that goes to the person's own website. */
+.site-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .55rem 1.4rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+.site-btn:hover { background: var(--paper); color: var(--ink); }
+.site-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

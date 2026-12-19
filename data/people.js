@@ -15,7 +15,9 @@
   - labLine replaces the “In the Lab” years on a person’s page with a sentence, such as “Founded the Lab in 2023”.
   - On a person’s page, the title shows under the photo as their role, with everything after its first comma
     (department or place) on a smaller second line. Separate several roles with “; ”.
-    For links or more detail, add a roles list, as in Dr. Fan’s entry; the card on People still uses title.
+    For links or more detail, add roles: [{ title: "…", place: "…" }]; the card on People still uses title.
+  - showRoles: false hides the roles on that person’s page (used for Dr. Fan, whose roles are on her own website).
+  - website (optional) shows a large button under the person’s name: { url: "…", label: "…", note: "a line above the button" }.
   - caseStudy names the Lab case study the person works on. It shows on their page once filled in.
   - supervision names a postdoc’s or student’s supervisors, if other than (or in addition to) Dr. Fan.
   - pronunciation (optional) is a link to a name-pronunciation page, shown under the person’s name.
@@ -50,25 +52,17 @@ LAB.peoplePhotos = [
 */
 LAB.people = [
   {
-    id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", status: "current", showOutputs: false, showProjects: false,
+    id: "lai-tze-fan", name: "Dr. Lai-Tze Fan", status: "current", showOutputs: false, showProjects: false, showRoles: false,
     labLine: "Founded the Lab in 2023",
     pronunciation: "https://www.name-coach.com/lai-tze-fan", pronunciationAudio: "assets/audio/lai-tze-fan-name.mp3",
     group: "Director", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor", years: "2023–present",
-    roles: [
-      { title: "[Canada Research Chair](https://www.chairs-chaires.gc.ca/about_us-a_notre_sujet/index-eng.aspx) (SSHRC Tier 2)", place: "Technology and Social Change, University of Waterloo" },
-      { title: "Associate Professor", place: "[Social, Political and Historical Research](https://uwaterloo.ca/school-social-political-historical-research/); [Critical and Creative Humanities](https://uwaterloo.ca/school-critical-creative-humanities/), University of Waterloo" },
-      { title: "Associate Professor II", place: "[Center for Digital Narrative](https://www.uib.no/forskning/forskningssentre/senter-for-digitale-fortellinger), University of Bergen, Norway" },
-      { title: "Founder and Director", place: "U&AI Lab" },
-      { title: "Co-Director", place: "[TRuST Network](https://uwaterloo.ca/trust-research-undertaken-science-technology-scholarly-network/)" }
-    ],
+    website: { url: "https://laitzefan.github.io/index.html", label: "Visit laitzefan.github.io", note: "Find Dr. Fan’s full biography, research, CV, news, and media kit on her website." },
     bio: [
-      "Lai-Tze Fan is an interdisciplinary researcher who combines media studies, science and technology studies, science communication, interactive storytelling, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks.",
-      "She is the Canada Research Chair (SSHRC Tier 2) in Technology and Social Change at the University of Waterloo, Canada, where she is an Associate Professor in the School of Social, Political and Historical Research and the School of Critical and Creative Humanities. She is also an Associate Professor II in the Center for Digital Narrative at the University of Bergen, Norway.",
-      "Her awards include the Canadian Society for Digital Humanities’ Outstanding Early Career Award (2026), Waterloo’s Arts Award for Excellence in Research (2023), the Electronic Literature Organization’s N. Katherine Hayles Award for Criticism (2022), and the Alliance of Digital Humanities Organizations’ Young Scholar Prize (2015).",
-      "She is Co-Director of the TRuST Network, an Editor of *electronic book review*, and co-founder of *the digital review*."
+      "Lai-Tze Fan is the founder and Director of the U&AI Lab. She is the Canada Research Chair (SSHRC Tier 2) in Technology and Social Change and an Associate Professor at the University of Waterloo, Canada.",
+      "Her interdisciplinary research combines media studies, science and technology studies, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks."
     ],
     interests: ["Critical AI studies", "Media studies", "Science and technology studies", "Research-creation", "Interactive storytelling"],
-    links: [{ label: "Personal website", url: "https://laitzefan.github.io/index.html" }], photo: "assets/img/people/lai-tze-fan.jpg"
+    links: [], photo: "assets/img/people/lai-tze-fan.jpg"
   },
   {
     id: "jin-sol-kim", name: "Dr. Jin Sol Kim", status: "current",
