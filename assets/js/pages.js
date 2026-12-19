@@ -323,11 +323,11 @@
       ["Now", p.status === "alumni" ? esc(p.now) : ""],
       ["Links", list(p.links).length ? `<ul class="arrow-list">${p.links.map((l) => linkItem({ ...l, icon: iconFor(l.url) })).join("")}</ul>` : ""]
     ].filter(([, v]) => v);
-    /* Under the name: a button to the person's own website (with a line above it) and the pronunciation button. */
+    /* Under the name: the pronunciation button, then a button to the person's own website. */
     const site = p.website && p.website.url ? p.website : null;
     const siteBtn = site ? `<a class="site-btn" href="${esc(site.url)}" target="_blank" rel="noopener">${esc(site.label)}<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true">↗︎</span></a>` : "";
     const pron = p.pronunciation ? (p.pronunciationAudio ? `<button type="button" class="pron-pill" data-audio="${esc(p.pronunciationAudio)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Pronunciation<span class="visually-hidden">: play how to say ${esc(plain(p.name))}</span></button>` : `<a class="pron-pill" href="${esc(p.pronunciation)}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Pronunciation<span class="visually-hidden"> of ${esc(plain(p.name))} (opens in a new tab)</span></a>`) : "";
-    const under = (site && site.note ? `<p class="lede">${esc(site.note)}</p>` : "") + (siteBtn || pron ? `<p class="pronounce">${siteBtn}${pron}</p>` : "");
+    const under = siteBtn || pron ? `<p class="pronounce">${pron}${siteBtn}</p>` : "";
     return `<article>
       ${head(p.name, "", `<a class="back" href="people.html"><span aria-hidden="true">←</span> All people</a>`, under)}
       <section class="wrap"><div class="split">

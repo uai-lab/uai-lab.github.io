@@ -17,7 +17,7 @@
     (department or place) on a smaller second line. Separate several roles with “; ”.
     For links or more detail, add roles: [{ title: "…", place: "…" }]; the card on People still uses title.
   - showRoles: false hides the roles on that person’s page (used for Dr. Fan, whose roles are on her own website).
-  - website (optional) shows a large button under the person’s name: { url: "…", label: "…", note: "a line above the button" }.
+  - website (optional) shows a large button under the person’s name: { url: "…", label: "…" }.
   - caseStudy names the Lab case study the person works on. It shows on their page once filled in.
   - supervision names a postdoc’s or student’s supervisors, if other than (or in addition to) Dr. Fan.
   - pronunciation (optional) is a link to a name-pronunciation page, shown under the person’s name.
@@ -56,7 +56,7 @@ LAB.people = [
     labLine: "Founded the Lab in 2023",
     pronunciation: "https://www.name-coach.com/lai-tze-fan", pronunciationAudio: "assets/audio/lai-tze-fan-name.mp3",
     group: "Director", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor", years: "2023–present",
-    website: { url: "https://laitzefan.github.io/index.html", label: "Visit laitzefan.github.io", note: "Find Dr. Fan’s full biography, research, CV, news, and media kit on her website." },
+    website: { url: "https://laitzefan.github.io/index.html", label: "Visit laitzefan.github.io" },
     bio: [
       "Lai-Tze Fan is the founder and Director of the U&AI Lab. She is the Canada Research Chair (SSHRC Tier 2) in Technology and Social Change and an Associate Professor at the University of Waterloo, Canada.",
       "Her interdisciplinary research combines media studies, science and technology studies, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks."
