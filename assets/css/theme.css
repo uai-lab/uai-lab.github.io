@@ -22,3 +22,7 @@
 .lead-row + section { margin-top: 2.5rem; }
 .lead-row .home-grid.g4 { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 40rem) { .lead-row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } }
+
+/* Profiles: roles under the photo. */
+.appt-side { margin-bottom: 1.5rem; }
+.appt-side .appt-head { margin-top: 0; }

@@ -13,7 +13,7 @@
   - showOutputs: false hides the Outputs list on that person’s page (used for Dr. Fan, whose list is too long).
   - showProjects: false hides the person’s projects on their page (used for Dr. Fan, who is on every project).
   - labLine replaces the “In the Lab” years on a person’s page with a sentence, such as “Founded the Lab in 2023”.
-  - On a person’s page, the title shows under the bio as their role, with everything after its first comma
+  - On a person’s page, the title shows under the photo as their role, with everything after its first comma
     (department or place) on a smaller second line. Separate several roles with “; ”.
     For links or more detail, add a roles list, as in Dr. Fan’s entry; the card on People still uses title.
   - caseStudy names the Lab case study the person works on. It shows on their page once filled in.

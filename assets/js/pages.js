@@ -305,7 +305,7 @@
     const projs = D.projects.filter((pr) => teamIds(pr).includes(p.id));
     const outs = D.outputs.filter((o) => list(o.authors).some((a) => bare(a).startsWith(bare(p.name)) || sameName(a, p.name))).sort((a, b) => (b.year || 0) - (a.year || 0));
     const authorKey = (list(D.outputAuthors).find((a) => a && sameName(a.name, p.name)) || { name: bare(p.name) }).name;
-    /* Roles, under the bio: the roles list if there is one; otherwise the title, split at its first comma into role and place. */
+    /* Roles, under the photo: the roles list if there is one; otherwise the title, split at its first comma into role and place. */
     const roles = list(p.roles).length ? p.roles : String(p.title || "").split("; ").filter(Boolean).map((t) => {
       const i = t.indexOf(", ");
       return i < 0 ? { title: t } : { title: t.slice(0, i), place: t.slice(i + 2) };
@@ -323,12 +323,12 @@
       <section class="wrap"><div class="split">
         <div>
           <div class="portrait">${p.photo ? `<img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}">` : art(p.name)}</div>
+          ${roles.length ? `<div class="appt-side"><h2 class="appt-head">${roles.length > 1 ? "Roles" : "Role"}</h2><ul class="appt-list">${roles.map((r) => `<li>${rich(r.title)}${r.place ? `<span class="appt-place">${rich(r.place)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
           <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
         </div>
         <div>
           <h2 class="visually-hidden">Biography</h2>
           <div class="prose">${paras(p.bio)}</div>
-          ${roles.length ? `<div class="appt-below"><h2 class="appt-head">${roles.length > 1 ? "Roles" : "Role"}</h2><ul class="appt-list">${roles.map((r) => `<li>${rich(r.title)}${r.place ? `<span class="appt-place">${rich(r.place)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
           ${list(p.interests).length ? `<h3 style="font-size:1.1rem;font-weight:600;margin-top:2rem">Research interests</h3><ul class="chips">${p.interests.map((i) => `<li class="chip">${esc(i)}</li>`).join("")}</ul>` : ""}
         </div>
       </div></section>
