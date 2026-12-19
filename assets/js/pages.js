@@ -225,7 +225,7 @@
         <div><label for="f-status">Status</label><select id="f-status"><option value="">All</option>${Object.entries(STATUS).filter(([k]) => D.projects.some((p) => p.status === k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
       </form>
       <p class="result-count" id="project-count" role="status" aria-live="polite"></p>
-      ${cardRow("Projects", [], "project-list")}`;
+      ${cardRow("Projects", [], { id: "project-list", scroll: false })}`;
     return head("Research and projects", D.researchIntro) + wide("case-studies", "Case studies", `<ul class="rows">${caseStudyRows}</ul>`) + wide("projects", "Projects", filters);
   };
 
