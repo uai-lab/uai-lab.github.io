@@ -31,11 +31,3 @@
 .site-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .55rem 1.4rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
 .site-btn:hover { background: var(--paper); color: var(--ink); }
 .site-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-
-/* Home: the headline and text fill the first screen at any window size, so the next section starts after scrolling.
-   The subtracted amount is the height of the header (shorter on phones, where the tabs fold into the menu). */
-@media screen {
-  .intro { min-height: calc(100vh - 4.25rem); min-height: calc(100svh - 4.25rem); display: flex; flex-direction: column; justify-content: center; }
-  .intro > h1, .intro > p { width: 100%; }
-}
-@media screen and (min-width: 48.01rem) { .intro { min-height: calc(100vh - 7rem); min-height: calc(100svh - 7rem); } }
