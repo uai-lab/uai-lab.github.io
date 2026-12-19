@@ -34,7 +34,9 @@ Put images in `assets/img/` and refer to them by path, for example `photo: "asse
 
 Until you add photos, projects, news, and people show generated abstract artwork. Add a photo by setting `image` (projects) or `photo` (people).
 
-The site uses two self-hosted fonts, both under the SIL Open Font License: **Fraunces** for headings and **Public Sans** for text. They are stored in `assets/fonts/`.
+The design (styles, header, footer, cards, photo viewer, and fonts) comes from the [shared template](https://github.com/uai-lab/site-template), which this site and laitzefan.github.io both load live. Change it there, and it changes on both sites.
+
+The site uses two fonts, both under the SIL Open Font License: **Fraunces** for headings and **Public Sans** for text. They are stored in the shared template.
 
 ## Previewing locally
 
@@ -50,7 +52,7 @@ Then go to http://localhost:8000.
 
 - Hosted by GitHub Pages from the `main` branch, root folder (`Settings → Pages`).
 - `.nojekyll` tells GitHub to serve the files as-is.
-- The site uses no cookies, tracking, analytics, or third-party scripts. A Content-Security-Policy tag in each page only allows the site's own files to load. The one exception is click-to-load players on the Resources page: YouTube (no-cookie), Vimeo (do-not-track), Spotify, SoundCloud, and Echo360 players load only after a visitor selects “Play here”. Their hosts are listed in `frame-src` in every `.html` file; to add another player host, update that list in every file and in `playerFor()` in `assets/js/site.js`.
+- The site uses no cookies, tracking, analytics, or third-party scripts. A Content-Security-Policy tag in each page only allows the site's own files and the Lab's shared template to load. The one exception is click-to-load players on the Resources page: YouTube (no-cookie), Vimeo (do-not-track), Spotify, SoundCloud, and Echo360 players load only after a visitor selects “Play here”. Their hosts are listed in `frame-src` in every `.html` file; to add another player host, update that list in every file and in `playerFor()` in `assets/js/site.js`.
 
 ## Accessibility
 
@@ -70,16 +72,15 @@ index.html, about.html, research.html, project.html, people.html, person.html,
 outputs.html, news.html, resources.html, join.html, contact.html,
 accessibility.html, search.html, 404.html
 data/*.js              all content, one file per section (home, research, people, news, ...)
-assets/css/style.css   design
-assets/js/site.js      builds pages from the content file
-assets/js/art.js       generates placeholder artwork
+assets/css/theme.css   the few design choices for this site only (text font, logo)
+assets/js/pages.js     which sections go on each page, and the menu
 assets/img/            images and favicon
-assets/fonts/          Fraunces and Public Sans fonts (SIL OFL)
+(shared design)        https://github.com/uai-lab/site-template
 ```
 
 ## Copyright
 
-© U&AI Lab. All rights reserved unless a license is stated in `data/home.js`. The Fraunces and Public Sans fonts are licensed separately under the SIL Open Font License (`assets/fonts/Fraunces-OFL.txt`, `assets/fonts/PublicSans-OFL.txt`).
+© U&AI Lab. All rights reserved unless a license is stated in `data/home.js`. The Fraunces and Public Sans fonts are licensed separately under the SIL Open Font License (see the shared template).
 
 ## Hidden drafts
 

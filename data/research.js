@@ -66,6 +66,13 @@ LAB.caseStudies = [
 LAB.projects = [
   {
     id: "hands-in-the-stack",
+    image: "assets/img/projects/hands-in-the-stack/main.jpg",
+    imageAlt: "*Hands in the Stack*",
+    gallery: [
+      { src: "assets/img/projects/hands-in-the-stack/01.jpg", alt: "U&AI Lab members at a conference" },
+      { src: "assets/img/projects/hands-in-the-stack/02.jpg", alt: "U&AI Lab members at a conference" },
+      { src: "assets/img/projects/hands-in-the-stack/03.jpg", alt: "U&AI Lab members at a conference" }
+    ],
     title: "*Hands in the Stack*",
     fullTitle: "*Hands in the Stack: A VR Journey through AI’s Hardware Supply Chain*",
     caseStudies: ["hardware"],
@@ -84,7 +91,6 @@ LAB.projects = [
     ],
     partners: [],
     funding: [],
-    image: ""
   },
   {
     id: "prrism",
@@ -133,6 +139,16 @@ LAB.projects = [
   },
   {
     id: "responsible-frt",
+    image: "assets/img/projects/responsible-frt/main.jpg",
+    imageAlt: "Dr. Fan speaking, IEEE ETHICS conference, 2025",
+    gallery: [
+      { src: "assets/img/projects/responsible-frt/01.jpg", alt: "Research poster at the IEEE ETHICS conference, 2025" },
+      { src: "assets/img/projects/responsible-frt/02.jpg", alt: "U&AI Lab members at a conference" },
+      { src: "assets/img/projects/responsible-frt/03.jpg", alt: "Dr. Fan speaking, Brock University" },
+      { src: "assets/img/projects/responsible-frt/04.jpg", alt: "U&AI Lab members at a conference" },
+      { src: "assets/img/projects/responsible-frt/05.jpg", alt: "op-ed with Mary Wells" },
+      { src: "assets/img/projects/responsible-frt/06.jpg", alt: "*Toronto Star* op-ed by Lai-Tze Fan, Ashley Mehlenbacher, and Mary Wells, 2024", credit: "*Toronto Star*, 1 October 2024" }
+    ],
     title: "Interdisciplinary Approaches toward Responsible Facial Recognition AI",
     caseStudies: ["data"],
     status: "ongoing",
@@ -160,10 +176,21 @@ LAB.projects = [
       { name: "Waterloo.AI Nexus Seed Funding (2024–2025)", amount: 20000 },
       { name: "Bob Harding and Lois Claxton Humanities and Social Sciences Endowment Fund, University of Waterloo (2025–2026)", amount: 7000 }
     ],
-    image: ""
   },
   {
     id: "unseen-hands",
+    image: "assets/img/projects/unseen-hands/main.jpg",
+    imageAlt: "Historical photo of a woman typing on a typewriter",
+    gallery: [
+      { src: "assets/img/projects/unseen-hands/01.jpg", alt: "Dr. Fan speaking, Electronic Literature Organization keynote, 2021" },
+      { src: "assets/img/projects/unseen-hands/02.jpg", alt: "U&AI Lab members at a conference" },
+      { src: "assets/img/projects/unseen-hands/03.jpg", alt: "Typewriter from Dr. Fan’s research archive" },
+      { src: "assets/img/projects/unseen-hands/04.jpg", alt: "Typewriter from Dr. Fan’s research archive" },
+      { src: "assets/img/projects/unseen-hands/05.jpg", alt: "Typewriter from Dr. Fan’s research archive" },
+      { src: "assets/img/projects/unseen-hands/06.jpg", alt: "Historical photo of a woman at a word processor", credit: "Woman at a word processor" },
+      { src: "assets/img/projects/unseen-hands/07.jpg", alt: "Historical photo of programmers at the ENIAC computer", credit: "Programmers at ENIAC, US Army photo, c. 1946, public domain" },
+      { src: "assets/img/projects/unseen-hands/08.jpg", alt: "Historical photo of switchboard operators", credit: "Telephone switchboard operators, historical photograph" }
+    ],
     title: "Unseen Hands: The Gendered Design of Technology from Typewriters to AI Assistants",
     caseStudies: ["software"],
     status: "ongoing",
@@ -180,10 +207,17 @@ LAB.projects = [
       { name: "SSHRC Insight Development Grant (2020–2022)", amount: 45231 },
       { name: "SSHRC Explore Seed Grant, University of Waterloo (2019–2020)", amount: 7000 }
     ],
-    image: ""
   },
   {
     id: "ai-writing-creativity",
+    image: "assets/img/projects/ai-writing-creativity/main.jpg",
+    imageAlt: "Poster for a talk by Dr. Fan, 2026",
+    gallery: [
+      { src: "assets/img/projects/ai-writing-creativity/01.jpg", alt: "Artwork" },
+      { src: "assets/img/projects/ai-writing-creativity/02.jpg", alt: "Dr. Fan speaking, Center for Digital Narrative, University of Bergen" },
+      { src: "assets/img/projects/ai-writing-creativity/03.jpg", alt: "Dr. Fan speaking, Toulouse" },
+      { src: "assets/img/projects/ai-writing-creativity/04.jpg", alt: "Dr. Fan speaking, University of Toronto Scarborough" }
+    ],
     title: "AI, Writing, and Creativity",
     caseStudies: ["software"],
     status: "ongoing",
@@ -196,10 +230,21 @@ LAB.projects = [
     team: ["lai-tze-fan"],
     partners: [],
     funding: [],
-    image: ""
   },
   {
     id: "trust",
+    image: "assets/img/projects/trust/main.jpg",
+    imageAlt: "Panel, TRuST Network AI event, 2023",
+    gallery: [
+      { src: "assets/img/projects/trust/01.jpg", alt: "Dr. Fan with colleagues" },
+      { src: "assets/img/projects/trust/02.jpg", alt: "Dr. Fan with colleagues" },
+      { src: "assets/img/projects/trust/03.jpg", alt: "Dr. Fan with colleagues" },
+      { src: "assets/img/projects/trust/04.jpg", alt: "Event at the Balsillie School of International Affairs" },
+      { src: "assets/img/projects/trust/05.jpg", alt: "Panel, TRuST Network AI event, 2023" },
+      { src: "assets/img/projects/trust/06.jpg", alt: "Panel, TRuST Network AI event, 2023" },
+      { src: "assets/img/projects/trust/07.jpg", alt: "Panel, TRuST Network AI event, 2023" },
+      { src: "assets/img/projects/trust/08.jpg", alt: "Poster for a talk by Dr. Fan, 2025" }
+    ],
     title: "TRuST Scholarly Network",
     caseStudies: ["public"],
     status: "ongoing",
@@ -233,10 +278,20 @@ LAB.projects = [
       { name: "University of Waterloo Provost funding (2025–2027)", amount: 200000 },
       { name: "University of Waterloo internal funding: “TRuST and Innovation” (2026–2028)", amount: 183662 }
     ],
-    image: ""
   },
   {
     id: "ai-literacy",
+    image: "assets/img/projects/ai-literacy/main.jpg",
+    imageAlt: "Panel, gender and technology, Kitchener-Waterloo",
+    gallery: [
+      { src: "assets/img/projects/ai-literacy/01.jpg", alt: "Podcast featuring Dr. Fan" },
+      { src: "assets/img/projects/ai-literacy/02.jpg", alt: "Poster for a talk by Dr. Fan, 2025" },
+      { src: "assets/img/projects/ai-literacy/03.jpg", alt: "Poster for a talk by Dr. Fan, 2024" },
+      { src: "assets/img/projects/ai-literacy/04.jpg", alt: "Poster for a talk by Dr. Fan, 2023" },
+      { src: "assets/img/projects/ai-literacy/05.jpg", alt: "Poster for a talk by Dr. Fan, 2025" },
+      { src: "assets/img/projects/ai-literacy/06.jpg", alt: "Dr. Fan speaking, AI literacy", credit: "Diagram from the Stanford AI Lab blog, “LinkBERT,” 2022" },
+      { src: "assets/img/projects/ai-literacy/07.jpg", alt: "Dr. Fan speaking, AI literacy" }
+    ],
     title: "AI Literacy and Public Education",
     caseStudies: ["public"],
     status: "ongoing",
@@ -256,10 +311,11 @@ LAB.projects = [
       { name: "Sunnyside Middle School, Kitchener" }
     ],
     funding: [],
-    image: ""
   },
   {
     id: "future-of-work",
+    image: "assets/img/projects/future-of-work/main.jpg",
+    imageAlt: "Future of Work Institute logo",
     title: "Future of Work Institute: Ethics, Equity, and Responsibility Stream",
     caseStudies: ["public"],
     status: "ongoing",
@@ -276,10 +332,11 @@ LAB.projects = [
     ],
     partners: [{ name: "Google", url: "https://about.google/" }, { name: "Cohere", url: "https://cohere.com/" }, { name: "Communitech Hub", url: "https://www.communitech.ca/" }],
     funding: ["University of Waterloo internal funding: The Future of Work Institute ($450,000, 2025–2028; PI: Dr. Edith Law)"],
-    image: ""
   },
   {
     id: "arts-ai-taskforce",
+    image: "assets/img/projects/arts-ai-task-force/main.jpg",
+    imageAlt: "Arts AI Task Force banner",
     title: "Arts AI Task Force",
     caseStudies: ["public"],
     status: "ongoing",
@@ -296,6 +353,5 @@ LAB.projects = [
     ],
     partners: [{ name: "Waterloo.AI Institute", url: "https://uwaterloo.ca/artificial-intelligence-institute/" }],
     funding: [],
-    image: ""
   }
 ];

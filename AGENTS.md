@@ -9,8 +9,8 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 ## Where things go
 
 - **Content changes go in the `data/` files only**, one file per section: `home.js` (home page and site-wide settings), `research.js`, `people.js`, `news.js`, `outputs.js`, `resources.js`, `about.js`, `join.js`. Each sets one part of `window.LAB`. Do not hard-code content into HTML or JS.
-- `assets/js/site.js` builds every page from those files. Change it only for real layout or behaviour changes.
-- `assets/css/style.css` holds the design. Keep the existing design tokens and colour contrast.
+- `assets/js/pages.js` says which sections go on each page, and holds the menu. Change it only for real layout changes.
+- **The design is shared.** Styles, fonts, the header, footer, cards, scrolling rows, photo viewer, icons, and search come from https://github.com/uai-lab/site-template, which both this site and laitzefan.github.io load live. Change the design there, and it changes on both sites. `assets/css/theme.css` holds the few choices for this site only (text font, logo).
 - The `.html` files are near-identical shells. They differ only in `data-page` and `<title>`. If you change one shell (for example the `<head>`), change all of them the same way.
 - Images go in `assets/img/`, with lowercase, hyphenated file names.
 
@@ -19,8 +19,8 @@ The public website of the U&AI Lab (University of Waterloo), served by GitHub Pa
 1. **Privacy.** Never add personal contact details (personal emails, phone numbers, home addresses), student numbers, grades, unpublished grant text, or internal documents. Only list a person on the site if they have agreed to be listed. Do not commit files from grant applications, HR, or ethics files.
 2. **No secrets.** Never commit API keys, tokens, passwords, or `.env` files. This repo is public.
 3. **No tracking.** No analytics, cookies, trackers, tracking pixels, or third-party scripts, fonts, or CDNs. The site promises this on every page. The only exception, approved by the maintainer, is click-to-load audio and video players on the Resources page: they load only after a visitor selects “Play here”, and their hosts are the only ones listed in `frame-src`.
-4. **Content-Security-Policy.** Every `.html` file has a CSP `<meta>` tag that only allows the site's own files. Do not weaken it, and do not add inline `<script>` blocks or `on…=` event handlers. If an outside resource is truly needed, ask a maintainer first and update the policy in every `.html` file.
-5. **Escape all content.** In `site.js`, wrap every value from the `data/` files or the URL in `esc()` before inserting it into HTML.
+4. **Content-Security-Policy.** Every `.html` file has a CSP `<meta>` tag that only allows the site's own files and the Lab's shared template (`https://uai-lab.github.io/site-template/`). Do not weaken it, and do not add inline `<script>` blocks or `on…=` event handlers. If an outside resource is truly needed, ask a maintainer first and update the policy in every `.html` file.
+5. **Escape all content.** In `pages.js`, wrap every value from the `data/` files or the URL in `esc()` before inserting it into HTML.
 6. **Accessibility (WCAG 2.1 AA).** Keep one `h1` per page, semantic landmarks, visible focus, and keyboard operation. Every meaningful image needs `alt` text; decorative images use `alt=""`. Keep contrast at AA in light and dark mode. Respect reduced motion.
 7. **Relative links only.** Use relative paths (`assets/...`, `people.html`) so the site works locally and on GitHub Pages.
 8. **Keep it static.** Don't add a build system, framework, or dependencies without a maintainer's approval.
@@ -43,7 +43,7 @@ These rules apply everywhere: in every file in `data/` and wherever the text app
 - Open the browser console and confirm there are no errors or CSP violations.
 - Confirm the `data/` file you edited still loads: one missing comma blanks that section, and the console shows an error naming it.
 - Update `lastUpdated` in `data/home.js` when you change content.
-- If you add a new file to `data/`, add its `<script>` tag to every `.html` file, before `assets/js/site.js`.
+- If you add a new file to `data/`, add its `<script>` tag to every `.html` file, before `assets/js/pages.js`.
 - Keep each pull request focused on one change and explain it in plain language. Collaborators are not all programmers.
 
 ## Git

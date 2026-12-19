@@ -1,0 +1,7 @@
+/* U&AI Lab: the few design choices that differ from the shared template
+   (https://github.com/uai-lab/site-template). Everything else is styled there. */
+:root { --font: "Public Sans", "Helvetica Neue", Arial, sans-serif; }
+
+/* The Lab's name: first part bold, "Lab" in a regular weight. */
+.logo, .ft .ft-logo { font-weight: 600; }
+.logo span, .ft .ft-logo span { font-weight: 400; }
