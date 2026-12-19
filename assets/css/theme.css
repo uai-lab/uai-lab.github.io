@@ -17,7 +17,7 @@
 .soon-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 1rem; }
 
 /* People: Director and Lab Manager side by side, with cards the same width as the rows below. */
-.lead-row { display: grid; grid-template-columns: repeat(2, max(8.5rem, (100% - 4.5rem) / 4)); gap: 2.25rem clamp(3rem, 8vw, 6rem); }
+.lead-row { display: grid; grid-template-columns: repeat(2, max(8.5rem, (100% - 4.5rem) / 4)); gap: 2.25rem calc(clamp(3rem, 8vw, 6rem) + 2cm); }
 .wide-sec .lead-row > section { margin: 0; }
 .lead-row + section { margin-top: 2.5rem; }
 .lead-row .home-grid.g4 { grid-template-columns: minmax(0, 1fr); }

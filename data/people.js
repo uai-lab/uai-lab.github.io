@@ -42,6 +42,7 @@ LAB.peoplePhotos = [
   "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars", "Affiliated researchers".
   Affiliated researchers are listed by name and title only, linked to url if given; they get no page of their own.
   A past member can also be listed under Affiliated researchers: add affiliated: { title: "…", url: "…", years: "…" } to their entry.
+  They go at the end of that list, unless you add after: "…" with the id of the person they should follow.
   The years show on their page under “In the Lab” as “(affiliated researcher)”.
   Groups with nobody in them are hidden on the page.
   status is "current" or "alumni". People with status "alumni" are listed under “Past members”,
@@ -147,6 +148,7 @@ LAB.people = [
     id: "karmvir-padda", name: "Dr. Karmvir Padda", status: "alumni",
     group: "Postdoctoral Fellows", title: "Postdoctoral Fellow", years: "2025–2026",
     now: "SSHRC Canada Postdoctoral Research Award Fellow, Sociology, University of Toronto",
+    affiliated: { title: "SSHRC Canada Postdoctoral Research Award Fellow, Sociology, University of Toronto", url: "person.html?id=karmvir-padda", after: "anthony-morgan" },
     bio: [
       "Karmvir Padda is a computational social scientist who studies online harms, the digital manosphere, misogyny, and violent extremism. She is a SSHRC Canada Postdoctoral Research Award Fellow in Sociology at the University of Toronto.",
       "With Dr. Fan, she was a Digital Policy Hub Postdoctoral Fellow at the Centre for International Governance Innovation (CIGI), funded by Mitacs Accelerate, where she worked on online harms, AI, platform governance, and digital policy. She holds a PhD in Sociology and Legal Studies from the University of Waterloo (2025), with a dissertation on misogyny and extremism across forums, podcasts, and manifestos.",

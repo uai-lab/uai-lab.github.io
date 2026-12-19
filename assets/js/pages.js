@@ -283,7 +283,12 @@
     const groups = GROUPS.map((g) => [g, current.filter((p) => p.group === g)]).filter(([, ps]) => ps.length);
     /* Affiliated researchers: their own entries, plus past members who also have an "affiliated" title and link. */
     const affiliated = D.people.filter((p) => p.group === "Affiliated researchers" && p.status !== "alumni")
-      .concat(D.people.filter((p) => p.affiliated).map((p) => ({ name: p.name, title: p.affiliated.title, url: p.affiliated.url })));
+      .concat(D.people.filter((p) => p.affiliated && !p.affiliated.after).map((p) => ({ name: p.name, title: p.affiliated.title, url: p.affiliated.url })));
+    /* after: the id of the person this one follows in the list (the end of the list if that id isn't there). */
+    D.people.filter((p) => p.affiliated && p.affiliated.after).forEach((p) => {
+      const i = affiliated.findIndex((x) => x.id === p.affiliated.after);
+      affiliated.splice(i < 0 ? affiliated.length : i + 1, 0, { name: p.name, title: p.affiliated.title, url: p.affiliated.url });
+    });
     const alumni = D.people.filter((p) => p.status === "alumni");
     const slug = (g) => "g-" + g.toLowerCase().replace(/[^a-z]+/g, "-");
     const groupHtml = ([g, ps]) => `<section aria-labelledby="${slug(g)}"><h3 id="${slug(g)}" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">${esc(g)}</h3><ul class="grid g4 home-grid">${ps.map((x) => personCard(x)).join("")}</ul></section>`;
