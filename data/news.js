@@ -15,6 +15,7 @@
   - "url" links the item’s title. To link words inside the body, write [the words](https://...).
   - To add a photo to an item’s card, put it in assets/img/news/ and add image: "assets/img/news/filename.jpg"
     and imageAlt: "what the photo shows". Items without one get a generated design.
+    The photo of the next upcoming event also shows under “Coming soon” on the home page.
   - Italicize titles of books, journals, newspapers, and dissertations (MLA) with asterisks: *Globe and Mail*.
     Articles, chapters, and conference papers go in “curly quotes” instead.
 */

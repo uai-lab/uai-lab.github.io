@@ -169,7 +169,7 @@
       ${arrow("research.html", "All research and projects")}
     </section>` : ""}
     ${soon ? `<section class="wrap sec" aria-labelledby="s-soon"><div class="soon">
-      <h2 id="s-soon">Coming soon</h2>
+      <div><h2 id="s-soon">Coming soon</h2>${soon.image ? `<img class="soon-img" src="${esc(soon.image)}" alt="${esc(soon.imageAlt || "")}" loading="lazy">` : ""}</div>
       <div><p class="when">${dateRange(soon)}</p><h3 class="t">${emph(soon.title)}</h3><p>${esc(unlink(soon.body))}</p>${arrow(soon.url || "news.html", "Read more")}</div>
     </div></section>` : ""}
     ${later.length ? `<section class="wrap sec" aria-labelledby="s-events">

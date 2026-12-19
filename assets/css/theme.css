@@ -9,3 +9,6 @@
 /* People: the group photo above the Director. */
 .people-photo { margin-block: clamp(1.5rem, 4vw, 2.5rem); }
 .people-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 816; }
+
+/* Home: the next event's photo, under the Coming soon heading. */
+.soon-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 1rem; }
