@@ -46,7 +46,7 @@ LAB.people = [
       "She is Co-Director of the TRuST Network, an Editor of *electronic book review*, and co-founder of *the digital review*."
     ],
     interests: ["Critical AI studies", "Media studies", "Science and technology studies", "Research-creation", "Interactive storytelling"],
-    links: [], photo: ""
+    links: [], photo: "assets/img/people/lai-tze-fan.jpg"
   },
   {
     id: "jin-sol-kim", name: "Dr. Jin Sol Kim", status: "current",
