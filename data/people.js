@@ -58,7 +58,7 @@ LAB.people = [
     group: "Director", title: "Director and Founder; Canada Research Chair (SSHRC Tier 2); Associate Professor", years: "2023–present",
     website: { url: "https://laitzefan.github.io/index.html", label: "Visit laitzefan.github.io" },
     bio: [
-      "Lai-Tze Fan is the founder and Director of the U&AI Lab. She is the Canada Research Chair (SSHRC Tier 2) in Technology and Social Change and an Associate Professor at the University of Waterloo, Canada.",
+      "Lai-Tze Fan is the founder and Director of the U&AI Lab. She is the Canada Research Chair (SSHRC Tier 2) in Technology and Social Change and an Associate Professor at the University of Waterloo, Canada. Dr. Fan co-directs the [TRuST Network](https://uwaterloo.ca/trust-research-undertaken-science-technology-scholarly-network/), which studies public trust in science, technology, and health, with Nobel Laureate Donna Strickland.",
       "Her interdisciplinary research combines media studies, science and technology studies, critical design, and research-creation to understand complex systems of technology and to communicate their benefits and risks."
     ],
     interests: ["Critical AI studies", "Media studies", "Science and technology studies", "Research-creation", "Interactive storytelling"],
