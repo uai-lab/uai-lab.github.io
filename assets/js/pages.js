@@ -91,7 +91,7 @@
       .filter((o) => { const k = plain(o.title).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, n);
   };
   const groupIndex = (t) => { const i = OUTPUT_GROUPS.findIndex((g) => g[2].includes(t)); return i < 0 ? OUTPUT_GROUPS.length - 1 : i; };
-  const GROUPS = ["Director", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students", "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars"];
+  const GROUPS = ["Director", "Lab Manager", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students", "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars"];
 
   const authorsHtml = (authors) => list(authors).map((a) => {
     const p = personByName.get(bare(a)) || D.people.find((x) => bare(a).startsWith(bare(x.name) + " ") || sameName(a, x.name));
@@ -286,10 +286,13 @@
       .concat(D.people.filter((p) => p.affiliated).map((p) => ({ name: p.name, title: p.affiliated.title, url: p.affiliated.url })));
     const alumni = D.people.filter((p) => p.status === "alumni");
     const slug = (g) => "g-" + g.toLowerCase().replace(/[^a-z]+/g, "-");
+    const groupHtml = ([g, ps]) => `<section aria-labelledby="${slug(g)}"><h3 id="${slug(g)}" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">${esc(g)}</h3><ul class="grid g4 home-grid">${ps.map((x) => personCard(x)).join("")}</ul></section>`;
+    /* The Director and the Lab Manager sit side by side, in two columns. */
+    const lead = groups.filter(([g]) => g === "Director" || g === "Lab Manager");
     return head("People", "The researchers, students, and collaborators of the U&AI Lab, past and present.") +
       (D.peoplePhotos.length ? `<div class="wrap people-photos">${photoRow("lab-photos", "Photos of the Lab", D.peoplePhotos)}</div>` : "") +
       `<section class="wrap wide-sec" aria-labelledby="current-members"><h2 id="current-members" class="visually-hidden">Current members</h2>
-        ${groups.map(([g, ps]) => `<section aria-labelledby="${slug(g)}"><h3 id="${slug(g)}" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">${esc(g)}</h3><ul class="grid g4 home-grid">${ps.map((x) => personCard(x)).join("")}</ul></section>`).join("")}
+        ${lead.length ? `<div class="lead-row">${lead.map(groupHtml).join("")}</div>` : ""}${groups.filter((g) => !lead.includes(g)).map(groupHtml).join("")}
       </section>` +
       (affiliated.length ? wide("affiliated", "Affiliated researchers", `<ul class="plain-list arrow-list">${affiliated.map((p) => `<li><p>${link(p.url, esc(p.name))}</p>${p.title ? `<p class="sub">${emph(p.title)}</p>` : ""}</li>`).join("")}</ul>`) : "") +
       (alumni.length ? wide("past-members", "Past members", `<ul class="rows">${alumni.map((p) => `<li><p class="k">${esc(p.years || "Past member")}</p><div><h3 class="t">${hasBio(p) ? `<a href="${personHref(p)}">${esc(p.name)}</a>` : esc(p.name)}</h3><p class="sub">${esc(p.title)}</p>${p.now ? `<p>Now: ${esc(p.now)}</p>` : ""}</div></li>`).join("")}</ul>`) : "");

@@ -38,7 +38,7 @@ LAB.peoplePhotos = [
 ];
 
 /*
-  group is one of: "Director", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students",
+  group is one of: "Director", "Lab Manager", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students",
   "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars", "Affiliated researchers".
   Affiliated researchers are listed by name and title only, linked to url if given; they get no page of their own.
   A past member can also be listed under Affiliated researchers: add affiliated: { title: "…", url: "…", years: "…" } to their entry.
@@ -71,7 +71,7 @@ LAB.people = [
   },
   {
     id: "jin-sol-kim", name: "Dr. Jin Sol Kim", status: "current",
-    group: "Postdoctoral Fellows", title: "Postdoctoral Fellow and Lab Manager, Sociology and Electrical and Computer Engineering", years: "2023–present",
+    group: "Lab Manager", title: "Postdoctoral Fellow and Lab Manager, Sociology and Electrical and Computer Engineering", years: "2023–present",
     bio: [
       "Jin Sol Kim (she/her) is a postdoctoral fellow and interdisciplinary scholar at the University of Waterloo. Her research focuses on AI ethics and governance, with a specialization in facial recognition technologies (FRTs) and synthetic images, to help determine the implications of image-based AI in the Canadian context.",
       "Collaborating with Dr. Fan (Sociology and Legal Studies) and Dr. Elliot Creager (Electrical and Computer Engineering), Jin Sol is the Manager of the U&AI Lab and the lead social sciences and humanities researcher at the SEMI Lab in Electrical and Computer Engineering. She is the Research Lead of the Lab’s Case Study 2, the SSHRC-funded project [Interdisciplinary Approaches toward Responsible Facial Recognition AI](project.html?id=responsible-frt). She is also a member of the Arts AI Task Force and a member of the Trust in Research Undertaken in Science and Technology (TRuST) Network at the University of Waterloo.",
