@@ -15,7 +15,7 @@
     name: "U&AI Lab",
     /* The label on a project card. */
     cardTag: (p) => STATUS[p.status] || "",
-    sections: { site: { name: "U&AI Lab" }, about: {}, researchIntro: "", caseStudies: [], projects: [], people: [], outputs: [], news: [], resources: {}, join: { paths: [], openings: [] } },
+    sections: { site: { name: "U&AI Lab" }, about: {}, researchIntro: "", caseStudies: [], projects: [], people: [], peoplePhoto: {}, outputs: [], news: [], resources: {}, join: { paths: [], openings: [] } },
     drafts: ["projects", "outputs", "news", "resources.tools", "resources.teaching", "resources.recordings"],
     /* Fields that hold links, ids, and file paths, where "--" stays as typed. */
     rawKeys: /^(id|url|universityUrl|email|contactEmail|directorEmail|photo|image|src|project|projects|caseStudies|caseStudy|team|date|endDate|deadline|kind|status)$/
@@ -287,6 +287,7 @@
     const alumni = D.people.filter((p) => p.status === "alumni");
     const slug = (g) => "g-" + g.toLowerCase().replace(/[^a-z]+/g, "-");
     return head("People", "The researchers, students, and collaborators of the U&AI Lab, past and present.") +
+      (D.peoplePhoto.src ? `<div class="wrap people-photo"><img src="${esc(D.peoplePhoto.src)}" alt="${esc(D.peoplePhoto.alt || "")}"></div>` : "") +
       `<section class="wrap wide-sec" aria-labelledby="current-members"><h2 id="current-members" class="visually-hidden">Current members</h2>
         ${groups.map(([g, ps]) => `<section aria-labelledby="${slug(g)}"><h3 id="${slug(g)}" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem">${esc(g)}</h3><ul class="grid g4 home-grid">${ps.map((x) => personCard(x)).join("")}</ul></section>`).join("")}
       </section>` +

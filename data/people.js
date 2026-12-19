@@ -25,6 +25,12 @@
 
 window.LAB = window.LAB || {};
 
+/* The photo at the top of the People page. Set src to "" to hide it. */
+LAB.peoplePhoto = {
+  src: "assets/img/people/uai-lab-group.jpg",
+  alt: "Dr. Fan with Lab members and colleagues around a restaurant table"
+};
+
 /*
   group is one of: "Director", "Faculty Affiliates", "Postdoctoral Fellows", "PhD Students",
   "Master’s Students", "Undergraduate Students", "Staff", "Visiting Scholars", "Affiliated researchers".

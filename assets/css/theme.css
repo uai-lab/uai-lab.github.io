@@ -5,3 +5,7 @@
 /* The Lab's name: first part bold, "Lab" in a regular weight. */
 .logo, .ft .ft-logo { font-weight: 600; }
 .logo span, .ft .ft-logo span { font-weight: 400; }
+
+/* People: the group photo above the Director. */
+.people-photo { margin-block: clamp(1.5rem, 4vw, 2.5rem); }
+.people-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 816; }
